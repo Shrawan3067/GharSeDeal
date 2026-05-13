@@ -1,0 +1,620 @@
+# Complete deployment script for Suwidha Backend
+# This script deploys all Kubernetes resources in the correct order
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: suwidha
+  labels:
+    name: suwidha
+    environment: production
+    managed-by: kubernetes
+    app: suwidha
+  annotations:
+    description: "Suwidha Marketplace Backend Namespace"
+    contact: "devops@suwidha.com"
+    created-by: "cascade-ai"
+    last-modified: "2024-01-01"
+    
+spec:
+  finalizers:
+    - kubernetes
+
+---
+
+# Apply ConfigMap first
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: suwidha-mongodb-init
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+
+data:
+  init-mongo.js: |
+    // MongoDB initialization script for production
+    db = db.getSiblingDB('suwidha');
+    
+    // Create indexes for optimal performance
+    db.users.createIndex({ email: 1 }, { unique: true });
+    db.users.createIndex({ username: 1 }, { unique: true });
+    db.users.createIndex({ 'location.coordinates': '2dsphere' });
+    db.users.createIndex({ status: 1 });
+    db.users.createIndex({ createdAt: -1 });
+    db.users.createIndex({ 'stats.rating': -1 });
+    db.users.createIndex({ 'stats.totalListings': -1 });
+    
+    db.listings.createIndex({ title: 'text', description: 'text' });
+    db.listings.createIndex({ 'location.coordinates': '2dsphere' });
+    db.listings.createIndex({ category: 1, subcategory: 1 });
+    db.listings.createIndex({ seller: 1 });
+    db.listings.createIndex({ status: 1 });
+    db.listings.createIndex({ featured: 1, featuredUntil: 1 });
+    db.listings.createIndex({ premium: 1, premiumUntil: 1 });
+    db.listings.createIndex({ price: 1 });
+    db.listings.createIndex({ createdAt: -1 });
+    db.listings.createIndex({ 'stats.views': -1 });
+    db.listings.createIndex({ 'stats.favorites': -1 });
+    db.listings.createIndex({ 'seo.slug': 1 }, { unique: true, sparse: true });
+    db.listings.createIndex({ tags: 1 });
+    db.listings.createIndex({ 'attributes.name': 1, 'attributes.value': 1 });
+    
+    // Compound indexes for complex queries
+    db.listings.createIndex({ 
+      category: 1, 
+      status: 1, 
+      'location.coordinates': '2dsphere' 
+    });
+    
+    db.listings.createIndex({ 
+      seller: 1, 
+      status: 1, 
+      createdAt: -1 
+    });
+    
+    db.chats.createIndex({ participants: 1 });
+    db.chats.createIndex({ status: 1 });
+    db.chats.createIndex({ lastActivity: -1 });
+    db.chats.createIndex({ 'settings.muted': 1 });
+    db.chats.createIndex({ 'reports.reporter': 1, 'reports.status': 1 });
+    
+    db.messages.createIndex({ chatId: 1, createdAt: -1 });
+    db.messages.createIndex({ sender: 1, status: 1 });
+    db.messages.createIndex({ 'readBy': 1, status: 1 });
+    db.messages.createIndex({ status: 1, createdAt: -1 });
+    db.messages.createIndex({ 'metadata.replyTo': 1 });
+    db.messages.createIndex({ 'mentions': 1 });
+    db.messages.createIndex({ 'metadata.hashtags': 1 });
+    db.messages.createIndex({ 'analytics.responseTime': 1 });
+    db.messages.createIndex({ 'isReported': 1, 'isModerated': 1 });
+    
+    // More compound indexes
+    db.messages.createIndex({ 
+      chatId: 1, 
+      status: 'sent', 
+      createdAt: -1 
+    });
+    
+    db.messages.createIndex({ 
+      chatId: 1, 
+      type: 'text', 
+      createdAt: -1 
+    });
+    
+    // Create admin user if not exists
+    if (!db.users.findOne({ email: 'admin@suwidha.com' })) {
+      db.users.insertOne({
+        username: 'admin',
+        email: 'admin@suwidha.com',
+        firstName: 'System',
+        lastName: 'Administrator',
+        password: '$2a$10$abcdefghijklmnopqrstuvwx',
+        status: 'active',
+        isEmailVerified: true,
+        isPhoneVerified: true,
+        isProfileComplete: true,
+        subscription: {
+          type: 'enterprise',
+          features: ['admin', 'moderation', 'analytics', 'all_features']
+        },
+        badges: [{
+          type: 'verified',
+          issued: new Date(),
+          expires: null
+        }],
+        createdAt: new Date(),
+        updatedAt: new Date()
+      });
+    }
+    
+    // Create default categories
+    if (db.categories.countDocuments() === 0) {
+      const defaultCategories = [
+        {
+          name: 'Vehicles',
+          slug: 'vehicles',
+          description: 'Cars, bikes, and other vehicles',
+          icon: 'car',
+          isActive: true,
+          order: 1
+        },
+        {
+          name: 'Electronics',
+          slug: 'electronics',
+          description: 'Phones, computers, and electronics',
+          icon: 'laptop',
+          isActive: true,
+          order: 2
+        },
+        {
+          name: 'Real Estate',
+          slug: 'real-estate',
+          description: 'Houses, apartments, and property',
+          icon: 'home',
+          isActive: true,
+          order: 3
+        },
+        {
+          name: 'Furniture',
+          slug: 'furniture',
+          description: 'Home furniture and decor',
+          icon: 'sofa',
+          isActive: true,
+          order: 4
+        },
+        {
+          name: 'Jobs',
+          slug: 'jobs',
+          description: 'Employment opportunities',
+          icon: 'briefcase',
+          isActive: true,
+          order: 5
+        },
+        {
+          name: 'Services',
+          slug: 'services',
+          description: 'Professional and personal services',
+          icon: 'wrench',
+          isActive: true,
+          order: 6
+        },
+        {
+          name: 'Mobile Phones',
+          slug: 'mobile-phones',
+          description: 'Smartphones and accessories',
+          icon: 'smartphone',
+          isActive: true,
+          order: 7
+        },
+        {
+          name: 'Fashion',
+          slug: 'fashion',
+          description: 'Clothing and accessories',
+          icon: 'tshirt',
+          isActive: true,
+          order: 8
+        },
+        {
+          name: 'Books',
+          slug: 'books',
+          description: 'Books and educational materials',
+          icon: 'book',
+          isActive: true,
+          order: 9
+        },
+        {
+          name: 'Sports & Hobbies',
+          slug: 'sports-hobbies',
+          description: 'Sports equipment and hobbies',
+          icon: 'football',
+          isActive: true,
+          order: 10
+        }
+      ];
+      
+      db.categories.insertMany(defaultCategories);
+    }
+    
+    print('MongoDB initialization completed successfully');
+
+---
+
+# Apply Secrets
+apiVersion: v1
+kind: Secret
+metadata:
+  name: suwidha-mongo-credentials
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+  annotations:
+    description: "MongoDB credentials for Suwidha application"
+
+type: Opaque
+data:
+  username: YWRtaW5AZ21vbmNvbQ==
+  password: cGFzc3dvcmQxMjM=
+
+---
+
+# Apply PersistentVolumeClaims
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: suwidha-mongodb-data
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+  annotations:
+    volume.beta.kubernetes.io/storage-class: "fast-ssd"
+    volume.kubernetes.io/storage-provisioner: "kubernetes.io/aws-ebs"
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: fast-ssd
+  resources:
+    requests:
+      storage: 20Gi
+
+---
+
+# Deploy MongoDB
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suwidha-mongodb
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: suwidha-mongodb
+      version: v1.0.0
+
+  template:
+    metadata:
+      labels:
+        app: suwidha-mongodb
+        version: v1.0.0
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:7.0
+        ports:
+          - containerPort: 27017
+            protocol: TCP
+        env:
+          - name: MONGO_INITDB_ROOT_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-mongo-credentials
+                key: username
+          - name: MONGO_INITDB_ROOT_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-mongo-credentials
+                key: password
+          - name: MONGO_INITDB_DATABASE
+            value: "suwidha"
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+          requests:
+            cpu: 500m
+            memory: 1Gi
+        volumeMounts:
+          - name: mongodb-data
+            mountPath: /data/db
+          - name: mongodb-config
+            mountPath: /data/configdb
+          - name: mongodb-init
+            mountPath: /docker-entrypoint-initdb.d
+            readOnly: true
+
+---
+
+# Deploy Redis
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suwidha-redis
+  namespace: suwidha
+  labels:
+    app: suwidha-redis
+    version: v1.0.0
+    environment: production
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: suwidha-redis
+      version: v1.0.0
+
+  template:
+    metadata:
+      labels:
+        app: suwidha-redis
+        version: v1.0.0
+    spec:
+      containers:
+      - name: redis
+        image: redis:7.0-alpine
+        ports:
+          - containerPort: 6379
+            protocol: TCP
+        env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-redis-password
+                key: password
+          - name: REDIS_MEMORY_LIMIT
+            value: "256mb"
+          - name: REDIS_MAXMEMORY_POLICY
+            value: "allkeys-lru"
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+
+---
+
+# Deploy API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suwidha-api
+  namespace: suwidha
+  labels:
+    app: suwidha-api
+    version: v1.0.0
+    environment: production
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: suwidha-api
+      version: v1.0.0
+
+  template:
+    metadata:
+      labels:
+        app: suwidha-api
+        version: v1.0.0
+    spec:
+      containers:
+      - name: suwidha-api
+        image: suwidha-backend:latest
+        ports:
+          - containerPort: 3000
+            protocol: TCP
+        env:
+          - name: NODE_ENV
+            value: "production"
+          - name: MONGODB_URI
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-mongo-uri
+                key: uri
+          - name: REDIS_HOST
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-redis-host
+                key: host
+          - name: REDIS_PORT
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-redis-port
+                key: port
+          - name: JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-jwt-secret
+                key: secret
+          - name: JWT_REFRESH_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-jwt-refresh-secret
+                key: secret
+          - name: FRONTEND_URL
+            value: "https://suwidha.com"
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          tcpSocket:
+            port: 3000
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          tcpSocket:
+            port: 3000
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Shutting down gracefully...' && sleep 5"]
+          postStart:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Starting application...' && sleep 2"]
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          runAsGroup: 1001
+          fsGroup: 1001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          capabilities:
+            drop:
+              - ALL
+            add:
+              - NET_BIND_SERVICE
+
+---
+
+# Create Services
+apiVersion: v1
+kind: Service
+metadata:
+  name: suwidha-mongodb-service
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+
+spec:
+  selector:
+    app: suwidha-mongodb
+    version: v1.0.0
+  type: ClusterIP
+  ports:
+    - name: mongodb
+      port: 27017
+      protocol: TCP
+      targetPort: 27017
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: suwidha-redis-service
+  namespace: suwidha
+  labels:
+    app: suwidha-redis
+    version: v1.0.0
+    environment: production
+
+spec:
+  selector:
+    app: suwidha-redis
+    version: v1.0.0
+  type: ClusterIP
+  ports:
+    - name: redis
+      port: 6379
+      protocol: TCP
+      targetPort: 6379
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: suwidha-api-service
+  namespace: suwidha
+  labels:
+    app: suwidha-api
+    version: v1.0.0
+    environment: production
+
+spec:
+  selector:
+    app: suwidha-api
+    version: v1.0.0
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+
+---
+
+# Create Horizontal Pod Autoscaler
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: suwidha-api-hpa
+  namespace: suwidha
+  labels:
+    app: suwidha-api
+    version: v1.0.0
+    environment: production
+  annotations:
+    description: "Horizontal Pod Autoscaler for Suwidha API"
+    autoscaling.alpha.kubernetes.io/behavior: "scale_up_slow_down_slow"
+
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: suwidha-api
+    namespace: suwidha
+
+  minReplicas: 3
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+  
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 100
+        periodSeconds: 15
+      - type: Pods
+        value: 2
+        periodSeconds: 60
+      selectPolicy: Max
+    
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+      - type: Pods
+        value: 1
+        periodSeconds: 60
+      selectPolicy: Min
+  
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80

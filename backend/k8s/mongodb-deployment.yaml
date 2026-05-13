@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suwidha-mongodb
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+
+spec:
+  replicas: 1 # MongoDB replica set for high availability
+  selector:
+    matchLabels:
+      app: suwidha-mongodb
+      version: v1.0.0
+
+  template:
+    metadata:
+      labels:
+        app: suwidha-mongodb
+        version: v1.0.0
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:7.0
+        ports:
+          - containerPort: 27017
+            protocol: TCP
+        env:
+          - name: MONGO_INITDB_ROOT_USERNAME
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-mongo-credentials
+                key: username
+          - name: MONGO_INITDB_ROOT_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-mongo-credentials
+                key: password
+          - name: MONGO_INITDB_DATABASE
+            value: "suwidha"
+        resources:
+          limits:
+            cpu: 1000m # 1 CPU core
+            memory: 2Gi # 2GB RAM
+          requests:
+            cpu: 500m # 0.5 CPU core minimum
+            memory: 1Gi # 1GB RAM minimum
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 27017
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          tcpSocket:
+            port: 27017
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 27017
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          tcpSocket:
+            port: 27017
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Shutting down MongoDB gracefully...' && sleep 10"]
+          postStart:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Starting MongoDB...' && sleep 5"]
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          runAsGroup: 999
+          fsGroup: 999
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          capabilities:
+            drop:
+              - ALL
+            add:
+              - CHOWN
+              - SETGID
+              - SETUID
+        volumeMounts:
+          - name: mongodb-data
+            mountPath: /data/db
+          - name: mongodb-config
+            mountPath: /data/configdb
+          - name: mongodb-init
+            mountPath: /docker-entrypoint-initdb.d
+            readOnly: true
+
+      volumes:
+        - name: mongodb-data
+          persistentVolumeClaim:
+            claimName: suwidha-mongodb-data
+        - name: mongodb-config
+          persistentVolumeClaim:
+            claimName: suwidha-mongodb-config
+        - name: mongodb-init
+          configMap:
+            name: suwidha-mongodb-init
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+      progressDeadlineSeconds: 600
+      updatePeriodSeconds: 15
+
+  minReadySeconds: 10
+  revisionHistoryLimit: 5

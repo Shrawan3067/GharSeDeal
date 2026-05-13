@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: suwidha
+  labels:
+    name: suwidha
+    environment: production
+    managed-by: kubernetes
+    app: suwidha
+  annotations:
+    description: "Suwidha Marketplace Backend Namespace"
+    contact: "devops@suwidha.com"
+    created-by: "cascade-ai"
+    last-modified: "2024-01-01"
+    
+spec:
+  finalizers:
+    - kubernetes

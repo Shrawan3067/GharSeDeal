@@ -1,0 +1,333 @@
+/* Font loaded via next/font/google in layout.js — no @import needed */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #004896;
+  --accent: #23E5DB;
+  --accent-dark: #17b8af;
+  --background: #F2F4F5;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+  --boost: #FF6B00;
+  --muted: #6B7280;
+  /* Navbar height tokens — keep sidebar/content offsets in sync */
+  --navbar-h-full: 74px;      /* utility strip + main header (sm+) */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-inter, 'Inter', system-ui, sans-serif);
+  background-color: var(--background);
+  color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+/* Poppins for UI elements, buttons, and navbar */
+button, .font-poppins, nav, header {
+  font-family: var(--font-poppins, 'Poppins', system-ui, sans-serif);
+}
+
+/* Shimmer skeleton loader */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Listing card hover */
+.listing-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 47, 52, 0.14);
+}
+
+/* Category card hover */
+.category-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+
+@keyframes boostPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 107, 0, 0); }
+}
+
+/* Featured badge shimmer */
+.featured-badge {
+  background: linear-gradient(135deg, #FFD700, #FF8C00);
+  animation: badgeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes badgeGlow {
+  from { box-shadow: 0 0 4px rgba(255, 140, 0, 0.4); }
+  to { box-shadow: 0 0 12px rgba(255, 140, 0, 0.8); }
+}
+
+/* Sidebar drawer */
+.sidebar-drawer {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Add this to your global CSS file */
+
+/* Hide scrollbar for sidebar specifically */
+.sidebar-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.sidebar-drawer.open {
+  transform: translateX(0);
+}
+
+.sidebar-drawer.closed {
+  transform: translateX(-100%);
+}
+
+/* Chat bubbles */
+.chat-bubble-sent {
+  background: var(--primary);
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble-received {
+  background: white;
+  color: var(--primary);
+  border-radius: 18px 18px 18px 4px;
+  border: 1px solid var(--border);
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Focus styles — accessible visible ring */
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Keyboard-only focus ring for buttons and links */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+a, button {
+  transition: all 0.2s ease;
+}
+
+/* Overlay */
+.overlay {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+/* Progress steps */
+.step-connector {
+  height: 2px;
+  flex: 1;
+  transition: background 0.3s ease;
+}
+
+/* Image carousel */
+.carousel-dot.active {
+  background: var(--accent);
+  width: 20px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 99px;
+  transition: all 0.3s ease;
+}
+
+/* Stats card */
+.stat-card {
+  background: linear-gradient(135deg, #004896 0%, #0066CC 100%);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #23E5DB, #004896);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Verified badge */
+.verified-badge {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+
+/* ── Performance: contain paint/layout for card grids ── */
+.listing-card {
+  contain: layout style paint;
+}
+
+/* Hint browser to composite these animated layers on the GPU */
+.listing-card:hover,
+.category-card:hover {
+  will-change: transform;
+}
+
+/* Remove will-change when animation is done to free GPU memory */
+.listing-card,
+.category-card {
+  will-change: auto;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+  .boost-btn { animation: none; }
+  .featured-badge { animation: none; }
+  .listing-card,
+  .category-card { transition: none; }
+  .sidebar-drawer { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Content-visibility: skip off-screen sections */
+.listings-grid {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+/* Range input */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 99px;
+  background: #E5E7EB;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Toast animations */
+@keyframes toast-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+.toast-enter { animation: toast-in 0.3s ease-out forwards; }
+.toast-exit { animation: toast-out 0.3s ease-in forwards; }
+
+/* ── Navbar styles (moved from inline <style>) ── */
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nav-search-input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.nav-search-input::placeholder {
+  color: transparent;
+}
+
+.nav-link-item {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1F2937;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+
+.nav-link-item:hover {
+  color: #004896;
+}
+@keyframes boost-shimmer {
+  0%   { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}

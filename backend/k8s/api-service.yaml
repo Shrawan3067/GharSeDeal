@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: suwidha-api-service
+  namespace: suwidha
+  labels:
+    app: suwidha-api
+    version: v1.0.0
+    environment: production
+
+spec:
+  selector:
+    app: suwidha-api
+    version: v1.0.0
+
+  type: ClusterIP # Use ClusterIP for internal communication
+  ports:
+    - name: http
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+
+  # Session affinity for better performance
+  sessionAffinity: ClientIP
+
+  # Resource management for cost optimization
+  resources:
+    requests:
+      cpu: 100m # 0.1 CPU core minimum
+      memory: 128Mi # 128MB RAM minimum
+    limits:
+      cpu: 500m # 0.5 CPU core maximum
+      memory: 512Mi # 512MB RAM maximum
+
+  # Health checks
+  healthChecks:
+    http:
+      path: /health
+      port: 3000
+      scheme: HTTP
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      timeoutSeconds: 5
+      successThreshold: 1
+      failureThreshold: 3
+
+  # Auto-scaling configuration
+  # Note: Uncomment and configure based on your load testing
+  # autoscaling:
+  #   minReplicas: 3
+  #   maxReplicas: 20
+  #   targetCPUUtilizationPercentage: 70
+  #   scaleDown:
+  #     stabilizationWindowSeconds: 300
+  #     policies:
+  #       - type: Pods
+  #         value: 3
+  #       - type: Resource
+  #         value: Memory
+  #         value: 512Mi
+
+  # Service discovery
+  # publishNotReadyAddresses: true

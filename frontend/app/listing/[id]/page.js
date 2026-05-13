@@ -1,0 +1,55 @@
+import { MOCK_LISTINGS } from '../../../lib/mockListings';
+import ListingDetailContent from './ListingDetailContent';
+
+const BASE_URL = 'https://suwidh.com.np';
+
+export async function generateMetadata({ params }) {
+  const { id } = params;
+  const listing = MOCK_LISTINGS.find((l) => l.id === id);
+
+  if (!listing) {
+    return {
+      title: 'Listing Not Found',
+      description: 'This listing may have been removed or expired.',
+    };
+  }
+
+  const title = listing.title;
+  const description = listing.description?.slice(0, 155) || `${listing.title} — available on Suwidh Nepal.`;
+  const categoryName = listing.category?.replace(/-/g, ' ');
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title: `${title} | Suwidh`,
+      description,
+      url: `${BASE_URL}/listing/${id}`,
+      type: 'website',
+      images: listing.images?.[0]
+        ? [{ url: listing.images[0], width: 1200, height: 630, alt: title }]
+        : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: listing.images?.[0] ? [listing.images[0]] : undefined,
+    },
+    alternates: {
+      canonical: `/listing/${id}`,
+    },
+    keywords: [
+      listing.title,
+      categoryName,
+      listing.city,
+      'Nepal marketplace',
+      'Suwidh',
+      ...(listing.tags || []),
+    ].filter(Boolean),
+  };
+}
+
+export default function ListingDetailPage({ params }) {
+  return <ListingDetailContent id={params.id} />;
+}

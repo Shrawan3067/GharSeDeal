@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suwidha-redis
+  namespace: suwidha
+  labels:
+    app: suwidha-redis
+    version: v1.0.0
+    environment: production
+
+spec:
+  replicas: 1 # Redis master
+  selector:
+    matchLabels:
+      app: suwidha-redis
+      version: v1.0.0
+
+  template:
+    metadata:
+      labels:
+        app: suwidha-redis
+        version: v1.0.0
+    spec:
+      containers:
+      - name: redis
+        image: redis:7.0-alpine
+        ports:
+          - containerPort: 6379
+            protocol: TCP
+        env:
+          - name: REDIS_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: suwidha-redis-password
+          - name: REDIS_MEMORY_LIMIT
+            value: "256mb"
+          - name: REDIS_MAXMEMORY_POLICY
+            value: "allkeys-lru"
+        resources:
+          limits:
+            cpu: 500m # 0.5 CPU cores
+            memory: 512Mi # 512MB RAM
+          requests:
+            cpu: 200m # 0.2 CPU cores minimum
+            memory: 256Mi # 256MB RAM minimum
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 6379
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          tcpSocket:
+            port: 6379
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 6379
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          tcpSocket:
+            port: 6379
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Shutting down Redis gracefully...' && sleep 2"]
+          postStart:
+            exec:
+              command: ["/bin/sh", "-c", "echo 'Starting Redis...' && sleep 1"]
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          runAsGroup: 999
+          fsGroup: 999
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          capabilities:
+            drop:
+              - ALL
+            add:
+              - SETGID
+              - SETUID
+
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+      progressDeadlineSeconds: 600
+      updatePeriodSeconds: 15
+
+  minReadySeconds: 10
+  revisionHistoryLimit: 5

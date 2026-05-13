@@ -1,0 +1,196 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: suwidha-mongodb-init
+  namespace: suwidha
+  labels:
+    app: suwidha-mongodb
+    version: v1.0.0
+    environment: production
+
+data:
+  init-mongo.js: |
+    // MongoDB initialization script for production
+    db = db.getSiblingDB('suwidha');
+    
+    // Create indexes for optimal performance
+    db.users.createIndex({ email: 1 }, { unique: true });
+    db.users.createIndex({ username: 1 }, { unique: true });
+    db.users.createIndex({ 'location.coordinates': '2dsphere' });
+    db.users.createIndex({ status: 1 });
+    db.users.createIndex({ createdAt: -1 });
+    db.users.createIndex({ 'stats.rating': -1 });
+    db.users.createIndex({ 'stats.totalListings': -1 });
+    
+    db.listings.createIndex({ title: 'text', description: 'text' });
+    db.listings.createIndex({ 'location.coordinates': '2dsphere' });
+    db.listings.createIndex({ category: 1, subcategory: 1 });
+    db.listings.createIndex({ seller: 1 });
+    db.listings.createIndex({ status: 1 });
+    db.listings.createIndex({ featured: 1, featuredUntil: 1 });
+    db.listings.createIndex({ premium: 1, premiumUntil: 1 });
+    db.listings.createIndex({ price: 1 });
+    db.listings.createIndex({ createdAt: -1 });
+    db.listings.createIndex({ 'stats.views': -1 });
+    db.listings.createIndex({ 'stats.favorites': -1 });
+    db.listings.createIndex({ 'seo.slug': 1 }, { unique: true, sparse: true });
+    db.listings.createIndex({ tags: 1 });
+    db.listings.createIndex({ 'attributes.name': 1, 'attributes.value': 1 });
+    
+    // Compound indexes for complex queries
+    db.listings.createIndex({ 
+      category: 1, 
+      status: 1, 
+      'location.coordinates': '2dsphere' 
+    });
+    
+    db.listings.createIndex({ 
+      seller: 1, 
+      status: 1, 
+      createdAt: -1 
+    });
+    
+    db.chats.createIndex({ participants: 1 });
+    db.chats.createIndex({ status: 1 });
+    db.chats.createIndex({ lastActivity: -1 });
+    db.chats.createIndex({ 'settings.muted': 1 });
+    db.chats.createIndex({ 'reports.reporter': 1, 'reports.status': 1 });
+    
+    db.messages.createIndex({ chatId: 1, createdAt: -1 });
+    db.messages.createIndex({ sender: 1, status: 1 });
+    db.messages.createIndex({ 'readBy': 1, status: 1 });
+    db.messages.createIndex({ status: 1, createdAt: -1 });
+    db.messages.createIndex({ 'metadata.replyTo': 1 });
+    db.messages.createIndex({ 'mentions': 1 });
+    db.messages.createIndex({ 'metadata.hashtags': 1 });
+    db.messages.createIndex({ 'analytics.responseTime': 1 });
+    db.messages.createIndex({ 'isReported': 1, 'isModerated': 1 });
+    
+    // More compound indexes
+    db.messages.createIndex({ 
+      chatId: 1, 
+      status: 'sent', 
+      createdAt: -1 
+    });
+    
+    db.messages.createIndex({ 
+      chatId: 1, 
+      type: 'text', 
+      createdAt: -1 
+    });
+    
+    // Create admin user if not exists
+    if (!db.users.findOne({ email: 'admin@suwidha.com' })) {
+      db.users.insertOne({
+        username: 'admin',
+        email: 'admin@suwidha.com',
+        firstName: 'System',
+        lastName: 'Administrator',
+        password: '$2a$10$abcdefghijklmnopqrstuvwx',
+        status: 'active',
+        isEmailVerified: true,
+        isPhoneVerified: true,
+        isProfileComplete: true,
+        subscription: {
+          type: 'enterprise',
+          features: ['admin', 'moderation', 'analytics', 'all_features']
+        },
+        badges: [{
+          type: 'verified',
+          issued: new Date(),
+          expires: null
+        }],
+        createdAt: new Date(),
+        updatedAt: new Date()
+      });
+    }
+    
+    // Create default categories
+    if (db.categories.countDocuments() === 0) {
+      const defaultCategories = [
+        {
+          name: 'Vehicles',
+          slug: 'vehicles',
+          description: 'Cars, bikes, and other vehicles',
+          icon: 'car',
+          isActive: true,
+          order: 1
+        },
+        {
+          name: 'Electronics',
+          slug: 'electronics',
+          description: 'Phones, computers, and electronics',
+          icon: 'laptop',
+          isActive: true,
+          order: 2
+        },
+        {
+          name: 'Real Estate',
+          slug: 'real-estate',
+          description: 'Houses, apartments, and property',
+          icon: 'home',
+          isActive: true,
+          order: 3
+        },
+        {
+          name: 'Furniture',
+          slug: 'furniture',
+          description: 'Home furniture and decor',
+          icon: 'sofa',
+          isActive: true,
+          order: 4
+        },
+        {
+          name: 'Jobs',
+          slug: 'jobs',
+          description: 'Employment opportunities',
+          icon: 'briefcase',
+          isActive: true,
+          order: 5
+        },
+        {
+          name: 'Services',
+          slug: 'services',
+          description: 'Professional and personal services',
+          icon: 'wrench',
+          isActive: true,
+          order: 6
+        },
+        {
+          name: 'Mobile Phones',
+          slug: 'mobile-phones',
+          description: 'Smartphones and accessories',
+          icon: 'smartphone',
+          isActive: true,
+          order: 7
+        },
+        {
+          name: 'Fashion',
+          slug: 'fashion',
+          description: 'Clothing and accessories',
+          icon: 'tshirt',
+          isActive: true,
+          order: 8
+        },
+        {
+          name: 'Books',
+          slug: 'books',
+          description: 'Books and educational materials',
+          icon: 'book',
+          isActive: true,
+          order: 9
+        },
+        {
+          name: 'Sports & Hobbies',
+          slug: 'sports-hobbies',
+          description: 'Sports equipment and hobbies',
+          icon: 'football',
+          isActive: true,
+          order: 10
+        }
+      ];
+      
+      db.categories.insertMany(defaultCategories);
+    }
+    
+    print('MongoDB initialization completed successfully');
