@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     // Check for stored auth only on client side
-    const stored = localStorage.getItem('suwidh_user');
+    const stored = localStorage.getItem('gharsedeal_user');
     if (stored) {
       try { setUser(JSON.parse(stored)); } catch {}
     }
@@ -22,8 +22,8 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const { token, user: u } = await mockAPI.login(email, password);
-      localStorage.setItem('suwidh_token', token);
-      localStorage.setItem('suwidh_user', JSON.stringify(u));
+      localStorage.setItem('gharsedeal_token', token);
+      localStorage.setItem('gharsedeal_user', JSON.stringify(u));
       setUser(u);
       return { success: true };
     } catch (err) {
@@ -36,8 +36,8 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const { token, user: u } = await mockAPI.signup(data);
-      localStorage.setItem('suwidh_token', token);
-      localStorage.setItem('suwidh_user', JSON.stringify(u));
+      localStorage.setItem('gharsedeal_token', token);
+      localStorage.setItem('gharsedeal_user', JSON.stringify(u));
       setUser(u);
       return { success: true };
     } catch (err) {
@@ -47,8 +47,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(() => {
-    localStorage.removeItem('suwidh_token');
-    localStorage.removeItem('suwidh_user');
+    localStorage.removeItem('gharsedeal_token');
+    localStorage.removeItem('gharsedeal_user');
     setUser(null);
   }, []);
 

@@ -4,7 +4,7 @@ import { MOCK_LISTINGS, MOCK_USERS } from './mockListings';
 import { CATEGORIES } from './categories';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.thulomart.com.np/v1',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.gharsedeal.com/v1',
   timeout: 10000,
   headers: { 'Content-Type': 'application/json' },
 });
@@ -12,7 +12,7 @@ const api = axios.create({
 // Request interceptor - attach auth token
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
-    const token = localStorage.getItem('thulomart_token');
+    const token = localStorage.getItem('gharsedeal_token');
     if (token) config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -23,7 +23,7 @@ api.interceptors.response.use(
   (res) => res,
   (err) => {
     if (err.response?.status === 401) {
-      if (typeof window !== 'undefined') localStorage.removeItem('thulomart_token');
+      if (typeof window !== 'undefined') localStorage.removeItem('gharsedeal_token');
     }
     return Promise.reject(err);
   }

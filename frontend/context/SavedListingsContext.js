@@ -10,7 +10,7 @@ export function SavedListingsProvider({ children }) {
   // Load saved listings from localStorage on mount
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('suwidh_saved_listings');
+      const stored = localStorage.getItem('gharsedeal_saved_listings');
       if (stored) {
         const parsed = JSON.parse(stored);
         setSavedListings(parsed);
@@ -23,7 +23,7 @@ export function SavedListingsProvider({ children }) {
   // Save to localStorage whenever savedListings changes
   useEffect(() => {
     try {
-      localStorage.setItem('suwidh_saved_listings', JSON.stringify(savedListings));
+      localStorage.setItem('gharsedeal_saved_listings', JSON.stringify(savedListings));
     } catch (error) {
       console.error('Failed to save listings to localStorage:', error);
     }

@@ -31,10 +31,15 @@ export default function BottomNav() {
   const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  // Don't show BottomNav on detail pages
+  if (pathname?.startsWith('/listing/') || pathname?.startsWith('/seller/')) {
+    return null;
+  }
+
   // Mock: check login status
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setIsLoggedIn(!!localStorage.getItem('thulomart_token'));
+      setIsLoggedIn(!!localStorage.getItem('gharsedeal_token'));
     }
   }, []);
 

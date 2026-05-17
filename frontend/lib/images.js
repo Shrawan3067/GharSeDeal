@@ -1,4 +1,4 @@
-// Image utility functions for ThuloMart application
+// Image utility functions for GharSeDeal application
 
 // Image dimensions for different use cases
 export const IMAGE_DIMENSIONS = {

@@ -39,6 +39,7 @@ import { useListingContext } from "../context/ListingContext";
 import { useSavedListings } from "../context/SavedListingsContext";
 import appLogo from "../public/images/GSD_Logo.png";
 import Image from "next/image";
+import "./Navbar.css";
 
 /* ─── Color Design Tokens ────────────────────────────────────────────── */
 // Primary palette: Deep teal (#002f34) + electric mint (#17c8a3) + warm white
@@ -47,86 +48,297 @@ import Image from "next/image";
 
 const ALL_CITIES = [
   {
-    name: "Kathmandu",
-    region: "Bagmati Province",
-    lat: 27.7172,
-    lng: 85.324,
+    name: "Mumbai",
+    region: "Maharashtra",
+    lat: 19.076,
+    lng: 72.8777,
     popular: true,
   },
   {
-    name: "Pokhara",
-    region: "Gandaki Province",
-    lat: 28.2096,
-    lng: 83.9856,
+    name: "Delhi",
+    region: "Delhi",
+    lat: 28.6139,
+    lng: 77.209,
     popular: true,
   },
   {
-    name: "Lalitpur",
-    region: "Bagmati Province",
-    lat: 27.6588,
-    lng: 85.3247,
+    name: "Bengaluru",
+    region: "Karnataka",
+    lat: 12.9716,
+    lng: 77.5946,
     popular: true,
   },
   {
-    name: "Bhaktapur",
-    region: "Bagmati Province",
-    lat: 27.671,
-    lng: 85.4298,
+    name: "Hyderabad",
+    region: "Telangana",
+    lat: 17.385,
+    lng: 78.4867,
     popular: true,
   },
   {
-    name: "Biratnagar",
-    region: "Koshi Province",
-    lat: 26.4525,
-    lng: 87.2718,
+    name: "Chennai",
+    region: "Tamil Nadu",
+    lat: 13.0827,
+    lng: 80.2707,
     popular: true,
   },
-  { name: "Birgunj", region: "Madhesh Province", lat: 27.0104, lng: 84.8773 },
-  { name: "Dharan", region: "Koshi Province", lat: 26.8147, lng: 87.2839 },
-  { name: "Butwal", region: "Lumbini Province", lat: 27.7006, lng: 83.4532 },
-  { name: "Hetauda", region: "Bagmati Province", lat: 27.4287, lng: 85.0313 },
-  { name: "Bharatpur", region: "Bagmati Province", lat: 27.6832, lng: 84.4333 },
-  { name: "Nepalgunj", region: "Lumbini Province", lat: 28.05, lng: 81.6167 },
   {
-    name: "Dhangadhi",
-    region: "Sudurpashchim Province",
-    lat: 28.695,
-    lng: 80.5976,
-  },
-  { name: "Janakpur", region: "Madhesh Province", lat: 26.7288, lng: 85.9256 },
-  { name: "Tulsipur", region: "Lumbini Province", lat: 28.1308, lng: 82.2994 },
-  { name: "Ghorahi", region: "Lumbini Province", lat: 28.0416, lng: 82.4903 },
-  { name: "Itahari", region: "Koshi Province", lat: 26.6667, lng: 87.2833 },
-  { name: "Damak", region: "Koshi Province", lat: 26.66, lng: 87.7 },
-  {
-    name: "Bhimdatta",
-    region: "Sudurpashchim Province",
-    lat: 28.9444,
-    lng: 80.5892,
+    name: "Kolkata",
+    region: "West Bengal",
+    lat: 22.5726,
+    lng: 88.3639,
+    popular: true,
   },
   {
-    name: "Madhyapur Thimi",
-    region: "Bagmati Province",
-    lat: 27.6799,
-    lng: 85.3844,
+    name: "Pune",
+    region: "Maharashtra",
+    lat: 18.5204,
+    lng: 73.8567,
+    popular: true,
   },
-  { name: "Kirtipur", region: "Bagmati Province", lat: 27.6746, lng: 85.2774 },
   {
-    name: "Siddharthanagar",
-    region: "Lumbini Province",
-    lat: 27.5,
-    lng: 83.45,
+    name: "Ahmedabad",
+    region: "Gujarat",
+    lat: 23.0225,
+    lng: 72.5714,
+    popular: true,
   },
-  { name: "Patan", region: "Bagmati Province", lat: 27.6667, lng: 85.3333 },
-  { name: "Bhadrapur", region: "Koshi Province", lat: 26.5333, lng: 88.0833 },
-  { name: "Tansen", region: "Lumbini Province", lat: 27.8667, lng: 83.55 },
-  { name: "Rajbiraj", region: "Madhesh Province", lat: 26.5333, lng: 86.75 },
-  { name: "Lahan", region: "Madhesh Province", lat: 26.7167, lng: 86.4833 },
-  { name: "Gaur", region: "Madhesh Province", lat: 26.7667, lng: 85.2667 },
-  { name: "Siraha", region: "Madhesh Province", lat: 26.65, lng: 86.2 },
+  {
+    name: "Jaipur",
+    region: "Rajasthan",
+    lat: 26.9124,
+    lng: 75.7873,
+    popular: true,
+  },
+  {
+    name: "Lucknow",
+    region: "Uttar Pradesh",
+    lat: 26.8467,
+    lng: 80.9462,
+    popular: true,
+  },
+  {
+    name: "Chandigarh",
+    region: "Chandigarh",
+    lat: 30.7333,
+    lng: 76.7794,
+    popular: true,
+  },
+  {
+    name: "Amritsar",
+    region: "Punjab",
+    lat: 31.634,
+    lng: 74.8723,
+    popular: true,
+  },
+  {
+    name: "Ludhiana",
+    region: "Punjab",
+    lat: 30.901,
+    lng: 75.8573,
+    popular: true,
+  },
+  {
+    name: "Patiala",
+    region: "Punjab",
+    lat: 30.3398,
+    lng: 76.3869,
+  },
+  {
+    name: "Jalandhar",
+    region: "Punjab",
+    lat: 31.326,
+    lng: 75.5762,
+  },
+  {
+    name: "Mohali",
+    region: "Punjab",
+    lat: 30.7046,
+    lng: 76.7179,
+  },
+  {
+    name: "Surat",
+    region: "Gujarat",
+    lat: 21.1702,
+    lng: 72.8311,
+  },
+  {
+    name: "Vadodara",
+    region: "Gujarat",
+    lat: 22.3072,
+    lng: 73.1812,
+  },
+  {
+    name: "Indore",
+    region: "Madhya Pradesh",
+    lat: 22.7196,
+    lng: 75.8577,
+  },
+  {
+    name: "Bhopal",
+    region: "Madhya Pradesh",
+    lat: 23.2599,
+    lng: 77.4126,
+  },
+  {
+    name: "Kanpur",
+    region: "Uttar Pradesh",
+    lat: 26.4499,
+    lng: 80.3319,
+  },
+  {
+    name: "Varanasi",
+    region: "Uttar Pradesh",
+    lat: 25.3176,
+    lng: 82.9739,
+  },
+  {
+    name: "Agra",
+    region: "Uttar Pradesh",
+    lat: 27.1767,
+    lng: 78.0081,
+  },
+  {
+    name: "Patna",
+    region: "Bihar",
+    lat: 25.5941,
+    lng: 85.1376,
+  },
+  {
+    name: "Ranchi",
+    region: "Jharkhand",
+    lat: 23.3441,
+    lng: 85.3096,
+  },
+  {
+    name: "Bhubaneswar",
+    region: "Odisha",
+    lat: 20.2961,
+    lng: 85.8245,
+  },
+  {
+    name: "Visakhapatnam",
+    region: "Andhra Pradesh",
+    lat: 17.6868,
+    lng: 83.2185,
+  },
+  {
+    name: "Kochi",
+    region: "Kerala",
+    lat: 9.9312,
+    lng: 76.2673,
+  },
+  {
+    name: "Thiruvananthapuram",
+    region: "Kerala",
+    lat: 8.5241,
+    lng: 76.9366,
+  },
+  {
+    name: "Coimbatore",
+    region: "Tamil Nadu",
+    lat: 11.0168,
+    lng: 76.9558,
+  },
+  {
+    name: "Madurai",
+    region: "Tamil Nadu",
+    lat: 9.9252,
+    lng: 78.1198,
+  },
+  {
+    name: "Nagpur",
+    region: "Maharashtra",
+    lat: 21.1458,
+    lng: 79.0882,
+  },
+  {
+    name: "Nashik",
+    region: "Maharashtra",
+    lat: 19.9975,
+    lng: 73.7898,
+  },
+  {
+    name: "Goa",
+    region: "Goa",
+    lat: 15.2993,
+    lng: 74.124,
+  },
+  {
+    name: "Shimla",
+    region: "Himachal Pradesh",
+    lat: 31.1048,
+    lng: 77.1734,
+  },
+  {
+    name: "Dehradun",
+    region: "Uttarakhand",
+    lat: 30.3165,
+    lng: 78.0322,
+  },
+  {
+    name: "Srinagar",
+    region: "Jammu and Kashmir",
+    lat: 34.0837,
+    lng: 74.7973,
+  },
+  {
+    name: "Guwahati",
+    region: "Assam",
+    lat: 26.1445,
+    lng: 91.7362,
+  },
+  {
+    name: "Shillong",
+    region: "Meghalaya",
+    lat: 25.5788,
+    lng: 91.8933,
+  },
+  {
+    name: "Imphal",
+    region: "Manipur",
+    lat: 24.817,
+    lng: 93.9368,
+  },
+  {
+    name: "Aizawl",
+    region: "Mizoram",
+    lat: 23.7271,
+    lng: 92.7176,
+  },
+  {
+    name: "Gangtok",
+    region: "Sikkim",
+    lat: 27.3389,
+    lng: 88.6065,
+  },
+  {
+    name: "Itanagar",
+    region: "Arunachal Pradesh",
+    lat: 27.0844,
+    lng: 93.6053,
+  },
+  {
+    name: "Raipur",
+    region: "Chhattisgarh",
+    lat: 21.2514,
+    lng: 81.6296,
+  },
+  {
+    name: "Jodhpur",
+    region: "Rajasthan",
+    lat: 26.2389,
+    lng: 73.0243,
+  },
+  {
+    name: "Udaipur",
+    region: "Rajasthan",
+    lat: 24.5854,
+    lng: 73.7125,
+  },
 ];
 
-const RECENT_KEY = "thulomart_recent_cities";
+const RECENT_KEY = "gharsedeal_recent_cities";
 
 function getDistanceKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
@@ -140,15 +352,15 @@ function getDistanceKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function isInNepal(lat, lng) {
-  return lat >= 26.3 && lat <= 30.5 && lng >= 80.0 && lng <= 88.2;
+function isInIndia(lat, lng) {
+  return lat >= 8.0 && lat <= 38.0 && lng >= 68.0 && lng <= 98.0;
 }
 
 async function getLocationName(lat, lng) {
   try {
     const response = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=16&addressdetails=1`,
-      { headers: { "User-Agent": "ThuloMart WebApp/1.0" } },
+      { headers: { "User-Agent": "GharSeDeal WebApp/1.0" } },
     );
     if (!response.ok) throw new Error("Geocoding failed");
     const data = await response.json();
@@ -180,7 +392,7 @@ async function getLocationName(lat, lng) {
         postcode,
         area,
         district,
-        isInNepal: isInNepal(lat, lng),
+        isInIndia: isInIndia(lat, lng),
         fullAddress: data.display_name,
         country,
       };
@@ -193,7 +405,7 @@ async function getLocationName(lat, lng) {
 }
 
 function getNearestCity(lat, lng) {
-  if (!isInNepal(lat, lng)) return null;
+  if (!isInIndia(lat, lng)) return null;
   return ALL_CITIES.reduce(
     (best, city) => {
       const d = getDistanceKm(lat, lng, city.lat, city.lng);
@@ -251,7 +463,7 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
     navigator.geolocation.getCurrentPosition(
       async ({ coords: { latitude, longitude } }) => {
         setGeoCoords({ lat: latitude, lng: longitude });
-        if (!isInNepal(latitude, longitude)) {
+        if (!isInIndia(latitude, longitude)) {
           setIsLoadingLocationName(true);
           const locationInfo = await getLocationName(latitude, longitude);
           setIsLoadingLocationName(false);
@@ -259,7 +471,7 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
             locationInfo || {
               name: `${latitude.toFixed(4)}°, ${longitude.toFixed(4)}°`,
               region: "Current Location",
-              isInNepal: false,
+              isInIndia: false,
               country: "Unknown",
             },
           );
@@ -273,7 +485,7 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
             setGeoState("success");
           } else {
             setGeoState("error");
-            setGeoError("Could not find nearest city in Nepal");
+            setGeoError("Could not find nearest city in India");
           }
         }
       },
@@ -309,33 +521,11 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
       : filtered;
 
   return (
-    <div
-      className="absolute top-full left-0 mt-2 z-50"
-      style={{
-        width: "clamp(340px, 44vw, 400px)",
-        animation: "dropIn 0.18s cubic-bezier(0.16,1,0.3,1)",
-      }}
-    >
-      <style>{`
-        @keyframes dropIn {
-          from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-      `}</style>
-      <div
-        className="bg-white rounded-2xl overflow-hidden"
-        style={{
-          boxShadow:
-            "0 8px 40px rgba(0,47,52,0.18), 0 1px 4px rgba(0,0,0,0.04)",
-          border: "1px solid rgba(0,47,52,0.08)",
-        }}
-      >
+    <div className="location-dropdown-container">
+      <div className="location-dropdown-card">
         {/* Header */}
         <div
-          className="px-4 pt-4 pb-3"
-          style={{
-            background: "linear-gradient(135deg, #0481ff 0%, #0366d6 100%)",
-          }}
+          className="px-4 pt-4 pb-3 location-dropdown-header"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
@@ -766,7 +956,7 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
             style={{ color: "#9ca3af" }}
           >
             <Globe size={10} />
-            <span>Nepal · {ALL_CITIES.length} cities</span>
+            <span>India · {ALL_CITIES.length} cities</span>
           </div>
           <div
             className="flex items-center gap-1.5 text-[10px]"
@@ -1266,22 +1456,32 @@ export default function Navbar() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const cityRef = useRef(null);
+  const mobileCityRef = useRef(null);
   const profileRef = useRef(null);
   const { selectedCity, setSelectedCity } = useListingContext();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setIsLoggedIn(!!localStorage.getItem("thulomart_token"));
+    setIsLoggedIn(!!localStorage.getItem("gharsedeal_token"));
     try {
-      const recents = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-      if (recents[0] && !selectedCity) setSelectedCity(recents[0]);
+      const recents = JSON.parse(
+        localStorage.getItem("gharsedeal_recent_cities") || "[]",
+      );
+      if (recents[0] && !selectedCity) {
+        console.log("Navbar: Initializing city from localStorage:", recents[0]);
+        setSelectedCity(recents[0]);
+      }
     } catch {}
   }, [selectedCity, setSelectedCity]);
 
   useEffect(() => {
     function onClickOutside(e) {
-      if (cityRef.current && !cityRef.current.contains(e.target))
-        setCityOpen(false);
+      const isInsideCity =
+        (cityRef.current && cityRef.current.contains(e.target)) ||
+        (mobileCityRef.current && mobileCityRef.current.contains(e.target));
+
+      if (!isInsideCity) setCityOpen(false);
+
       if (profileRef.current && !profileRef.current.contains(e.target))
         setProfileOpen(false);
     }
@@ -1309,10 +1509,10 @@ export default function Navbar() {
       e.preventDefault();
       if (!searchQuery.trim()) return;
       const recentSearches = JSON.parse(
-        localStorage.getItem("thulomart_recent_searches") || "[]",
+        localStorage.getItem("gharsedeal_recent_searches") || "[]",
       );
       localStorage.setItem(
-        "thulomart_recent_searches",
+        "gharsedeal_recent_searches",
         JSON.stringify(
           [
             searchQuery,
@@ -1415,7 +1615,7 @@ export default function Navbar() {
           <Link href="/" className="hidden sm:flex items-center flex-shrink-0">
             <Image
               src={appLogo}
-              alt="ThuloMart Logo"
+              alt="GharSeDeal Logo"
               width={183}
               height={45}
               priority
@@ -1430,7 +1630,9 @@ export default function Navbar() {
               aria-label={`Selected city: ${displayCity || "Select City"}. Click to change`}
               aria-expanded={cityOpen}
               style={{
-                border: cityOpen ? "1.5px solid #0481ff" : "1.5px solid #000000",
+                border: cityOpen
+                  ? "1.5px solid #0481ff"
+                  : "1.5px solid #000000",
                 background: cityOpen ? "rgba(23,200,163,0.04)" : "white",
               }}
             >
@@ -1625,7 +1827,7 @@ export default function Navbar() {
                     <ProfileDropdown
                       onClose={() => setProfileOpen(false)}
                       onLogout={() => {
-                        localStorage.removeItem("thulomart_token");
+                        localStorage.removeItem("gharsedeal_token");
                         setIsLoggedIn(false);
                         setProfileOpen(false);
                       }}
@@ -1650,7 +1852,8 @@ export default function Navbar() {
 
         {/* Mobile location bar */}
         <div
-          className="lg:hidden px-4 py-2"
+          ref={mobileCityRef}
+          className="lg:hidden px-4 py-2 relative"
           style={{ borderTop: "1px solid rgba(0,0,0,0.06)" }}
         >
           <button
@@ -1672,14 +1875,18 @@ export default function Navbar() {
             />
           </button>
           {cityOpen && (
-            <div className="absolute left-3 right-3 top-full z-50 mt-1">
+            <div className="mobile-location-dropdown-wrapper">
               <LocationDropdown
                 selectedCity={selectedCity}
                 onSelect={(city) => {
+                  console.log("Navbar (Mobile): Selected city:", city);
                   setSelectedCity(city);
                   setCityOpen(false);
                 }}
-                onClose={() => setCityOpen(false)}
+                onClose={() => {
+                  console.log("Navbar (Mobile): Closing dropdown");
+                  setCityOpen(false);
+                }}
               />
             </div>
           )}

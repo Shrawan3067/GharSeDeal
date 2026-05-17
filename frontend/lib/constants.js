@@ -1,8 +1,8 @@
 // lib/constants.js
 
-export const APP_NAME = 'ThuloMart';
-export const APP_TAGLINE = "Nepal's #1 Service & Local Marketplace";
-export const APP_URL = 'https://thulomart.com.np';
+export const APP_NAME = 'GharSeDeal';
+export const APP_TAGLINE = "India's #1 Service & Local Marketplace";
+export const APP_URL = 'https://gharsedeal.com';
 
 export const PRICE_TYPES = ['fixed', 'negotiable', 'per visit', 'per month', 'per day', 'per service'];
 
@@ -14,7 +14,7 @@ export const LISTING_STATUSES = {
 };
 
 export const BOOST_PLANS = [
-  { id: 'basic',  "name": "thulomart-frontend", price: 299, duration: '3 days', highlights: 100, badge: 'Featured' },
+  { id: 'basic',  "name": "gharsedeal-frontend", price: 299, duration: '3 days', highlights: 100, badge: 'Featured' },
   { id: 'pro', name: 'Pro Boost', price: 599, duration: '7 days', highlights: 300, badge: 'Top Listed', popular: true },
   { id: 'premium', name: 'Premium Boost', price: 999, duration: '15 days', highlights: 700, badge: 'Premium', extra: 'WhatsApp Priority' },
 ];

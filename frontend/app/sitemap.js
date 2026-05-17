@@ -1,7 +1,7 @@
 import { CATEGORIES, CITIES } from '../lib/categories';
 import { slugifyCity } from '../lib/urlHelpers';
 
-const BASE_URL = 'https://suwidh.com.np';
+const BASE_URL = 'https://gharsedeal.com';
 
 export default function sitemap() {
   const now = new Date().toISOString();

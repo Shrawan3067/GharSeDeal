@@ -127,7 +127,7 @@ export default function CategoryContent({
   );
   const displayName =
     subInfo?.name || catInfo?.name || effectiveCategory?.replace(/-/g, " ");
-  const cityDisplay = selectedCity || "Nepal";
+  const cityDisplay = selectedCity || "India";
 
   const activeFilterCount = [
     priceMin,

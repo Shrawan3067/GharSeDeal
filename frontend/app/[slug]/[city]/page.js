@@ -1,8 +1,15 @@
+import { notFound } from 'next/navigation';
 import { CATEGORIES } from '../../../lib/categories';
-import { deslugifyCity, findCategoryForSubcategory, slugifyCity } from '../../../lib/urlHelpers';
+import {
+  deslugifyCity,
+  findCategoryForSubcategory,
+  slugifyCity,
+  isKnownSlug,
+  isValidCitySlug,
+} from '../../../lib/urlHelpers';
 import CategoryContent from './CategoryContent';
 
-const BASE_URL = 'https://thulomart.com';
+const BASE_URL = 'https://gharsedeal.com';
 
 function getInfo(slug) {
   // Check if slug is a category
@@ -22,17 +29,23 @@ function getInfo(slug) {
 
 export async function generateMetadata({ params }) {
   const { slug, city } = params;
+
+  // Validate parameters
+  if (!isKnownSlug(slug) || !isValidCitySlug(city)) {
+    notFound();
+  }
+
   const cityName = deslugifyCity(city);
   const { displayName } = getInfo(slug);
 
   const title = `${displayName} in ${cityName}`;
-  const description = `Browse ${displayName.toLowerCase()} listings in ${cityName}. Find the best deals on ThuloMart, Nepal's #1 marketplace.`;
+  const description = `Browse ${displayName.toLowerCase()} listings in ${cityName}. Find the best deals on GharSeDeal, India's #1 marketplace.`;
 
   return {
     title,
     description,
     openGraph: {
-      title: `${title} | ThuloMart`,
+      title: `${title} | GharSeDeal`,
       description,
       url: `${BASE_URL}/${slug}/${city}`,
       type: 'website',
@@ -45,6 +58,12 @@ export async function generateMetadata({ params }) {
 
 export default function CategoryPage({ params }) {
   const { slug, city } = params;
+
+  // Validate parameters
+  if (!isKnownSlug(slug) || !isValidCitySlug(city)) {
+    notFound();
+  }
+
   const cityName = deslugifyCity(city);
   const { catInfo, subInfo } = getInfo(slug);
 

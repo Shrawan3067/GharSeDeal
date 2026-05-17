@@ -1,7 +1,8 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import "./dashboard.css";
 
-// ─── Icon Components (inline SVG, no external deps) ────────────────────────
+/* ══════════════ ICON HELPER ══════════════ */
 const Icon = ({
   d,
   size = 16,
@@ -54,7 +55,6 @@ const icons = {
     "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z",
   ],
-  map: ["M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z", "M8 2v16M16 6v16"],
   package: [
     "M12.89 1.45l8 4A2 2 0 0 1 22 7.24v9.53a2 2 0 0 1-1.11 1.79l-8 4a2 2 0 0 1-1.79 0l-8-4A2 2 0 0 1 2 16.77V7.24a2 2 0 0 1 1.11-1.79l8-4a2 2 0 0 1 1.78 0z",
     "M2.32 6.16L12 11l9.68-4.84",
@@ -66,8 +66,6 @@ const icons = {
     "M8.21 13.89 7 23l5-3 5 3-1.21-9.12",
   ],
   msg: ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"],
-  heart:
-    "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z",
   bookmark: "M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z",
   share: [
     "M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8",
@@ -75,13 +73,11 @@ const icons = {
     "M12 2v13",
   ],
   search: ["M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0"],
-  filter: "M22 3H2l8 9.46V19l4 2v-8.54L22 3z",
   x: ["M18 6 6 18", "M6 6l12 12"],
   arrowUp: ["M7 17l9.2-9.2M17 17V7H7"],
-  chevDown: "M6 9l6 6 6-6",
-  toggle: ["M18 20H8", "M18 4H8", "M2 9.01V15", "M22 9.01V15"],
-  refresh:
-    "M23 4v6h-6M1 20v-6h6M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15",
+  calendar: ["M3 4h18v18H3z", "M16 2v4M8 2v4", "M3 10h18"],
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  bar: ["M18 20V10", "M12 20V4", "M6 20v-6"],
   copy: [
     "M20 9H11a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z",
     "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 0 2 2v1",
@@ -91,30 +87,21 @@ const icons = {
     "M19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
     "M5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z",
   ],
-  external: [
-    "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
-    "M15 3h6v6",
-    "M10 14 21 3",
-  ],
-  calendar: ["M3 4h18v18H3z", "M16 2v4M8 2v4M3 10h18"],
-  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
-  bar: ["M18 20V10", "M12 20V4", "M6 20v-6"],
 };
 
-// ─── Mock Data ────────────────────────────────────────────────────────────────
+/* ══════════════ DATA ══════════════ */
 const USER = {
   name: "Arjun Mehta",
   phone: "+977 98-4523-1890",
   rating: 4.8,
   reviews: 26,
   verified: true,
-  avatar: null,
   initials: "AM",
   memberSince: "2024",
-  location: "Kathmandu",
+  location: "Bengaluru",
 };
 
-const STATS = {
+const STATS_DATA = {
   totalListings: 12,
   activeListings: 8,
   totalViews: "3,291",
@@ -207,7 +194,6 @@ const REVIEWS = [
     from: "Sunita Shrestha",
     ago: "2 days ago",
     initials: "SS",
-    color: "#E8F5E9",
   },
   {
     rating: 4,
@@ -215,15 +201,13 @@ const REVIEWS = [
     from: "Binod Karki",
     ago: "1 week ago",
     initials: "BK",
-    color: "#E3F2FD",
   },
   {
     rating: 5,
-    text: "Best in Kathmandu! Fixed everything in one day. Highly recommended.",
+    text: "Best in Bengaluru! Fixed everything in one day. Highly recommended.",
     from: "Pratima Maharjan",
     ago: "2 weeks ago",
     initials: "PM",
-    color: "#FFF3E0",
   },
 ];
 
@@ -234,7 +218,8 @@ const BOOST_PLANS = [
     price: 299,
     duration: "3 days",
     views: "500+",
-    gradient: "linear-gradient(135deg, #667EEA, #764BA2)",
+    accent: "#1A4FD6",
+    bg: "#EBF0FF",
   },
   {
     id: "pro",
@@ -242,7 +227,8 @@ const BOOST_PLANS = [
     price: 599,
     duration: "7 days",
     views: "1,500+",
-    gradient: "linear-gradient(135deg, #F093FB, #F5576C)",
+    accent: "#C94F0A",
+    bg: "#FFF2EB",
     popular: true,
   },
   {
@@ -251,85 +237,59 @@ const BOOST_PLANS = [
     price: 999,
     duration: "15 days",
     views: "5,000+",
-    gradient: "linear-gradient(135deg, #4ECDC4, #44CF6C)",
+    accent: "#5E2BAC",
+    bg: "#F4EFFF",
   },
 ];
 
-// ─── Animated Counter ─────────────────────────────────────────────────────────
-function Counter({ value, prefix = "", suffix = "" }) {
+/* ══════════════ ANIMATED COUNTER ══════════════ */
+function Counter({ value }) {
   const [count, setCount] = useState(0);
   const num =
     typeof value === "string" ? parseInt(value.replace(/,/g, "")) : value;
   useEffect(() => {
     if (isNaN(num)) return;
     let start = 0;
-    const end = num;
-    const duration = 1000;
-    const increment = end / (duration / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
+    const duration = 900;
+    const inc = num / (duration / 16);
+    const t = setInterval(() => {
+      start += inc;
+      if (start >= num) {
+        setCount(num);
+        clearInterval(t);
       } else setCount(Math.floor(start));
     }, 16);
-    return () => clearInterval(timer);
+    return () => clearInterval(t);
   }, [num]);
-  if (isNaN(num))
-    return (
-      <>
-        {prefix}
-        {value}
-        {suffix}
-      </>
-    );
-  return (
-    <>
-      {prefix}
-      {count.toLocaleString()}
-      {suffix}
-    </>
-  );
+  if (isNaN(num)) return <>{value}</>;
+  return <>{count.toLocaleString()}</>;
 }
 
-// ─── Sparkline ────────────────────────────────────────────────────────────────
-function Sparkline({ data, color = "#10B981", height = 40 }) {
-  const max = Math.max(...data);
-  const min = Math.min(...data);
-  const range = max - min || 1;
-  const w = 120;
-  const h = height;
-  const points = data
-    .map((v, i) => {
-      const x = (i / (data.length - 1)) * w;
-      const y = h - ((v - min) / range) * h;
-      return `${x},${y}`;
-    })
+/* ══════════════ SPARKLINE ══════════════ */
+function Sparkline({ data, color = "#1A4FD6", height = 40 }) {
+  const max = Math.max(...data),
+    min = Math.min(...data),
+    range = max - min || 1;
+  const w = 120,
+    h = height;
+  const pts = data
+    .map(
+      (v, i) => `${(i / (data.length - 1)) * w},${h - ((v - min) / range) * h}`,
+    )
     .join(" ");
-  const area = `M0,${h} ${data
-    .map((v, i) => {
-      const x = (i / (data.length - 1)) * w;
-      const y = h - ((v - min) / range) * h;
-      return `${x},${y}`;
-    })
-    .join(" ")} ${w},${h} Z`;
+  const area = `M0,${h} ${data.map((v, i) => `${(i / (data.length - 1)) * w},${h - ((v - min) / range) * h}`).join(" ")} ${w},${h} Z`;
+  const id = `sg${color.replace(/[^a-z0-9]/gi, "")}`;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height }}>
       <defs>
-        <linearGradient
-          id={`sg-${color.replace("#", "")}`}
-          x1="0"
-          y1="0"
-          x2="0"
-          y2="1"
-        >
-          <stop offset="0%" stopColor={color} stopOpacity="0.25" />
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity=".22" />
           <stop offset="100%" stopColor={color} stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path d={area} fill={`url(#sg-${color.replace("#", "")})`} />
+      <path d={area} fill={`url(#${id})`} />
       <polyline
-        points={points}
+        points={pts}
         fill="none"
         stroke={color}
         strokeWidth="2"
@@ -340,23 +300,15 @@ function Sparkline({ data, color = "#10B981", height = 40 }) {
   );
 }
 
-// ─── Bar Chart ────────────────────────────────────────────────────────────────
+/* ══════════════ BAR CHART ══════════════ */
 function BarChart({ data }) {
   const max = Math.max(...data.map((d) => d.views));
-  const [hovered, setHovered] = useState(null);
+  const [hov, setHov] = useState(null);
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "flex-end",
-        gap: 8,
-        height: 120,
-        padding: "0 4px",
-      }}
-    >
+    <div className="bar-chart-container">
       {data.map((d, i) => {
         const pct = (d.views / max) * 100;
-        const isHov = hovered === i;
+        const isH = hov === i;
         return (
           <div
             key={i}
@@ -367,20 +319,20 @@ function BarChart({ data }) {
               alignItems: "center",
               gap: 6,
             }}
-            onMouseEnter={() => setHovered(i)}
-            onMouseLeave={() => setHovered(null)}
+            onMouseEnter={() => setHov(i)}
+            onMouseLeave={() => setHov(null)}
           >
-            {isHov && (
+            {isH && (
               <div
                 style={{
-                  background: "#0A0A0A",
-                  color: "#fff",
+                  background: "var(--text-1)",
+                  color: "var(--surface)",
                   borderRadius: 6,
                   padding: "3px 8px",
                   fontSize: 11,
-                  fontWeight: 600,
+                  fontWeight: 700,
                   whiteSpace: "nowrap",
-                  fontFamily: "DM Mono, monospace",
+                  fontFamily: "var(--font-mono)",
                 }}
               >
                 {d.views} views
@@ -392,19 +344,19 @@ function BarChart({ data }) {
                 height: `${pct}%`,
                 minHeight: 4,
                 borderRadius: "6px 6px 0 0",
-                background: isHov
-                  ? "linear-gradient(180deg, #6366F1, #4F46E5)"
-                  : "linear-gradient(180deg, #A5B4FC, #818CF8)",
-                transition: "all 0.2s ease",
+                background: isH
+                  ? "linear-gradient(180deg,#4A7AFF,#1A4FD6)"
+                  : "linear-gradient(180deg,#A8BFFF,#6E97FF)",
+                transition: "all .18s",
                 cursor: "default",
               }}
             />
             <span
               style={{
                 fontSize: 10,
-                color: "#94A3B8",
-                fontWeight: 500,
-                fontFamily: "DM Mono, monospace",
+                color: "var(--text-4)",
+                fontWeight: 600,
+                fontFamily: "var(--font-mono)",
               }}
             >
               {d.day}
@@ -416,7 +368,7 @@ function BarChart({ data }) {
   );
 }
 
-// ─── Stat Card ────────────────────────────────────────────────────────────────
+/* ══════════════ STAT CARD ══════════════ */
 function StatCard({
   label,
   value,
@@ -426,48 +378,31 @@ function StatCard({
   trend,
   trendPositive = true,
   sparkData,
-  accent,
+  accent = "#1A4FD6",
 }) {
   return (
-    <div
-      style={{
-        background: "#fff",
-        borderRadius: 20,
-        padding: "20px 22px",
-        border: "1px solid #F1F5F9",
-        position: "relative",
-        overflow: "hidden",
-        transition: "box-shadow 0.2s, transform 0.2s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 12px 32px rgba(0,0,0,0.09)";
-        e.currentTarget.style.transform = "translateY(-2px)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.boxShadow = "none";
-        e.currentTarget.style.transform = "none";
-      }}
-    >
+    <div className="card stat-hover">
       <div
         style={{
           position: "absolute",
           top: 0,
           right: 0,
-          width: 80,
-          height: 80,
-          background: accent + "18",
-          borderRadius: "0 20px 0 100%",
+          width: 72,
+          height: 72,
+          background: accent + "14",
+          borderRadius: "0 18px 0 100%",
+          pointerEvents: "none",
         }}
       />
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <span
           style={{
-            fontSize: 11,
-            fontWeight: 600,
-            color: "#94A3B8",
-            letterSpacing: "0.08em",
+            fontSize: 10,
+            fontWeight: 700,
+            color: "var(--text-4)",
+            letterSpacing: ".08em",
             textTransform: "uppercase",
-            fontFamily: "DM Mono, monospace",
+            fontFamily: "var(--font-mono)",
           }}
         >
           {label}
@@ -482,11 +417,11 @@ function StatCard({
         >
           <span
             style={{
-              fontSize: 30,
-              fontWeight: 800,
-              color: "#0F172A",
+              fontSize: 28,
+              fontWeight: 900,
+              color: "var(--text-1)",
               letterSpacing: "-1px",
-              fontFamily: '"Syne", sans-serif',
+              lineHeight: 1,
             }}
           >
             {prefix}
@@ -499,19 +434,30 @@ function StatCard({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            gap: 8,
           }}
         >
-          {sub && <span style={{ fontSize: 12, color: "#94A3B8" }}>{sub}</span>}
+          {sub && (
+            <span
+              style={{ fontSize: 11, color: "var(--text-3)", fontWeight: 600 }}
+            >
+              {sub}
+            </span>
+          )}
           {trend && (
             <span
               style={{
                 fontSize: 11,
-                fontWeight: 700,
-                color: trendPositive ? "#10B981" : "#EF4444",
-                background: trendPositive ? "#ECFDF5" : "#FEF2F2",
-                padding: "2px 8px",
+                fontWeight: 800,
+                color: trendPositive ? "var(--success)" : "var(--danger)",
+                background: trendPositive
+                  ? "var(--success-light)"
+                  : "var(--danger-light)",
+                border: `1px solid ${trendPositive ? "var(--success-border)" : "var(--danger-border)"}`,
+                padding: "2px 9px",
                 borderRadius: 20,
-                fontFamily: "DM Mono, monospace",
+                fontFamily: "var(--font-mono)",
+                whiteSpace: "nowrap",
               }}
             >
               {trendPositive ? "↑" : "↓"} {trend}
@@ -520,7 +466,7 @@ function StatCard({
         </div>
         {sparkData && (
           <div style={{ marginTop: 8 }}>
-            <Sparkline data={sparkData} color={accent} height={36} />
+            <Sparkline data={sparkData} color={accent} height={34} />
           </div>
         )}
       </div>
@@ -528,49 +474,20 @@ function StatCard({
   );
 }
 
-// ─── Listing Card ─────────────────────────────────────────────────────────────
+/* ══════════════ LISTING ROW ══════════════ */
 function ListingRow({ listing, onBoost, onDelete }) {
   const [confirm, setConfirm] = useState(false);
   const [active, setActive] = useState(listing.status === "active");
   const [menu, setMenu] = useState(false);
+
   return (
-    <div
-      style={{
-        background: "#fff",
-        borderRadius: 16,
-        border: `1px solid ${active ? "#F1F5F9" : "#E2E8F0"}`,
-        overflow: "hidden",
-        opacity: active ? 1 : 0.65,
-        transition: "all 0.2s",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "stretch", gap: 0 }}>
-        {/* Image placeholder */}
-        <div
-          style={{
-            width: 88,
-            flexShrink: 0,
-            background: "linear-gradient(135deg, #F8FAFF, #EEF2FF)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 32,
-            borderRight: "1px solid #F1F5F9",
-          }}
-        >
-          {listing.image}
-        </div>
+    <div className="listing-row" style={{ opacity: active ? 1 : 0.6 }}>
+      <div style={{ display: "flex", alignItems: "stretch", width: "100%" }}>
+        {/* Emoji thumb */}
+        <div className="listing-image-box">{listing.image}</div>
+
         {/* Content */}
-        <div
-          style={{
-            flex: 1,
-            padding: "14px 16px",
-            minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            gap: 6,
-          }}
-        >
+        <div className="listing-content">
           <div
             style={{
               display: "flex",
@@ -585,7 +502,7 @@ function ListingRow({ listing, onBoost, onDelete }) {
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  marginBottom: 2,
+                  marginBottom: 3,
                 }}
               >
                 <span
@@ -593,7 +510,7 @@ function ListingRow({ listing, onBoost, onDelete }) {
                     width: 7,
                     height: 7,
                     borderRadius: "50%",
-                    background: active ? "#10B981" : "#94A3B8",
+                    background: active ? "var(--success)" : "var(--text-4)",
                     flexShrink: 0,
                   }}
                 />
@@ -601,10 +518,11 @@ function ListingRow({ listing, onBoost, onDelete }) {
                   <span
                     style={{
                       fontSize: 10,
-                      fontWeight: 700,
-                      background: "linear-gradient(135deg, #F59E0B, #EF4444)",
+                      fontWeight: 800,
+                      background:
+                        "linear-gradient(135deg,var(--orange),#E84949)",
                       color: "#fff",
-                      padding: "1px 8px",
+                      padding: "2px 9px",
                       borderRadius: 20,
                       display: "flex",
                       alignItems: "center",
@@ -617,41 +535,21 @@ function ListingRow({ listing, onBoost, onDelete }) {
                 <span
                   style={{
                     fontSize: 10,
-                    color: "#94A3B8",
-                    fontFamily: "DM Mono, monospace",
+                    color: "var(--text-4)",
+                    fontFamily: "var(--font-mono)",
+                    fontWeight: 600,
                   }}
                 >
                   {listing.category}
                 </span>
               </div>
-              <h3
-                style={{
-                  fontSize: 13,
-                  fontWeight: 700,
-                  color: "#0F172A",
-                  margin: 0,
-                  fontFamily: '"Syne", sans-serif',
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  maxWidth: 280,
-                }}
-              >
-                {listing.title}
-              </h3>
-              <p
-                style={{
-                  fontSize: 16,
-                  fontWeight: 800,
-                  color: "#4F46E5",
-                  margin: "2px 0 0",
-                  fontFamily: '"Syne", sans-serif',
-                  letterSpacing: "-0.5px",
-                }}
-              >
+              <h3 className="listing-title">{listing.title}</h3>
+              <p className="listing-price">
                 ₹ {listing.price.toLocaleString()}
               </p>
             </div>
+
+            {/* Menu */}
             <div style={{ position: "relative", flexShrink: 0 }}>
               <button
                 onClick={() => setMenu(!menu)}
@@ -659,9 +557,9 @@ function ListingRow({ listing, onBoost, onDelete }) {
                   padding: "6px 8px",
                   borderRadius: 8,
                   border: "none",
-                  background: menu ? "#F1F5F9" : "transparent",
+                  background: menu ? "var(--surface-2)" : "transparent",
                   cursor: "pointer",
-                  color: "#64748B",
+                  color: "var(--text-3)",
                   display: "flex",
                   alignItems: "center",
                 }}
@@ -681,10 +579,10 @@ function ListingRow({ listing, onBoost, onDelete }) {
                       top: "100%",
                       marginTop: 4,
                       width: 160,
-                      background: "#fff",
-                      borderRadius: 12,
-                      boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
-                      border: "1px solid #F1F5F9",
+                      background: "var(--surface)",
+                      borderRadius: var_r_lg,
+                      boxShadow: "var(--shadow-lg)",
+                      border: "1.5px solid var(--border)",
                       padding: "6px 0",
                       zIndex: 50,
                     }}
@@ -702,29 +600,30 @@ function ListingRow({ listing, onBoost, onDelete }) {
                           display: "flex",
                           alignItems: "center",
                           gap: 10,
-                          padding: "8px 14px",
+                          padding: "9px 14px",
                           border: "none",
                           background: "none",
                           cursor: "pointer",
-                          fontSize: 12,
-                          color: "#374151",
+                          fontSize: 13,
+                          color: "var(--text-2)",
                           textAlign: "left",
+                          fontFamily: "var(--font)",
                         }}
                         onMouseEnter={(e) =>
-                          (e.currentTarget.style.background = "#F8FAFC")
+                          (e.currentTarget.style.background =
+                            "var(--surface-2)")
                         }
                         onMouseLeave={(e) =>
                           (e.currentTarget.style.background = "none")
                         }
                       >
-                        <Icon d={ic} size={13} />
-                        {lbl}
+                        <Icon d={ic} size={13} stroke="var(--text-3)" /> {lbl}
                       </button>
                     ))}
                     <div
                       style={{
                         height: 1,
-                        background: "#F1F5F9",
+                        background: "var(--border)",
                         margin: "4px 0",
                       }}
                     />
@@ -738,22 +637,24 @@ function ListingRow({ listing, onBoost, onDelete }) {
                         display: "flex",
                         alignItems: "center",
                         gap: 10,
-                        padding: "8px 14px",
+                        padding: "9px 14px",
                         border: "none",
                         background: "none",
                         cursor: "pointer",
-                        fontSize: 12,
-                        color: "#EF4444",
+                        fontSize: 13,
+                        color: "var(--danger)",
                         textAlign: "left",
+                        fontFamily: "var(--font)",
                       }}
                       onMouseEnter={(e) =>
-                        (e.currentTarget.style.background = "#FEF2F2")
+                        (e.currentTarget.style.background =
+                          "var(--danger-light)")
                       }
                       onMouseLeave={(e) =>
                         (e.currentTarget.style.background = "none")
                       }
                     >
-                      <Icon d={icons.trash} size={13} />
+                      <Icon d={icons.trash} size={13} stroke="var(--danger)" />{" "}
                       Delete
                     </button>
                   </div>
@@ -761,62 +662,64 @@ function ListingRow({ listing, onBoost, onDelete }) {
               )}
             </div>
           </div>
-          {/* Stats */}
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+
+          {/* Meta stats */}
+          <div className="listing-stats">
             {[
               {
                 icon: icons.eye,
                 val: `${listing.views} views`,
-                color: "#6366F1",
+                color: "var(--accent)",
               },
               {
                 icon: icons.phone,
                 val: `${listing.contacts} contacts`,
-                color: "#10B981",
+                color: "var(--success)",
               },
-              { icon: icons.calendar, val: listing.postedAt, color: "#94A3B8" },
+              {
+                icon: icons.calendar,
+                val: listing.postedAt,
+                color: "var(--text-4)",
+              },
             ].map(({ icon, val, color }) => (
-              <span
-                key={val}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  fontSize: 11,
-                  color: "#64748B",
-                }}
-              >
-                <Icon d={icon} size={11} stroke={color} />
-                {val}
+              <span key={val} className="stat-item">
+                <Icon d={icon} size={11} stroke={color} /> {val}
               </span>
             ))}
           </div>
-          {/* Low views prompt */}
+
+          {/* Low-views prompt */}
           {listing.lowViews && active && (
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                background: "linear-gradient(135deg, #FFFBEB, #FEF3C7)",
-                border: "1px solid #FDE68A",
+                background: "var(--warning-light)",
+                border: "1.5px solid var(--warning-border)",
                 borderRadius: 10,
-                padding: "7px 12px",
+                padding: "8px 12px",
               }}
             >
-              <span style={{ fontSize: 11, color: "#92400E", fontWeight: 600 }}>
+              <span
+                style={{
+                  fontSize: 11,
+                  color: "var(--warning)",
+                  fontWeight: 700,
+                }}
+              >
                 ⚠️ Views are lower than usual
               </span>
               <button
                 onClick={() => onBoost(listing)}
                 style={{
                   fontSize: 11,
-                  fontWeight: 700,
+                  fontWeight: 800,
                   color: "#fff",
-                  background: "linear-gradient(135deg, #F59E0B, #EF4444)",
+                  background: "linear-gradient(135deg,var(--orange),#E84949)",
                   border: "none",
                   borderRadius: 8,
-                  padding: "4px 12px",
+                  padding: "5px 12px",
                   cursor: "pointer",
                   display: "flex",
                   alignItems: "center",
@@ -828,12 +731,13 @@ function ListingRow({ listing, onBoost, onDelete }) {
             </div>
           )}
         </div>
-        {/* Toggle strip */}
+
+        {/* Toggle */}
         <div
           style={{
-            width: 44,
+            width: 46,
             flexShrink: 0,
-            borderLeft: "1px solid #F1F5F9",
+            borderLeft: "1.5px solid var(--border)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -843,46 +747,49 @@ function ListingRow({ listing, onBoost, onDelete }) {
             onClick={() => setActive(!active)}
             title={active ? "Deactivate" : "Activate"}
             style={{
-              width: 28,
-              height: 16,
-              borderRadius: 8,
-              background: active ? "#4F46E5" : "#E2E8F0",
+              width: 30,
+              height: 17,
+              borderRadius: 9,
+              background: active ? "var(--accent)" : "var(--surface-3)",
               border: "none",
               cursor: "pointer",
               position: "relative",
-              transition: "background 0.2s",
+              transition: "background .2s",
               padding: 0,
             }}
           >
             <span
               style={{
                 position: "absolute",
-                top: 2,
-                left: active ? 14 : 2,
+                top: 2.5,
+                left: active ? 15 : 2.5,
                 width: 12,
                 height: 12,
                 borderRadius: "50%",
                 background: "#fff",
-                transition: "left 0.2s",
-                boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
+                transition: "left .2s",
+                boxShadow: "0 1px 4px rgba(0,0,0,.25)",
               }}
             />
           </button>
         </div>
       </div>
+
       {/* Delete confirm */}
       {confirm && (
         <div
           style={{
-            borderTop: "1px solid #FEE2E2",
-            background: "#FFF5F5",
+            borderTop: "1.5px solid var(--danger-border)",
+            background: "var(--danger-light)",
             padding: "10px 16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
-          <span style={{ fontSize: 12, color: "#991B1B", fontWeight: 600 }}>
+          <span
+            style={{ fontSize: 12, color: "var(--danger)", fontWeight: 700 }}
+          >
             Delete this listing permanently?
           </span>
           <div style={{ display: "flex", gap: 8 }}>
@@ -890,12 +797,14 @@ function ListingRow({ listing, onBoost, onDelete }) {
               onClick={() => setConfirm(false)}
               style={{
                 fontSize: 12,
-                padding: "5px 12px",
-                border: "1px solid #E2E8F0",
+                padding: "6px 14px",
+                border: "1.5px solid var(--border)",
                 borderRadius: 8,
-                background: "#fff",
+                background: "var(--surface)",
                 cursor: "pointer",
-                color: "#374151",
+                color: "var(--text-1)",
+                fontFamily: "var(--font)",
+                fontWeight: 700,
               }}
             >
               Cancel
@@ -907,13 +816,14 @@ function ListingRow({ listing, onBoost, onDelete }) {
               }}
               style={{
                 fontSize: 12,
-                padding: "5px 12px",
+                padding: "6px 14px",
                 border: "none",
                 borderRadius: 8,
-                background: "#EF4444",
+                background: "var(--danger)",
                 color: "#fff",
                 cursor: "pointer",
-                fontWeight: 700,
+                fontWeight: 800,
+                fontFamily: "var(--font)",
               }}
             >
               Delete
@@ -925,7 +835,10 @@ function ListingRow({ listing, onBoost, onDelete }) {
   );
 }
 
-// ─── Modal ────────────────────────────────────────────────────────────────────
+// css var helper (used in menu dropdown corner radius)
+const var_r_lg = "var(--r-lg)";
+
+/* ══════════════ MODAL ══════════════ */
 function Modal({ open, onClose, children }) {
   if (!open) return null;
   return (
@@ -945,22 +858,25 @@ function Modal({ open, onClose, children }) {
         style={{
           position: "absolute",
           inset: 0,
-          background: "rgba(15,23,42,0.6)",
-          backdropFilter: "blur(4px)",
+          background: "rgba(0,0,0,.55)",
+          backdropFilter: "blur(6px)",
         }}
         onClick={onClose}
       />
       <div
         style={{
           position: "relative",
-          background: "#fff",
-          borderRadius: 24,
+          background: "var(--surface)",
+          borderRadius: "var(--r-2xl)",
           padding: "28px 24px",
           width: "100%",
-          maxWidth: 440,
+          maxWidth: 460,
           maxHeight: "90vh",
           overflowY: "auto",
-          boxShadow: "0 25px 60px rgba(0,0,0,0.25)",
+          boxShadow: "var(--shadow-xl)",
+          margin: "auto",
+          border: "1.5px solid var(--border)",
+          animation: "slideUp .28s cubic-bezier(.34,1.56,.64,1)",
         }}
       >
         <button
@@ -969,16 +885,16 @@ function Modal({ open, onClose, children }) {
             position: "absolute",
             top: 16,
             right: 16,
-            width: 32,
-            height: 32,
-            borderRadius: 8,
-            border: "1px solid #E2E8F0",
-            background: "#fff",
+            width: 34,
+            height: 34,
+            borderRadius: 9,
+            border: "1.5px solid var(--border)",
+            background: "var(--surface-2)",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#94A3B8",
+            color: "var(--text-3)",
           }}
         >
           <Icon d={icons.x} size={14} />
@@ -989,7 +905,7 @@ function Modal({ open, onClose, children }) {
   );
 }
 
-// ─── Main Dashboard ───────────────────────────────────────────────────────────
+/* ══════════════ MAIN DASHBOARD ══════════════ */
 export default function Dashboard() {
   const [listings, setListings] = useState(LISTINGS);
   const [activeTab, setActiveTab] = useState("listings");
@@ -1033,234 +949,48 @@ export default function Dashboard() {
     { id: "saved", label: "Saved", icon: icons.bookmark },
   ];
 
+  /* ── SECTION TITLE SHARED STYLE ── */
+  const sectionTitle = {
+    fontSize: 15,
+    fontWeight: 800,
+    color: "var(--text-1)",
+    margin: "0 0 2px",
+  };
+  const sectionSub = {
+    fontSize: 11,
+    color: "var(--text-4)",
+    margin: 0,
+    fontFamily: "var(--font-mono)",
+    fontWeight: 500,
+  };
+
   return (
     <>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
-        * { box-sizing: border-box; }
-        body { margin: 0; background: #F8FAFF; font-family: 'DM Sans', sans-serif; }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
-        .tab-pill:hover { background: #F1F5F9 !important; }
-        .stat-hover:hover { box-shadow: 0 12px 32px rgba(99,102,241,0.12) !important; transform: translateY(-2px) !important; }
-        input:focus { outline: none !important; }
-        select:focus { outline: none !important; }
-        button:focus { outline: none !important; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-        .animate-in { animation: slideUp 0.4s ease both; }
-        .live-dot { animation: pulse 2s ease infinite; }
-      `}</style>
-
-      <div
-        style={{
-          maxWidth: 900,
-          margin: "0 auto",
-          padding: "20px 16px 40px",
-          minHeight: "100vh",
-        }}
-      >
-        {/* ── Hero Header ── */}
-        <div
-          className="animate-in"
-          style={{
-            background:
-              "linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #1E3A5F 100%)",
-            borderRadius: 28,
-            padding: "28px 28px 0",
-            marginBottom: 20,
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          {/* Decorative circles */}
-          <div
-            style={{
-              position: "absolute",
-              top: -40,
-              right: -40,
-              width: 220,
-              height: 220,
-              borderRadius: "50%",
-              background: "rgba(99,102,241,0.15)",
-              pointerEvents: "none",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              bottom: -60,
-              left: "30%",
-              width: 180,
-              height: 180,
-              borderRadius: "50%",
-              background: "rgba(16,185,129,0.08)",
-              pointerEvents: "none",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: 80,
-              right: "25%",
-              width: 6,
-              height: 6,
-              borderRadius: "50%",
-              background: "#818CF8",
-              opacity: 0.6,
-              pointerEvents: "none",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: 40,
-              right: "40%",
-              width: 3,
-              height: 3,
-              borderRadius: "50%",
-              background: "#34D399",
-              opacity: 0.8,
-              pointerEvents: "none",
-            }}
-          />
-
+      <div className="dashboard-container">
+        {/* ══════════════ HERO ══════════════ */}
+        <div className="hero-header animate-in">
           {/* Top row */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-start",
-              justifyContent: "space-between",
-              marginBottom: 24,
-              position: "relative",
-            }}
-          >
+          <div className="hero-top-row">
             <div>
-              <p
-                style={{
-                  color: "rgba(255,255,255,0.4)",
-                  fontSize: 12,
-                  margin: "0 0 4px",
-                  fontFamily: "DM Mono, monospace",
-                }}
-              >
-                {greeting} ✦
-              </p>
-              <h1
-                style={{
-                  color: "#fff",
-                  fontSize: 26,
-                  fontWeight: 800,
-                  margin: 0,
-                  fontFamily: '"Syne", sans-serif',
-                  letterSpacing: "-0.5px",
-                }}
-              >
-                {USER.name}
-              </h1>
+              <p className="hero-greeting">{greeting} ✦</p>
+              <h1 className="hero-name">{USER.name}</h1>
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div className="hero-actions">
               {[icons.bell, icons.settings].map((ic, i) => (
-                <button
-                  key={i}
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: 12,
-                    background: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    cursor: "pointer",
-                    color: "rgba(255,255,255,0.7)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    position: "relative",
-                    transition: "background 0.2s",
-                  }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.background =
-                      "rgba(255,255,255,0.16)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.background =
-                      "rgba(255,255,255,0.08)")
-                  }
-                >
-                  <Icon d={ic} size={15} stroke="currentColor" />
-                  {i === 0 && (
-                    <span
-                      style={{
-                        position: "absolute",
-                        top: -2,
-                        right: -2,
-                        width: 14,
-                        height: 14,
-                        background: "#EF4444",
-                        borderRadius: "50%",
-                        border: "2px solid #0F172A",
-                        fontSize: 8,
-                        color: "#fff",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontWeight: 700,
-                      }}
-                    >
-                      3
-                    </span>
-                  )}
+                <button key={i} className="icon-btn">
+                  <Icon d={ic} size={15} />
+                  {i === 0 && <span className="notification-badge">3</span>}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Profile row */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: 16,
-              position: "relative",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              {/* Avatar */}
-              <div style={{ position: "relative", flexShrink: 0 }}>
-                <div
-                  style={{
-                    width: 68,
-                    height: 68,
-                    borderRadius: 20,
-                    background: "linear-gradient(135deg, #6366F1, #8B5CF6)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: 24,
-                    fontWeight: 800,
-                    color: "#fff",
-                    fontFamily: '"Syne", sans-serif',
-                    border: "2px solid rgba(255,255,255,0.15)",
-                  }}
-                >
-                  {USER.initials}
-                </div>
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: -3,
-                    right: -3,
-                    width: 22,
-                    height: 22,
-                    borderRadius: "50%",
-                    background: "linear-gradient(135deg, #10B981, #34D399)",
-                    border: "2px solid #0F172A",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
+          {/* Profile */}
+          <div className="profile-row">
+            <div className="profile-info-group">
+              <div className="avatar-container">
+                <div className="avatar">{USER.initials}</div>
+                <div className="verified-badge">
                   <Icon
                     d={icons.check}
                     size={10}
@@ -1270,336 +1000,170 @@ export default function Dashboard() {
                 </div>
               </div>
               <div>
-                <div style={{ display: "flex", gap: 3, marginBottom: 5 }}>
+                <div className="stars-row">
                   {[...Array(5)].map((_, i) => (
                     <span
                       key={i}
+                      className="star"
                       style={{
-                        fontSize: 13,
                         color:
                           i < Math.floor(USER.rating)
                             ? "#FCD34D"
-                            : "rgba(255,255,255,0.2)",
+                            : "rgba(255,255,255,.18)",
                       }}
                     >
                       ★
                     </span>
                   ))}
-                  <span
-                    style={{
-                      fontSize: 11,
-                      color: "rgba(255,255,255,0.4)",
-                      marginLeft: 4,
-                      fontFamily: "DM Mono, monospace",
-                    }}
-                  >
+                  <span className="rating-text">
                     {USER.rating} · {USER.reviews} reviews
                   </span>
                 </div>
-                <div
-                  style={{ display: "flex", flexWrap: "wrap", gap: "4px 12px" }}
-                >
+                <div className="user-meta">
                   {[
                     ["📱", USER.phone],
                     ["📍", USER.location],
                     ["📅", `Since ${USER.memberSince}`],
                   ].map(([em, txt]) => (
-                    <span
-                      key={txt}
-                      style={{
-                        fontSize: 11,
-                        color: "rgba(255,255,255,0.45)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 4,
-                      }}
-                    >
+                    <span key={txt} className="meta-item">
                       {em} {txt}
                     </span>
                   ))}
                 </div>
               </div>
             </div>
-            <button
-              style={{
-                flexShrink: 0,
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                background: "linear-gradient(135deg, #4F46E5, #7C3AED)",
-                border: "none",
-                borderRadius: 14,
-                padding: "10px 20px",
-                color: "#fff",
-                fontWeight: 700,
-                fontSize: 13,
-                cursor: "pointer",
-                fontFamily: '"DM Sans", sans-serif',
-                boxShadow: "0 8px 20px rgba(99,102,241,0.4)",
-                transition: "transform 0.15s, box-shadow 0.15s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-1px)";
-                e.currentTarget.style.boxShadow =
-                  "0 12px 24px rgba(99,102,241,0.5)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "none";
-                e.currentTarget.style.boxShadow =
-                  "0 8px 20px rgba(99,102,241,0.4)";
-              }}
-            >
-              <Icon d={icons.plus} size={15} />
-              New Listing
+            <button className="new-listing-btn">
+              <Icon d={icons.plus} size={15} stroke="#0A1F5C" /> New Listing
             </button>
           </div>
 
-          {/* Profile completion bar */}
-          <div
-            style={{
-              margin: "20px -28px 0",
-              padding: "14px 28px",
-              borderTop: "1px solid rgba(255,255,255,0.07)",
-              background: "rgba(0,0,0,0.2)",
-              display: "flex",
-              alignItems: "center",
-              gap: 16,
-            }}
-          >
+          {/* Completion bar */}
+          <div className="completion-bar-container">
             <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  marginBottom: 6,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 11,
-                    color: "rgba(255,255,255,0.5)",
-                    fontWeight: 600,
-                  }}
-                >
-                  Profile Completion
-                </span>
-                <span
-                  style={{
-                    fontSize: 11,
-                    fontWeight: 700,
-                    color: "#A5B4FC",
-                    fontFamily: "DM Mono, monospace",
-                  }}
-                >
-                  {STATS.profileCompletion}%
+              <div className="completion-label-row">
+                <span className="completion-label">Profile Completion</span>
+                <span className="completion-pct">
+                  {STATS_DATA.profileCompletion}%
                 </span>
               </div>
-              <div
-                style={{
-                  height: 4,
-                  background: "rgba(255,255,255,0.08)",
-                  borderRadius: 2,
-                  overflow: "hidden",
-                }}
-              >
+              <div className="progress-track">
                 <div
-                  style={{
-                    height: "100%",
-                    width: `${STATS.profileCompletion}%`,
-                    background: "linear-gradient(90deg, #6366F1, #34D399)",
-                    borderRadius: 2,
-                    transition: "width 1s ease",
-                  }}
+                  className="progress-fill"
+                  style={{ width: `${STATS_DATA.profileCompletion}%` }}
                 />
               </div>
             </div>
-            <button
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                color: "#A5B4FC",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              Complete →
-            </button>
+            <button className="complete-btn">Complete →</button>
           </div>
         </div>
 
-        {/* ── Stats Grid ── */}
+        {/* ══════════════ STATS GRID ══════════════ */}
         <div
-          className="animate-in"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: 12,
-            marginBottom: 16,
-            animationDelay: "0.05s",
-          }}
+          className="stats-grid animate-in"
+          style={{ animationDelay: ".05s" }}
         >
           <StatCard
             label="Total Listings"
-            value={STATS.totalListings}
-            sub={`${STATS.activeListings} active`}
+            value={STATS_DATA.totalListings}
+            sub={`${STATS_DATA.activeListings} active`}
             sparkData={[8, 9, 10, 10, 11, 11, 12]}
-            accent="#6366F1"
+            accent="#1A4FD6"
           />
           <StatCard
             label="Total Views"
-            value={STATS.totalViews}
+            value={STATS_DATA.totalViews}
             trend="+12%"
             sparkData={[280, 310, 290, 340, 380, 360, 410]}
-            accent="#10B981"
+            accent="#0D7A3E"
           />
           <StatCard
             label="Contact Clicks"
-            value={STATS.contactClicks}
+            value={STATS_DATA.contactClicks}
             trend="+8%"
             sub="This month"
             sparkData={[14, 17, 15, 20, 21, 18, 24]}
-            accent="#F59E0B"
+            accent="#C94F0A"
           />
           <StatCard
             label="Avg. Rating"
             value={USER.rating}
-            suffix=""
             sub={`${USER.reviews} reviews`}
             sparkData={[4.6, 4.7, 4.6, 4.8, 4.8, 4.7, 4.8]}
-            accent="#8B5CF6"
+            accent="#5E2BAC"
           />
         </div>
 
-        {/* ── Quick Actions + Chart Row ── */}
+        {/* ══════════════ QUICK ACTIONS + CHART ══════════════ */}
         <div
-          className="animate-in"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 2fr",
-            gap: 12,
-            marginBottom: 16,
-            animationDelay: "0.1s",
-          }}
+          className="dashboard-row animate-in"
+          style={{ animationDelay: ".10s" }}
         >
           {/* Quick Actions */}
-          <div
-            style={{
-              background: "#fff",
-              borderRadius: 20,
-              padding: "18px 16px",
-              border: "1px solid #F1F5F9",
-            }}
-          >
+          <div className="card">
             <h3
               style={{
-                fontSize: 12,
-                fontWeight: 700,
-                color: "#94A3B8",
-                letterSpacing: "0.08em",
+                fontSize: 10,
+                fontWeight: 800,
+                color: "var(--text-4)",
+                letterSpacing: ".08em",
                 textTransform: "uppercase",
                 margin: "0 0 14px",
-                fontFamily: "DM Mono, monospace",
+                fontFamily: "var(--font-mono)",
               }}
             >
               Quick Actions
             </h3>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: 8,
-              }}
-            >
+            <div className="quick-actions-grid">
               {[
                 {
                   icon: icons.plus,
                   label: "New Listing",
-                  bg: "linear-gradient(135deg, #EEF2FF, #E0E7FF)",
-                  color: "#4F46E5",
+                  bg: "var(--accent-light)",
+                  color: "var(--accent)",
                 },
                 {
                   icon: icons.zap,
                   label: "Boost Ad",
-                  bg: "linear-gradient(135deg, #FFF7ED, #FEF3C7)",
-                  color: "#F59E0B",
+                  bg: "var(--orange-light)",
+                  color: "var(--orange)",
                 },
                 {
                   icon: icons.share,
                   label: "Share",
-                  bg: "linear-gradient(135deg, #F0FDF4, #DCFCE7)",
-                  color: "#10B981",
+                  bg: "var(--success-light)",
+                  color: "var(--success)",
                 },
                 {
                   icon: icons.bell,
                   label: "Alerts ×3",
-                  bg: "linear-gradient(135deg, #FDF4FF, #FAE8FF)",
-                  color: "#9333EA",
+                  bg: "var(--purple-light)",
+                  color: "var(--purple)",
                 },
               ].map(({ icon, label, bg, color }) => (
                 <button
                   key={label}
-                  style={{
-                    padding: "12px 8px",
-                    borderRadius: 14,
-                    border: "none",
-                    background: bg,
-                    cursor: "pointer",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    gap: 6,
-                    transition: "transform 0.15s, box-shadow 0.15s",
-                  }}
+                  className="action-btn"
+                  style={{ background: bg }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = "scale(1.03)";
-                    e.currentTarget.style.boxShadow = `0 4px 16px ${color}30`;
+                    e.currentTarget.style.boxShadow = `0 4px 16px ${color}28`;
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.transform = "none";
                     e.currentTarget.style.boxShadow = "none";
                   }}
                 >
-                  <div
-                    style={{
-                      width: 36,
-                      height: 36,
-                      borderRadius: 12,
-                      background: "#fff",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: `0 2px 8px ${color}25`,
-                    }}
-                  >
-                    <Icon d={icon} size={16} stroke={color} />
+                  <div className="action-btn-icon">
+                    <Icon d={icon} size={17} stroke={color} />
                   </div>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 600,
-                      color: "#374151",
-                      textAlign: "center",
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {label}
-                  </span>
+                  <span className="action-btn-label">{label}</span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* Weekly Chart */}
-          <div
-            style={{
-              background: "#fff",
-              borderRadius: 20,
-              padding: "18px 20px",
-              border: "1px solid #F1F5F9",
-            }}
-          >
+          <div className="card">
             <div
               style={{
                 display: "flex",
@@ -1609,37 +1173,19 @@ export default function Dashboard() {
               }}
             >
               <div>
-                <h3
-                  style={{
-                    fontSize: 15,
-                    fontWeight: 700,
-                    color: "#0F172A",
-                    margin: "0 0 2px",
-                    fontFamily: '"Syne", sans-serif',
-                  }}
-                >
-                  Weekly Performance
-                </h3>
-                <p
-                  style={{
-                    fontSize: 11,
-                    color: "#94A3B8",
-                    margin: 0,
-                    fontFamily: "DM Mono, monospace",
-                  }}
-                >
-                  Views & contacts, last 7 days
-                </p>
+                <h3 style={sectionTitle}>Weekly Performance</h3>
+                <p style={sectionSub}>Views & contacts, last 7 days</p>
               </div>
               <span
                 style={{
                   fontSize: 11,
-                  fontWeight: 700,
-                  color: "#10B981",
-                  background: "#ECFDF5",
+                  fontWeight: 800,
+                  color: "var(--success)",
+                  background: "var(--success-light)",
+                  border: "1px solid var(--success-border)",
                   padding: "3px 10px",
                   borderRadius: 20,
-                  fontFamily: "DM Mono, monospace",
+                  fontFamily: "var(--font-mono)",
                 }}
               >
                 ↑ +24%
@@ -1649,62 +1195,32 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* ── Tabs ── */}
+        {/* ══════════════ TABS ══════════════ */}
         <div
-          className="animate-in"
-          style={{
-            display: "flex",
-            gap: 4,
-            background: "#fff",
-            borderRadius: 16,
-            padding: 4,
-            border: "1px solid #F1F5F9",
-            marginBottom: 14,
-            overflowX: "auto",
-            animationDelay: "0.15s",
-          }}
+          className="tabs-container animate-in"
+          style={{ animationDelay: ".15s" }}
         >
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className="tab-pill"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 7,
-                padding: "8px 16px",
-                borderRadius: 12,
-                border: "none",
-                cursor: "pointer",
-                fontSize: 12,
-                fontWeight: 600,
-                whiteSpace: "nowrap",
-                flexShrink: 0,
-                transition: "all 0.15s",
-                fontFamily: '"DM Sans", sans-serif',
-                background:
-                  activeTab === tab.id
-                    ? "linear-gradient(135deg, #4F46E5, #7C3AED)"
-                    : "transparent",
-                color: activeTab === tab.id ? "#fff" : "#64748B",
-              }}
+              className={`tab-pill${activeTab === tab.id ? " active" : ""}`}
             >
-              <Icon d={tab.icon} size={13} stroke="currentColor" />
+              <Icon d={tab.icon} size={13} />
               {tab.label}
               {tab.count !== undefined && (
                 <span
                   style={{
                     fontSize: 10,
-                    fontWeight: 700,
-                    padding: "1px 6px",
+                    fontWeight: 800,
+                    padding: "1px 7px",
                     borderRadius: 10,
                     background:
                       activeTab === tab.id
-                        ? "rgba(255,255,255,0.25)"
-                        : "#F1F5F9",
-                    color: activeTab === tab.id ? "#fff" : "#64748B",
-                    fontFamily: "DM Mono, monospace",
+                        ? "rgba(255,255,255,.2)"
+                        : "var(--surface-3)",
+                    color: activeTab === tab.id ? "#fff" : "var(--text-3)",
+                    fontFamily: "var(--font-mono)",
                   }}
                 >
                   {tab.count}
@@ -1714,19 +1230,11 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {/* ── Listings Tab ── */}
+        {/* ══════════════ LISTINGS TAB ══════════════ */}
         {activeTab === "listings" && (
           <div className="animate-in">
-            {/* Toolbar */}
-            <div
-              style={{
-                display: "flex",
-                gap: 10,
-                marginBottom: 12,
-                flexWrap: "wrap",
-              }}
-            >
-              <div style={{ position: "relative", flex: 1, minWidth: 200 }}>
+            <div className="toolbar">
+              <div className="search-container">
                 <div
                   style={{
                     position: "absolute",
@@ -1735,27 +1243,13 @@ export default function Dashboard() {
                     transform: "translateY(-50%)",
                   }}
                 >
-                  <Icon d={icons.search} size={14} stroke="#94A3B8" />
+                  <Icon d={icons.search} size={14} stroke="var(--text-4)" />
                 </div>
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search listings..."
-                  style={{
-                    width: "100%",
-                    paddingLeft: 36,
-                    paddingRight: 36,
-                    height: 38,
-                    border: "1px solid #E2E8F0",
-                    borderRadius: 12,
-                    fontSize: 13,
-                    background: "#fff",
-                    color: "#374151",
-                    transition: "border-color 0.15s",
-                    fontFamily: "DM Sans, sans-serif",
-                  }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6366F1")}
-                  onBlur={(e) => (e.target.style.borderColor = "#E2E8F0")}
+                  placeholder="Search listings…"
+                  className="search-input"
                 />
                 {searchQuery && (
                   <button
@@ -1768,7 +1262,7 @@ export default function Dashboard() {
                       border: "none",
                       background: "none",
                       cursor: "pointer",
-                      color: "#94A3B8",
+                      color: "var(--text-4)",
                       display: "flex",
                       padding: 2,
                     }}
@@ -1781,19 +1275,7 @@ export default function Dashboard() {
                 <button
                   key={f}
                   onClick={() => setStatusFilter(f)}
-                  style={{
-                    padding: "0 14px",
-                    height: 38,
-                    borderRadius: 12,
-                    border: `1px solid ${statusFilter === f ? "#6366F1" : "#E2E8F0"}`,
-                    background: statusFilter === f ? "#EEF2FF" : "#fff",
-                    color: statusFilter === f ? "#4F46E5" : "#64748B",
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    transition: "all 0.15s",
-                    fontFamily: "DM Sans, sans-serif",
-                  }}
+                  className={`filter-btn${statusFilter === f ? " active" : ""}`}
                 >
                   {f.charAt(0).toUpperCase() + f.slice(1)}
                 </button>
@@ -1803,9 +1285,10 @@ export default function Dashboard() {
             <p
               style={{
                 fontSize: 12,
-                color: "#94A3B8",
+                color: "var(--text-4)",
                 marginBottom: 10,
-                fontFamily: "DM Mono, monospace",
+                fontFamily: "var(--font-mono)",
+                fontWeight: 600,
               }}
             >
               {filtered.length} listing{filtered.length !== 1 ? "s" : ""}
@@ -1830,9 +1313,9 @@ export default function Dashboard() {
               ) : (
                 <div
                   style={{
-                    background: "#fff",
-                    borderRadius: 20,
-                    border: "1px solid #F1F5F9",
+                    background: "var(--surface)",
+                    borderRadius: "var(--r-xl)",
+                    border: "1.5px solid var(--border)",
                     padding: "48px 24px",
                     textAlign: "center",
                   }}
@@ -1841,10 +1324,9 @@ export default function Dashboard() {
                   <h3
                     style={{
                       fontSize: 17,
-                      fontWeight: 700,
-                      color: "#0F172A",
+                      fontWeight: 800,
+                      color: "var(--text-1)",
                       margin: "0 0 6px",
-                      fontFamily: '"Syne", sans-serif',
                     }}
                   >
                     No listings found
@@ -1852,7 +1334,7 @@ export default function Dashboard() {
                   <p
                     style={{
                       fontSize: 13,
-                      color: "#94A3B8",
+                      color: "var(--text-3)",
                       margin: "0 0 20px",
                     }}
                   >
@@ -1865,13 +1347,14 @@ export default function Dashboard() {
                     }}
                     style={{
                       fontSize: 12,
-                      fontWeight: 700,
-                      color: "#4F46E5",
-                      background: "#EEF2FF",
-                      border: "none",
+                      fontWeight: 800,
+                      color: "var(--accent-text)",
+                      background: "var(--accent-light)",
+                      border: "1.5px solid var(--accent-border)",
                       borderRadius: 10,
                       padding: "8px 18px",
                       cursor: "pointer",
+                      fontFamily: "var(--font)",
                     }}
                   >
                     Clear Filters
@@ -1882,20 +1365,13 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* ── Analytics Tab ── */}
+        {/* ══════════════ ANALYTICS TAB ══════════════ */}
         {activeTab === "analytics" && (
           <div
             className="animate-in"
             style={{ display: "flex", flexDirection: "column", gap: 12 }}
           >
-            {/* Metric trio */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, 1fr)",
-                gap: 12,
-              }}
-            >
+            <div className="analytics-metric-grid">
               {[
                 {
                   label: "This Week",
@@ -1922,10 +1398,10 @@ export default function Dashboard() {
                 <div
                   key={label}
                   style={{
-                    background: "#fff",
-                    borderRadius: 18,
+                    background: "var(--surface)",
+                    borderRadius: "var(--r-xl)",
                     padding: "18px 20px",
-                    border: "1px solid #F1F5F9",
+                    border: "1.5px solid var(--border)",
                   }}
                 >
                   <div
@@ -1937,10 +1413,12 @@ export default function Dashboard() {
                   >
                     <span
                       style={{
-                        fontSize: 11,
-                        fontWeight: 600,
-                        color: "#94A3B8",
-                        fontFamily: "DM Mono, monospace",
+                        fontSize: 10,
+                        fontWeight: 700,
+                        color: "var(--text-4)",
+                        fontFamily: "var(--font-mono)",
+                        letterSpacing: ".06em",
+                        textTransform: "uppercase",
                       }}
                     >
                       {label}
@@ -1948,22 +1426,23 @@ export default function Dashboard() {
                     <span
                       style={{
                         fontSize: 10,
-                        fontWeight: 700,
+                        fontWeight: 800,
                         color:
                           good === true
-                            ? "#10B981"
+                            ? "var(--success)"
                             : good === false
-                              ? "#EF4444"
-                              : "#F59E0B",
+                              ? "var(--danger)"
+                              : "var(--warning)",
                         background:
                           good === true
-                            ? "#ECFDF5"
+                            ? "var(--success-light)"
                             : good === false
-                              ? "#FEF2F2"
-                              : "#FFFBEB",
-                        padding: "2px 8px",
+                              ? "var(--danger-light)"
+                              : "var(--warning-light)",
+                        border: `1px solid ${good === true ? "var(--success-border)" : good === false ? "var(--danger-border)" : "var(--warning-border)"}`,
+                        padding: "2px 9px",
                         borderRadius: 20,
-                        fontFamily: "DM Mono, monospace",
+                        fontFamily: "var(--font-mono)",
                       }}
                     >
                       {badge}
@@ -1972,29 +1451,34 @@ export default function Dashboard() {
                   <p
                     style={{
                       fontSize: 28,
-                      fontWeight: 800,
-                      color: "#0F172A",
-                      margin: "0 0 2px",
-                      fontFamily: '"Syne", sans-serif',
+                      fontWeight: 900,
+                      color: "var(--text-1)",
+                      margin: "0 0 3px",
                       letterSpacing: "-1px",
                     }}
                   >
                     {val}
                   </p>
-                  <p style={{ fontSize: 11, color: "#94A3B8", margin: 0 }}>
+                  <p
+                    style={{
+                      fontSize: 11,
+                      color: "var(--text-4)",
+                      margin: 0,
+                      fontWeight: 500,
+                    }}
+                  >
                     {sub}
                   </p>
                 </div>
               ))}
             </div>
 
-            {/* Chart */}
             <div
               style={{
-                background: "#fff",
-                borderRadius: 18,
+                background: "var(--surface)",
+                borderRadius: "var(--r-xl)",
                 padding: "20px 24px",
-                border: "1px solid #F1F5F9",
+                border: "1.5px solid var(--border)",
               }}
             >
               <div
@@ -2006,54 +1490,31 @@ export default function Dashboard() {
                 }}
               >
                 <div>
-                  <h3
-                    style={{
-                      fontSize: 15,
-                      fontWeight: 700,
-                      color: "#0F172A",
-                      margin: "0 0 2px",
-                      fontFamily: '"Syne", sans-serif',
-                    }}
-                  >
-                    Views Over Time
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: 11,
-                      color: "#94A3B8",
-                      margin: 0,
-                      fontFamily: "DM Mono, monospace",
-                    }}
-                  >
-                    Last 7 days
-                  </p>
+                  <h3 style={sectionTitle}>Views Over Time</h3>
+                  <p style={sectionSub}>Last 7 days</p>
                 </div>
               </div>
               <BarChart data={WEEK_DATA} />
             </div>
 
-            {/* Top listings */}
             <div
               style={{
-                background: "#fff",
-                borderRadius: 18,
+                background: "var(--surface)",
+                borderRadius: "var(--r-xl)",
                 padding: "20px 24px",
-                border: "1px solid #F1F5F9",
+                border: "1.5px solid var(--border)",
               }}
             >
               <h3
                 style={{
-                  fontSize: 13,
-                  fontWeight: 700,
-                  color: "#0F172A",
-                  margin: "0 0 16px",
+                  ...sectionTitle,
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  fontFamily: '"Syne", sans-serif',
+                  marginBottom: 16,
                 }}
               >
-                <Icon d={icons.award} size={14} stroke="#F59E0B" /> Top
+                <Icon d={icons.award} size={15} stroke="var(--orange)" /> Top
                 Performing
               </h3>
               <div
@@ -2066,29 +1527,35 @@ export default function Dashboard() {
                       display: "flex",
                       alignItems: "center",
                       gap: 12,
-                      padding: "10px 12px",
-                      borderRadius: 12,
-                      background: "#F8FAFF",
-                      border: "1px solid #F1F5F9",
+                      padding: "11px 13px",
+                      borderRadius: "var(--r-md)",
+                      background: "var(--surface-2)",
+                      border: "1.5px solid var(--border)",
                     }}
                   >
                     <span
                       style={{
-                        width: 28,
-                        height: 28,
-                        borderRadius: 10,
+                        width: 30,
+                        height: 30,
+                        borderRadius: 9,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: 12,
-                        fontWeight: 800,
-                        fontFamily: "DM Mono, monospace",
-                        background: [
-                          "linear-gradient(135deg,#FEF3C7,#FDE68A)",
-                          "linear-gradient(135deg,#F1F5F9,#E2E8F0)",
-                          "linear-gradient(135deg,#FFF7ED,#FED7AA)",
-                        ][i],
-                        color: ["#92400E", "#374151", "#9A3412"][i],
+                        fontSize: 11,
+                        fontWeight: 900,
+                        fontFamily: "var(--font-mono)",
+                        background:
+                          [
+                            ["#FFF7E6", "var(--orange)"],
+                            ["var(--surface-3)", "var(--text-3)"],
+                            ["#FFF2EB", "var(--pro, #C94F0A)"],
+                          ][i]?.[0] || "var(--surface-3)",
+                        color:
+                          [
+                            ["var(--orange-text)", ""],
+                            ["var(--text-2)", ""],
+                            ["var(--orange-text)", ""],
+                          ][i]?.[0] || "var(--text-2)",
                       }}
                     >
                       {i + 1}
@@ -2097,9 +1564,9 @@ export default function Dashboard() {
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p
                         style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: "#0F172A",
+                          fontSize: 13,
+                          fontWeight: 800,
+                          color: "var(--text-1)",
                           margin: 0,
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -2111,15 +1578,16 @@ export default function Dashboard() {
                       <p
                         style={{
                           fontSize: 11,
-                          color: "#94A3B8",
+                          color: "var(--text-4)",
                           margin: 0,
-                          fontFamily: "DM Mono, monospace",
+                          fontFamily: "var(--font-mono)",
+                          fontWeight: 600,
                         }}
                       >
                         {l.views} views · {l.contacts} contacts
                       </p>
                     </div>
-                    <Icon d={icons.arrowUp} size={14} stroke="#10B981" />
+                    <Icon d={icons.arrowUp} size={15} stroke="var(--success)" />
                   </div>
                 ))}
               </div>
@@ -2127,33 +1595,22 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* ── Reviews Tab ── */}
+        {/* ══════════════ REVIEWS TAB ══════════════ */}
         {activeTab === "reviews" && (
           <div
             className="animate-in"
             style={{ display: "flex", flexDirection: "column", gap: 12 }}
           >
-            {/* Summary */}
-            <div
-              style={{
-                background: "#fff",
-                borderRadius: 18,
-                padding: "20px 24px",
-                border: "1px solid #F1F5F9",
-                display: "flex",
-                gap: 24,
-                alignItems: "center",
-              }}
-            >
+            <div className="card reviews-summary">
               <div style={{ textAlign: "center", flexShrink: 0 }}>
                 <p
                   style={{
-                    fontSize: 48,
-                    fontWeight: 800,
-                    color: "#0F172A",
-                    margin: "0 0 4px",
-                    fontFamily: '"Syne", sans-serif',
+                    fontSize: 52,
+                    fontWeight: 900,
+                    color: "var(--text-1)",
+                    margin: "0 0 6px",
                     letterSpacing: "-2px",
+                    lineHeight: 1,
                   }}
                 >
                   {USER.rating}
@@ -2161,9 +1618,9 @@ export default function Dashboard() {
                 <div
                   style={{
                     display: "flex",
-                    gap: 2,
+                    gap: 3,
                     justifyContent: "center",
-                    marginBottom: 4,
+                    marginBottom: 5,
                   }}
                 >
                   {[...Array(5)].map((_, i) => (
@@ -2172,7 +1629,9 @@ export default function Dashboard() {
                       style={{
                         fontSize: 14,
                         color:
-                          i < Math.floor(USER.rating) ? "#FCD34D" : "#E2E8F0",
+                          i < Math.floor(USER.rating)
+                            ? "#FCD34D"
+                            : "var(--border-strong)",
                       }}
                     >
                       ★
@@ -2182,9 +1641,10 @@ export default function Dashboard() {
                 <p
                   style={{
                     fontSize: 11,
-                    color: "#94A3B8",
+                    color: "var(--text-4)",
                     margin: 0,
-                    fontFamily: "DM Mono, monospace",
+                    fontFamily: "var(--font-mono)",
+                    fontWeight: 600,
                   }}
                 >
                   {USER.reviews} reviews
@@ -2195,12 +1655,11 @@ export default function Dashboard() {
                   flex: 1,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 6,
+                  gap: 7,
                 }}
               >
                 {[5, 4, 3, 2, 1].map((star) => {
                   const counts = { 5: 15, 4: 8, 3: 2, 2: 1, 1: 0 };
-                  const pct = (counts[star] / 26) * 100;
                   return (
                     <div
                       key={star}
@@ -2209,10 +1668,10 @@ export default function Dashboard() {
                       <span
                         style={{
                           fontSize: 11,
-                          color: "#94A3B8",
+                          color: "var(--text-4)",
                           width: 12,
                           textAlign: "right",
-                          fontFamily: "DM Mono, monospace",
+                          fontFamily: "var(--font-mono)",
                         }}
                       >
                         {star}
@@ -2222,7 +1681,7 @@ export default function Dashboard() {
                         style={{
                           flex: 1,
                           height: 6,
-                          background: "#F1F5F9",
+                          background: "var(--surface-3)",
                           borderRadius: 3,
                           overflow: "hidden",
                         }}
@@ -2230,20 +1689,20 @@ export default function Dashboard() {
                         <div
                           style={{
                             height: "100%",
-                            width: `${pct}%`,
+                            width: `${(counts[star] / 26) * 100}%`,
                             background:
-                              "linear-gradient(90deg, #FCD34D, #FBBF24)",
+                              "linear-gradient(90deg,#FCD34D,#F59E0B)",
                             borderRadius: 3,
-                            transition: "width 0.8s ease",
+                            transition: "width .8s ease",
                           }}
                         />
                       </div>
                       <span
                         style={{
                           fontSize: 11,
-                          color: "#94A3B8",
+                          color: "var(--text-4)",
                           width: 16,
-                          fontFamily: "DM Mono, monospace",
+                          fontFamily: "var(--font-mono)",
                         }}
                       >
                         {counts[star]}
@@ -2257,10 +1716,10 @@ export default function Dashboard() {
               <div
                 key={i}
                 style={{
-                  background: "#fff",
-                  borderRadius: 18,
+                  background: "var(--surface)",
+                  borderRadius: "var(--r-xl)",
                   padding: "18px 20px",
-                  border: "1px solid #F1F5F9",
+                  border: "1.5px solid var(--border)",
                   display: "flex",
                   gap: 14,
                   alignItems: "flex-start",
@@ -2268,18 +1727,24 @@ export default function Dashboard() {
               >
                 <div
                   style={{
-                    width: 40,
-                    height: 40,
+                    width: 42,
+                    height: 42,
                     borderRadius: 14,
-                    background: r.color,
+                    background: [
+                      "var(--success-light)",
+                      "var(--accent-light)",
+                      "var(--orange-light)",
+                    ][i],
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: 13,
-                    fontWeight: 800,
-                    color: "#374151",
+                    fontWeight: 900,
+                    color: ["var(--success)", "var(--accent)", "var(--orange)"][
+                      i
+                    ],
                     flexShrink: 0,
-                    fontFamily: '"Syne", sans-serif',
+                    border: `1.5px solid ${["var(--success-border)", "var(--accent-border)", "var(--orange-border)"][i]}`,
                   }}
                 >
                   {r.initials}
@@ -2289,15 +1754,14 @@ export default function Dashboard() {
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
-                      marginBottom: 4,
+                      marginBottom: 5,
                     }}
                   >
                     <span
                       style={{
                         fontSize: 13,
-                        fontWeight: 700,
-                        color: "#0F172A",
-                        fontFamily: '"Syne", sans-serif',
+                        fontWeight: 800,
+                        color: "var(--text-1)",
                       }}
                     >
                       {r.from}
@@ -2305,8 +1769,9 @@ export default function Dashboard() {
                     <span
                       style={{
                         fontSize: 11,
-                        color: "#94A3B8",
-                        fontFamily: "DM Mono, monospace",
+                        color: "var(--text-4)",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 600,
                       }}
                     >
                       {r.ago}
@@ -2318,7 +1783,8 @@ export default function Dashboard() {
                         key={j}
                         style={{
                           fontSize: 12,
-                          color: j < r.rating ? "#FCD34D" : "#E2E8F0",
+                          color:
+                            j < r.rating ? "#FCD34D" : "var(--border-strong)",
                         }}
                       >
                         ★
@@ -2328,9 +1794,9 @@ export default function Dashboard() {
                   <p
                     style={{
                       fontSize: 13,
-                      color: "#374151",
+                      color: "var(--text-2)",
                       margin: 0,
-                      lineHeight: 1.6,
+                      lineHeight: 1.65,
                     }}
                   >
                     {r.text}
@@ -2341,57 +1807,65 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* ── Saved Tab ── */}
+        {/* ══════════════ SAVED TAB ══════════════ */}
         {activeTab === "saved" && (
           <div
             className="animate-in"
             style={{
-              background: "#fff",
-              borderRadius: 18,
-              border: "1px solid #F1F5F9",
-              padding: "48px 24px",
+              background: "var(--surface)",
+              borderRadius: "var(--r-xl)",
+              border: "1.5px solid var(--border)",
+              padding: "56px 24px",
               textAlign: "center",
             }}
           >
             <div
               style={{
-                width: 64,
-                height: 64,
+                width: 66,
+                height: 66,
                 borderRadius: 20,
-                background: "linear-gradient(135deg, #FDF2F8, #FCE7F3)",
+                background: "var(--purple-light)",
+                border: "1.5px solid var(--purple-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                margin: "0 auto 16px",
-                fontSize: 28,
+                margin: "0 auto 18px",
+                fontSize: 30,
               }}
             >
               💝
             </div>
             <h3
               style={{
-                fontSize: 17,
-                fontWeight: 700,
-                color: "#0F172A",
-                margin: "0 0 6px",
-                fontFamily: '"Syne", sans-serif',
+                fontSize: 18,
+                fontWeight: 900,
+                color: "var(--text-1)",
+                margin: "0 0 7px",
               }}
             >
               No saved listings yet
             </h3>
-            <p style={{ fontSize: 13, color: "#94A3B8", margin: "0 0 20px" }}>
+            <p
+              style={{
+                fontSize: 13,
+                color: "var(--text-3)",
+                margin: "0 0 22px",
+                lineHeight: 1.6,
+              }}
+            >
               Browse and save listings you love for easy access later.
             </p>
             <button
               style={{
                 fontSize: 13,
-                fontWeight: 700,
-                color: "#4F46E5",
-                background: "#EEF2FF",
-                border: "none",
+                fontWeight: 800,
+                color: "var(--accent-text)",
+                background: "var(--accent-light)",
+                border: "1.5px solid var(--accent-border)",
                 borderRadius: 12,
-                padding: "10px 20px",
+                padding: "11px 22px",
                 cursor: "pointer",
+                fontFamily: "var(--font)",
               }}
             >
               Browse Listings →
@@ -2400,7 +1874,7 @@ export default function Dashboard() {
         )}
       </div>
 
-      {/* ── Boost Modal ── */}
+      {/* ══════════════ BOOST MODAL ══════════════ */}
       <Modal
         open={!!boostModal}
         onClose={() => {
@@ -2408,37 +1882,44 @@ export default function Dashboard() {
           setSelectedPlan(null);
         }}
       >
-        <div style={{ textAlign: "center", marginBottom: 20 }}>
+        <div style={{ textAlign: "center", marginBottom: 22 }}>
           <div
             style={{
-              width: 56,
-              height: 56,
+              width: 58,
+              height: 58,
               borderRadius: 18,
-              background: "linear-gradient(135deg, #F59E0B, #EF4444)",
+              background: "linear-gradient(135deg,var(--orange),#E84949)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              margin: "0 auto 12px",
-              fontSize: 24,
+              margin: "0 auto 14px",
+              fontSize: 26,
+              boxShadow: "0 8px 24px rgba(201,79,10,.3)",
             }}
           >
             ⚡
           </div>
           <h3
             style={{
-              fontSize: 19,
-              fontWeight: 800,
-              color: "#0F172A",
-              margin: "0 0 4px",
-              fontFamily: '"Syne", sans-serif',
+              fontSize: 20,
+              fontWeight: 900,
+              color: "var(--text-1)",
+              margin: "0 0 5px",
             }}
           >
             Boost Your Listing
           </h3>
-          <p style={{ fontSize: 12, color: "#94A3B8", margin: 0 }}>
+          <p
+            style={{
+              fontSize: 12,
+              color: "var(--text-3)",
+              margin: 0,
+              lineHeight: 1.5,
+            }}
+          >
             Get{" "}
-            <strong style={{ color: "#0F172A" }}>
-              "{boostModal?.title?.substring(0, 30)}..."
+            <strong style={{ color: "var(--text-1)" }}>
+              "{boostModal?.title?.substring(0, 32)}…"
             </strong>{" "}
             seen by more buyers
           </p>
@@ -2458,12 +1939,17 @@ export default function Dashboard() {
               onClick={() => setSelectedPlan(plan.id)}
               style={{
                 position: "relative",
-                border: `2px solid ${selectedPlan === plan.id ? "#4F46E5" : "#F1F5F9"}`,
-                borderRadius: 16,
-                padding: "14px 16px",
+                border: `1.5px solid ${selectedPlan === plan.id ? plan.accent : "var(--border)"}`,
+                borderRadius: "var(--r-lg)",
+                padding: "15px 16px",
                 cursor: "pointer",
-                transition: "all 0.15s",
-                background: selectedPlan === plan.id ? "#EEF2FF" : "#fff",
+                transition: "all .15s",
+                background:
+                  selectedPlan === plan.id ? plan.bg : "var(--surface)",
+                boxShadow:
+                  selectedPlan === plan.id
+                    ? `0 0 0 3px ${plan.accent}22`
+                    : "none",
               }}
             >
               {plan.popular && (
@@ -2473,12 +1959,12 @@ export default function Dashboard() {
                     top: -10,
                     left: 16,
                     fontSize: 9,
-                    fontWeight: 700,
-                    background: "linear-gradient(135deg,#F59E0B,#EF4444)",
+                    fontWeight: 800,
+                    background: "linear-gradient(135deg,var(--orange),#E84949)",
                     color: "#fff",
                     padding: "3px 10px",
-                    borderRadius: 20,
-                    letterSpacing: "0.06em",
+                    borderRadius: 4,
+                    letterSpacing: ".08em",
                   }}
                 >
                   MOST POPULAR
@@ -2494,14 +1980,15 @@ export default function Dashboard() {
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <div
                     style={{
-                      width: 40,
-                      height: 40,
-                      borderRadius: 14,
-                      background: plan.gradient,
+                      width: 42,
+                      height: 42,
+                      borderRadius: 13,
+                      background: plan.bg,
+                      border: `1.5px solid ${plan.accent}44`,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 18,
+                      fontSize: 20,
                     }}
                   >
                     ⚡
@@ -2509,11 +1996,10 @@ export default function Dashboard() {
                   <div>
                     <p
                       style={{
-                        fontSize: 13,
-                        fontWeight: 700,
-                        color: "#0F172A",
+                        fontSize: 14,
+                        fontWeight: 800,
+                        color: "var(--text-1)",
                         margin: 0,
-                        fontFamily: '"Syne", sans-serif',
                       }}
                     >
                       {plan.name}
@@ -2521,9 +2007,10 @@ export default function Dashboard() {
                     <p
                       style={{
                         fontSize: 11,
-                        color: "#94A3B8",
+                        color: "var(--text-4)",
                         margin: 0,
-                        fontFamily: "DM Mono, monospace",
+                        fontFamily: "var(--font-mono)",
+                        fontWeight: 600,
                       }}
                     >
                       {plan.duration} · {plan.views} views
@@ -2533,12 +2020,11 @@ export default function Dashboard() {
                 <div style={{ textAlign: "right" }}>
                   <p
                     style={{
-                      fontSize: 20,
-                      fontWeight: 800,
-                      color: "#0F172A",
+                      fontSize: 22,
+                      fontWeight: 900,
+                      color: "var(--text-1)",
                       margin: 0,
-                      fontFamily: '"Syne", sans-serif',
-                      letterSpacing: "-0.5px",
+                      letterSpacing: "-.5px",
                     }}
                   >
                     ₹ {plan.price}
@@ -2546,9 +2032,9 @@ export default function Dashboard() {
                   <p
                     style={{
                       fontSize: 10,
-                      color: "#94A3B8",
+                      color: "var(--text-4)",
                       margin: 0,
-                      fontFamily: "DM Mono, monospace",
+                      fontFamily: "var(--font-mono)",
                     }}
                   >
                     one-time
@@ -2556,25 +2042,27 @@ export default function Dashboard() {
                 </div>
               </div>
               {selectedPlan === plan.id && (
-                <div style={{ position: "absolute", top: 14, right: 14 }}>
-                  <div
-                    style={{
-                      width: 20,
-                      height: 20,
-                      borderRadius: "50%",
-                      background: "#4F46E5",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Icon
-                      d={icons.check}
-                      size={11}
-                      stroke="#fff"
-                      strokeWidth={3}
-                    />
-                  </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 14,
+                    right: 14,
+                    width: 22,
+                    height: 22,
+                    borderRadius: "50%",
+                    background: plan.accent,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    boxShadow: `0 2px 8px ${plan.accent}55`,
+                  }}
+                >
+                  <Icon
+                    d={icons.check}
+                    size={11}
+                    stroke="#fff"
+                    strokeWidth={3}
+                  />
                 </div>
               )}
             </div>
@@ -2582,17 +2070,7 @@ export default function Dashboard() {
         </div>
 
         {/* Benefits */}
-        <div
-          style={{
-            background: "#F8FAFF",
-            borderRadius: 12,
-            padding: "12px 14px",
-            marginBottom: 16,
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "6px 12px",
-          }}
-        >
+        <div className="benefits-grid">
           {[
             "Top of search results",
             "Featured badge",
@@ -2604,17 +2082,19 @@ export default function Dashboard() {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
+                gap: 7,
                 fontSize: 12,
-                color: "#374151",
+                color: "var(--text-2)",
+                fontWeight: 600,
               }}
             >
               <div
                 style={{
-                  width: 16,
-                  height: 16,
+                  width: 18,
+                  height: 18,
                   borderRadius: "50%",
-                  background: "#ECFDF5",
+                  background: "var(--success-light)",
+                  border: "1px solid var(--success-border)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -2624,7 +2104,7 @@ export default function Dashboard() {
                 <Icon
                   d={icons.check}
                   size={9}
-                  stroke="#10B981"
+                  stroke="var(--success)"
                   strokeWidth={3}
                 />
               </div>
@@ -2642,22 +2122,20 @@ export default function Dashboard() {
           }}
           style={{
             width: "100%",
-            padding: "14px",
-            borderRadius: 14,
+            padding: "15px",
+            borderRadius: "var(--r-md)",
             border: "none",
             cursor: selectedPlan ? "pointer" : "default",
             fontWeight: 800,
-            fontSize: 14,
+            fontSize: 15,
             color: "#fff",
+            fontFamily: "var(--font)",
             background: selectedPlan
-              ? "linear-gradient(135deg, #4F46E5, #7C3AED)"
-              : "#E2E8F0",
-            transition: "all 0.15s",
-            fontFamily: '"Syne", sans-serif',
-            opacity: selectedPlan ? 1 : 0.6,
-            boxShadow: selectedPlan
-              ? "0 8px 20px rgba(99,102,241,0.35)"
-              : "none",
+              ? "linear-gradient(135deg,#1A4FD6,#5E2BAC)"
+              : "var(--surface-3)",
+            transition: "all .17s",
+            opacity: selectedPlan ? 1 : 0.55,
+            boxShadow: selectedPlan ? "0 8px 24px rgba(26,79,214,.3)" : "none",
           }}
         >
           {selectedPlan

@@ -3,12 +3,12 @@ import SearchContent from './SearchContent';
 export const metadata = {
   title: 'Search Listings',
   description:
-    'Search for services, jobs, real estate, and buy/sell items across Nepal. Filter by city, price, and category on Suwidh.',
+    'Search for services, jobs, real estate, and buy/sell items across India. Filter by city, price, and category on GharSeDeal.',
   openGraph: {
-    title: 'Search Listings | Suwidh',
+    title: 'Search Listings | GharSeDeal',
     description:
-      'Search for services, jobs, real estate, and buy/sell items across Nepal.',
-    url: 'https://suwidh.com.np/search',
+      'Search for services, jobs, real estate, and buy/sell items across India.',
+    url: 'https://gharsedeal/search',
     type: 'website',
   },
   alternates: {

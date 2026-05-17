@@ -14,25 +14,25 @@ export default function JsonLd({ data }) {
 }
 
 /**
- * Organization schema for ThuloMart.
+ * Organization schema for GharSeDeal.
  */
 export function organizationSchema() {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'ThuloMart',
-    url: 'https://thulomart.com.np',
-    logo: 'https://thulomart.com.np/images/thulomart_logo.png',
-    description: "Nepal's #1 Service & Local Marketplace",
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "GharSeDeal",
+    url: "https://gharsedeal.com",
+    logo: "https://gharsedeal.com/images/gharsedeal_logo.png",
+    description: "India's #1 Service & Local Marketplace",
     sameAs: [
-      'https://facebook.com/thulomart',
-      'https://twitter.com/thulomart',
-      'https://instagram.com/thulomart',
+      "https://facebook.com/gharsedeal",
+      "https://twitter.com/gharsedeal",
+      "https://instagram.com/gharsedeal",
     ],
     contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      availableLanguage: ['English', 'Nepali'],
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      availableLanguage: ["English", "Hindi"],
     },
   };
 }
@@ -42,17 +42,18 @@ export function organizationSchema() {
  */
 export function websiteSchema() {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'ThuloMart',
-    url: 'https://thulomart.com.np',
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "GharSeDeal",
+    url: "https://gharsedeal.com",
     potentialAction: {
-      '@type': 'SearchAction',
+      "@type": "SearchAction",
       target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://thulomart.com.np/search?search={search_term_string}',
+        "@type": "EntryPoint",
+        urlTemplate:
+          "https://gharsedeal.com/search?search={search_term_string}",
       },
-      'query-input': 'required name=search_term_string',
+      "query-input": "required name=search_term_string",
     },
   };
 }
@@ -63,24 +64,24 @@ export function websiteSchema() {
 export function listingSchema(listing) {
   if (!listing) return null;
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
+    "@context": "https://schema.org",
+    "@type": "Product",
     name: listing.title,
     description: listing.description,
     image: listing.images?.[0],
     offers: {
-      '@type': 'Offer',
+      "@type": "Offer",
       price: listing.price,
-      priceCurrency: 'NPR',
-      availability: 'https://schema.org/InStock',
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
       seller: {
-        '@type': 'Person',
+        "@type": "Person",
         name: listing.seller?.name,
       },
     },
     ...(listing.seller?.rating && {
       aggregateRating: {
-        '@type': 'AggregateRating',
+        "@type": "AggregateRating",
         ratingValue: listing.seller.rating,
         reviewCount: listing.seller.reviews || 1,
       },
@@ -94,13 +95,13 @@ export function listingSchema(listing) {
  */
 export function breadcrumbSchema(items) {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
-      '@type': 'ListItem',
+      "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `https://thulomart.com.np${item.href}`,
+      item: `https://gharsedeal.com${item.href}`,
     })),
   };
 }

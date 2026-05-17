@@ -104,9 +104,9 @@ export default function MobileSidebarDrawer({ isOpen, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 bg-primary text-white">
           <div>
-            <span className="text-lg sm:text-xl font-black tracking-tight">thulomart</span>
+            <span className="text-lg sm:text-xl font-black tracking-tight">gharsedeal</span>
             <span className="text-accent">.</span>
-            <p className="text-[10px] sm:text-xs text-white/60 mt-0.5">Nepal's Service Marketplace</p>
+            <p className="text-[10px] sm:text-xs text-white/60 mt-0.5">India's Service Marketplace</p>
           </div>
           <button
             onClick={onClose}

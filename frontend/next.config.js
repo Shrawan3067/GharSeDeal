@@ -11,7 +11,7 @@ const nextConfig = {
       // Unsplash
       { protocol: 'https', hostname: 'images.unsplash.com' },
       // Asset CDN (future production)
-      { protocol: 'https', hostname: 'assets.suwidh.com.np' },
+      { protocol: 'https', hostname: 'assets.gharsedeal.com' },
     ],
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 3600,

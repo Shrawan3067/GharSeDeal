@@ -70,7 +70,7 @@ const PLATFORMS = [
     color: "#6B7280",
     icon: <Mail size={22} />,
     getUrl: (url, text) =>
-      `mailto:?subject=${encodeURIComponent(text)}&body=${encodeURIComponent(`Check out this listing on ThuloMart:\n\n${text}\n${url}`)}`,
+      `mailto:?subject=${encodeURIComponent(text)}&body=${encodeURIComponent(`Check out this listing on GharSeDeal:\n\n${text}\n${url}`)}`,
   },
 ];
 

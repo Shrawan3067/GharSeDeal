@@ -49,7 +49,7 @@ const HERO_BANNERS = [
   {
     id: 1,
     src: "/images/banner3.webp",
-    alt: "Boost Your Business — Grow with Suwidh",
+    alt: "Boost Your Business — Grow with GharSeDeal",
   },
   {
     id: 2,
@@ -59,7 +59,7 @@ const HERO_BANNERS = [
   {
     id: 3,
     src: "/images/banner5.webp",
-    alt: "Start Up — Launch Your Business on Suwidh",
+    alt: "Start Up — Launch Your Business on GharSeDeal",
   },
 ];
 
@@ -489,7 +489,7 @@ export default function HomeContent() {
                 Nearby You
               </h2>
               <span className="flex items-center gap-1 text-xs text-muted">
-                <MapPin size={10} /> {selectedCity || "Kathmandu"}
+                <MapPin size={10} /> {selectedCity || "Delhi"}
               </span>
             </div>
             <Link

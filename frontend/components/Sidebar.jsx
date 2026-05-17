@@ -18,7 +18,7 @@ const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const POPULAR_SEARCHES = [
-  { label: "Electrician Kathmandu", icon: "⚡", count: "2.1k" },
+  { label: "Electrician Delhi", icon: "⚡", count: "2.1k" },
   { label: "Rooms for Rent", icon: "🏠", count: "1.8k" },
   { label: "IT Jobs", icon: "💼", count: "3.4k" },
   { label: "Honda CB350", icon: "🏍", count: "970" },
@@ -31,9 +31,7 @@ const PopularSearchTags = POPULAR_SEARCHES.map((s) => (
   >
     <span>{s.icon}</span>
     {s.label}
-    {s.count && (
-      <span className="text-[9px] text-tertiary">{s.count}</span>
-    )}
+    {s.count && <span className="text-[9px] text-tertiary">{s.count}</span>}
   </span>
 ));
 
@@ -64,7 +62,7 @@ const Sidebar = memo(function Sidebar() {
 
   const { activeCategory, activeSubcategory } = useMemo(
     () => deriveActiveSegments(pathname),
-    [pathname]
+    [pathname],
   );
 
   const [expandedCategories, setExpandedCategories] = useState(() => {
@@ -95,7 +93,7 @@ const Sidebar = memo(function Sidebar() {
     }
     localStorage.setItem(
       "expandedCategories",
-      JSON.stringify([...expandedCategories])
+      JSON.stringify([...expandedCategories]),
     );
   }, [expandedCategories]);
 
@@ -150,48 +148,92 @@ const Sidebar = memo(function Sidebar() {
         {/* ── Categories ── */}
         <div className="rounded-xl border border-border/50 overflow-hidden bg-white shadow-sm">
           {/* Header */}
-<div
-  className="flex items-center gap-3 px-5 py-3 border-b border-white/10 backdrop-blur-sm"
-  style={{ background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)" }}
->
-  {/* Simplified icon - cleaner grid representation */}
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 14 14"
-    fill="none"
-    className="flex-shrink-0 opacity-80"
-  >
-    <rect x="0.5" y="0.5" width="3" height="3" rx="0.75" fill="#cbd5e1" />
-    <rect x="5.5" y="0.5" width="8" height="3" rx="0.75" fill="#cbd5e1" />
-    <rect x="0.5" y="5.5" width="3" height="3" rx="0.75" fill="#cbd5e1" />
-    <rect x="5.5" y="5.5" width="8" height="3" rx="0.75" fill="#cbd5e1" />
-    <rect x="0.5" y="10.5" width="3" height="3" rx="0.75" fill="#cbd5e1" />
-    <rect x="5.5" y="10.5" width="8" height="3" rx="0.75" fill="#cbd5e1" />
-  </svg>
+          <div
+            className="flex items-center gap-3 px-5 py-3 border-b border-white/10 backdrop-blur-sm"
+            style={{
+              background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+            }}
+          >
+            {/* Simplified icon - cleaner grid representation */}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              className="flex-shrink-0 opacity-80"
+            >
+              <rect
+                x="0.5"
+                y="0.5"
+                width="3"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+              <rect
+                x="5.5"
+                y="0.5"
+                width="8"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+              <rect
+                x="0.5"
+                y="5.5"
+                width="3"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+              <rect
+                x="5.5"
+                y="5.5"
+                width="8"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+              <rect
+                x="0.5"
+                y="10.5"
+                width="3"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+              <rect
+                x="5.5"
+                y="10.5"
+                width="8"
+                height="3"
+                rx="0.75"
+                fill="#cbd5e1"
+              />
+            </svg>
 
-  <h2
-    className="flex-1 text-xs font-semibold tracking-wider uppercase"
-    style={{
-      fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-      color: "#f1f5f9",
-      letterSpacing: "0.05em",
-    }}
-  >
-    Browse Categories
-  </h2>
+            <h2
+              className="flex-1 text-xs font-semibold tracking-wider uppercase"
+              style={{
+                fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+                color: "#f1f5f9",
+                letterSpacing: "0.05em",
+              }}
+            >
+              Browse Categories
+            </h2>
 
-  {/* Live indicator - modernized */}
-  <div className="flex items-center gap-1.5">
-    <span className="relative flex h-2 w-2">
-      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-    </span>
-    <span className="text-[10px] font-medium text-emerald-300/90 tracking-wide hidden sm:inline">
-      Live
-    </span>
-  </div>
-</div>
+            {/* Live indicator - modernized */}
+            <div className="flex items-center gap-1.5">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="text-[10px] font-medium text-emerald-300/90 tracking-wide hidden sm:inline">
+                Live
+              </span>
+            </div>
+          </div>
 
           {/* Category list */}
           <ul className="py-1.5">
@@ -211,7 +253,16 @@ const Sidebar = memo(function Sidebar() {
         {/* ── Trending searches ── */}
         <div className="bg-white rounded-2xl shadow-sm border border-border/50 p-3.5">
           <div className="flex items-center gap-2 mb-3">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#f59e0b"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
               <polyline points="17 6 23 6 23 12" />
             </svg>
@@ -219,9 +270,7 @@ const Sidebar = memo(function Sidebar() {
               Trending searches
             </h3>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {PopularSearchTags}
-          </div>
+          <div className="flex flex-wrap gap-1.5">{PopularSearchTags}</div>
         </div>
 
         {/* ── Boost CTA ── */}
@@ -246,8 +295,12 @@ const Sidebar = memo(function Sidebar() {
           >
             Boost your listing
           </h3>
-          <p className="text-[11px] leading-relaxed mb-3.5" style={{ color: "#94a3b8" }}>
-            Reach 10× more buyers with a sponsored placement — sold in days, not weeks.
+          <p
+            className="text-[11px] leading-relaxed mb-3.5"
+            style={{ color: "#94a3b8" }}
+          >
+            Reach 10× more buyers with a sponsored placement — sold in days, not
+            weeks.
           </p>
 
           <a
@@ -276,7 +329,10 @@ const Sidebar = memo(function Sidebar() {
                   border: "0.5px solid rgba(255,255,255,0.08)",
                 }}
               >
-                <span className="text-[13px] font-semibold" style={{ color: "#f59e0b" }}>
+                <span
+                  className="text-[13px] font-semibold"
+                  style={{ color: "#f59e0b" }}
+                >
                   {num}
                 </span>
                 <span

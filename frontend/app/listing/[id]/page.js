@@ -1,7 +1,7 @@
 import { MOCK_LISTINGS } from '../../../lib/mockListings';
 import ListingDetailContent from './ListingDetailContent';
 
-const BASE_URL = 'https://suwidh.com.np';
+const BASE_URL = 'https://gharsedeal.com';
 
 export async function generateMetadata({ params }) {
   const { id } = params;
@@ -15,14 +15,14 @@ export async function generateMetadata({ params }) {
   }
 
   const title = listing.title;
-  const description = listing.description?.slice(0, 155) || `${listing.title} — available on Suwidh Nepal.`;
+  const description = listing.description?.slice(0, 155) || `${listing.title} — available on GharSeDeal.`;
   const categoryName = listing.category?.replace(/-/g, ' ');
 
   return {
     title,
     description,
     openGraph: {
-      title: `${title} | Suwidh`,
+      title: `${title} | GharSeDeal`,
       description,
       url: `${BASE_URL}/listing/${id}`,
       type: 'website',
@@ -43,8 +43,8 @@ export async function generateMetadata({ params }) {
       listing.title,
       categoryName,
       listing.city,
-      'Nepal marketplace',
-      'Suwidh',
+      'India marketplace',
+      'GharSeDeal',
       ...(listing.tags || []),
     ].filter(Boolean),
   };

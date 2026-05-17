@@ -20,7 +20,7 @@ function GoogleAdCard() {
         {/* Ad Info/CTA */}
         <div className="flex flex-col items-center md:items-end justify-center min-w-0 pr-2">
           <p className="text-white text-sm font-bold mb-1">Promote Your Business</p>
-          <p className="text-gray-400 text-xs mb-3 text-center md:text-right">Reach thousands of customers daily on ThuloMart.</p>
+          <p className="text-gray-400 text-xs mb-3 text-center md:text-right">Reach thousands of customers daily on GharSeDeal.</p>
           <button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black text-xs font-bold py-2 px-5 rounded-lg transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] active:scale-95">
             Advertise With Us
           </button>

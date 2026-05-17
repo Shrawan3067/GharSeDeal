@@ -7,7 +7,7 @@ export default function robots() {
         disallow: ['/api/', '/dashboard/', '/chat/', '/saved/', '/notifications/'],
       },
     ],
-    sitemap: 'https://thulomart.com/sitemap.xml',
-    host: 'https://thulomart.com',
+    sitemap: 'https://gharsedeal.com/sitemap.xml',
+    host: 'https://gharsedeal.com',
   };
 }
