@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { mockAPI } from '../lib/api';
+import api from '../lib/api';
 
 const AuthContext = createContext(null);
 
@@ -18,33 +18,40 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }, []);
 
-  const login = useCallback(async (email, password) => {
+  const login = useCallback(async (phone, password) => {
     setError(null);
     try {
-      const { token, user: u } = await mockAPI.login(email, password);
-      localStorage.setItem('gharsedeal_token', token);
+      const response = await api.post('/auth/login', { phone, password });
+      const { accessToken, user: u } = response.data.data;
+      localStorage.setItem('gharsedeal_token', accessToken);
       localStorage.setItem('gharsedeal_user', JSON.stringify(u));
       setUser(u);
       return { success: true };
     } catch (err) {
-      setError(err.message);
-      return { success: false, error: err.message };
+      const errMsg = err.response?.data?.error || err.response?.data?.message || err.message;
+      setError(errMsg);
+      return { success: false, error: errMsg };
     }
   }, []);
 
   const signup = useCallback(async (data) => {
     setError(null);
     try {
-      const { token, user: u } = await mockAPI.signup(data);
-      localStorage.setItem('gharsedeal_token', token);
-      localStorage.setItem('gharsedeal_user', JSON.stringify(u));
-      setUser(u);
-      return { success: true };
+      const response = await api.post('/auth/register', data);
+      const registerRes = response.data;
+      
+      // Instantly log in user after signing up successfully
+      const loginRes = await login(data.phone, data.password);
+      if (loginRes.success) {
+        return { success: true, message: registerRes.message };
+      }
+      return { success: true, message: registerRes.message, requiresLogin: true };
     } catch (err) {
-      setError(err.message);
-      return { success: false, error: err.message };
+      const errMsg = err.response?.data?.error || err.response?.data?.message || err.message;
+      setError(errMsg);
+      return { success: false, error: errMsg };
     }
-  }, []);
+  }, [login]);
 
   const logout = useCallback(() => {
     localStorage.removeItem('gharsedeal_token');

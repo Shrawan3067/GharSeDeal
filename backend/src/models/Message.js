@@ -90,9 +90,11 @@ const messageSchema = new mongoose.Schema({
     }],
     location: {
       type: {
-        type: 'Point',
-        coordinates: [Number] // [longitude, latitude]
+        type: String,
+        enum: ['Point'],
+        default: 'Point'
       },
+      coordinates: [Number],
       address: String,
       venue: String
     },
@@ -123,11 +125,11 @@ const messageSchema = new mongoose.Schema({
     },
     allowedMimeTypes: [String],
     imageDimensions: {
-      maxWidth: 4096,
-      maxHeight: 4096
+      maxWidth: { type: Number, default: 4096 },
+      maxHeight: { type: Number, default: 4096 }
     },
     videoDuration: {
-      max: 300 // 5 minutes maximum
+      max: { type: Number, default: 300 }
     }
   },
   

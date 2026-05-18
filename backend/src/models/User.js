@@ -4,7 +4,6 @@ const bcrypt = require('bcryptjs');
 // User schema optimized for 1M+ concurrent users
 const userSchema = new mongoose.Schema({
   // Basic user information
-  _id: mongoose.Schema.Types.ObjectId,
   username: {
     type: String,
     required: [true, 'Username is required'],
@@ -56,11 +55,12 @@ const userSchema = new mongoose.Schema({
   location: {
     type: {
       type: String,
-      required: true,
-      trim: true
+      enum: ['Point'],
+      default: 'Point'
     },
     coordinates: {
       type: [Number], // [longitude, latitude]
+      default: [0, 0],
       index: '2dsphere', // Geospatial index for location-based search
       sparse: true
     }
@@ -183,6 +183,7 @@ const userSchema = new mongoose.Schema({
   // Subscription and premium features
   subscription: {
     type: {
+      type: String,
       enum: ['free', 'basic', 'premium', 'enterprise'],
       default: 'free'
     },
@@ -222,7 +223,7 @@ userSchema.virtual('fullName').get(function() {
 });
 
 userSchema.virtual('isLocked').get(function() {
-  return !!(this.lockUntil === null || this.lockUntil < Date.now());
+  return !!(this.lockUntil && this.lockUntil > Date.now());
 });
 
 // Pre-save middleware for password hashing
@@ -255,10 +256,15 @@ userSchema.methods.toJSON = function() {
 
 // Static methods
 userSchema.statics.findByEmailOrUsername = function(identifier) {
+  if (!identifier) return null;
+  const cleanPhone = identifier.replace(/[^0-9]/g, '');
   return this.findOne({
     $or: [
       { email: identifier.toLowerCase() },
-      { username: identifier }
+      { username: identifier },
+      { phone: identifier },
+      { phone: cleanPhone },
+      { phone: `+${cleanPhone}` }
     ]
   });
 };

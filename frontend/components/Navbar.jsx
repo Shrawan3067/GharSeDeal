@@ -524,9 +524,7 @@ function LocationDropdown({ selectedCity, onSelect, onClose }) {
     <div className="location-dropdown-container">
       <div className="location-dropdown-card">
         {/* Header */}
-        <div
-          className="px-4 pt-4 pb-3 location-dropdown-header"
-        >
+        <div className="px-4 pt-4 pb-3 location-dropdown-header">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div

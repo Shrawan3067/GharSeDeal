@@ -4,7 +4,7 @@ import { MOCK_LISTINGS, MOCK_USERS } from './mockListings';
 import { CATEGORIES } from './categories';
 
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'https://api.gharsedeal.com/v1',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api/v1',
   timeout: 10000,
   headers: { 'Content-Type': 'application/json' },
 });

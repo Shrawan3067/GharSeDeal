@@ -1,17 +1,21 @@
 "use client";
 import { useMemo, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { MOCK_LISTINGS, MOCK_USERS, MOCK_REVIEWS } from "../../../lib/mockListings";
+import {
+  MOCK_LISTINGS,
+  MOCK_USERS,
+  MOCK_REVIEWS,
+} from "../../../lib/mockListings";
 import ListingCard from "../../../components/ListingCard";
 import "./seller-profile.css";
-import { 
-  Star, 
-  MapPin, 
-  Calendar, 
-  CheckCircle2, 
-  Shield, 
-  Clock, 
-  Tag, 
+import {
+  Star,
+  MapPin,
+  Calendar,
+  CheckCircle2,
+  Shield,
+  Clock,
+  Tag,
   Users,
   ChevronRight,
   ArrowUpRight,
@@ -19,42 +23,47 @@ import {
   Filter,
   Phone,
   MessageCircle,
-  Heart
+  Heart,
 } from "lucide-react";
 
 export default function SellerProfileContent({ id }) {
   const searchParams = useSearchParams();
-  const [activeTab, setActiveTab] = useState(searchParams.get("tab") === "reviews" ? "reviews" : "listings");
-
-  useEffect(() => {
-    const tab = searchParams.get("tab");
-    if (tab === "reviews") {
-      setActiveTab("reviews");
-    } else {
-      setActiveTab("listings");
-    }
-  }, [searchParams]);
-  
-  const seller = useMemo(() => MOCK_USERS.find((u) => u.id === id), [id]);
-  const listings = useMemo(() => MOCK_LISTINGS.filter((l) => l.seller?.id === id), [id]);
-  const reviews = useMemo(() => MOCK_REVIEWS.filter((r) => r.sellerId === id), [id]);
-  
+  const [activeTab, setActiveTab] = useState(
+    searchParams.get("tab") === "reviews" ? "reviews" : "listings",
+  );
   const [saved, setSaved] = useState(false);
   const [phoneVisible, setPhoneVisible] = useState(false);
 
+  useEffect(() => {
+    const tab = searchParams.get("tab");
+    setActiveTab(tab === "reviews" ? "reviews" : "listings");
+  }, [searchParams]);
+
+  const seller = useMemo(() => MOCK_USERS.find((u) => u.id === id), [id]);
+  const listings = useMemo(
+    () => MOCK_LISTINGS.filter((l) => l.seller?.id === id),
+    [id],
+  );
+  const reviews = useMemo(
+    () => MOCK_REVIEWS.filter((r) => r.sellerId === id),
+    [id],
+  );
+
+  /* ── 404 state ── */
   if (!seller) {
     return (
-      <div className="page" style={{ textAlign: "center", padding: "100px 20px" }}>
-        <h1 style={{ fontSize: 24, marginBottom: 12 }}>Seller Not Found</h1>
-        <p style={{ color: "#888884", marginBottom: 24 }}>The profile you're looking for doesn't exist.</p>
-        <a href="/" style={{ 
-          background: "#2563EB", 
-          color: "#FFF", 
-          padding: "12px 24px", 
-          borderRadius: "10px", 
-          textDecoration: "none",
-          fontWeight: 700 
-        }}>Back to Home</a>
+      <div className="page">
+        <div className="not-found-page">
+          <div className="not-found-icon">🔍</div>
+          <h1 className="not-found-title">Seller Not Found</h1>
+          <p className="not-found-sub">
+            The profile you're looking for doesn't exist or may have been
+            removed.
+          </p>
+          <a href="/" className="not-found-btn">
+            <ArrowUpRight size={15} /> Back to Home
+          </a>
+        </div>
       </div>
     );
   }
@@ -62,13 +71,16 @@ export default function SellerProfileContent({ id }) {
   return (
     <>
       <div className="page">
+        {/* ── Breadcrumb ── */}
         <nav className="crumb">
           <a href="/">Home</a>
           <ChevronRight size={11} className="crumb-sep" />
           <span className="crumb-current">Seller Profile</span>
         </nav>
 
+        {/* ══════════════ PROFILE HEADER ══════════════ */}
         <div className="profile-header">
+          {/* Avatar */}
           <div className="profile-avatar-wrap">
             <img
               src={seller.avatar}
@@ -77,26 +89,34 @@ export default function SellerProfileContent({ id }) {
             />
             {seller.verified && (
               <div className="profile-verified" title="Verified Seller">
-                <CheckCircle2 size={18} />
+                <CheckCircle2 size={15} />
               </div>
             )}
           </div>
 
+          {/* Info */}
           <div className="profile-info">
             <h1 className="profile-name">{seller.name}</h1>
+
             <div className="profile-meta">
               <div className="meta-item">
-                <Shield size={16} />
+                <Shield size={15} />
                 {seller.verified ? "Verified Seller" : "Standard Seller"}
               </div>
               <div className="meta-item">
-                <Calendar size={16} />
+                <Calendar size={15} />
                 Joined {seller.memberSince}
               </div>
               <div className="meta-item">
-                <Star size={16} style={{ fill: "#F59E0B", color: "#F59E0B" }} />
-                {seller.rating} ({seller.reviews} Reviews)
+                <Star size={15} style={{ fill: "#FCD34D", color: "#FCD34D" }} />
+                {seller.rating} ({seller.reviews} reviews)
               </div>
+              {seller.location && (
+                <div className="meta-item">
+                  <MapPin size={15} />
+                  {seller.location}
+                </div>
+              )}
             </div>
 
             <div className="profile-stats">
@@ -109,31 +129,33 @@ export default function SellerProfileContent({ id }) {
                 <div className="stat-lbl">Response Rate</div>
               </div>
               <div className="stat-block">
-                <div className="stat-val">{"< 1 hr"}</div>
-                <div className="stat-lbl">Avg Response</div>
+                <div className="stat-val">&lt; 1 hr</div>
+                <div className="stat-lbl">Avg. Response</div>
               </div>
             </div>
           </div>
         </div>
 
+        {/* ══════════════ TABS ══════════════ */}
         <div className="tabs">
           <button
-            className={`tab ${activeTab === "listings" ? "active" : ""}`}
+            className={`tab${activeTab === "listings" ? " active" : ""}`}
             onClick={() => setActiveTab("listings")}
           >
             Active Listings
             <span className="tab-count">{listings.length}</span>
           </button>
           <button
-            className={`tab ${activeTab === "reviews" ? "active" : ""}`}
+            className={`tab${activeTab === "reviews" ? " active" : ""}`}
             onClick={() => setActiveTab("reviews")}
           >
-            Ratings & Reviews
+            Ratings &amp; Reviews
             <span className="tab-count">{reviews.length}</span>
           </button>
         </div>
 
-        {activeTab === "listings" ? (
+        {/* ══════════════ LISTINGS TAB ══════════════ */}
+        {activeTab === "listings" && (
           <div>
             {listings.length > 0 ? (
               <div className="listings-grid">
@@ -143,13 +165,17 @@ export default function SellerProfileContent({ id }) {
               </div>
             ) : (
               <div className="empty-state">
-                <Tag size={48} />
+                <Tag size={44} />
                 <p className="empty-text">No active listings at the moment.</p>
               </div>
             )}
           </div>
-        ) : (
+        )}
+
+        {/* ══════════════ REVIEWS TAB ══════════════ */}
+        {activeTab === "reviews" && (
           <div>
+            {/* Ratings summary */}
             <div className="ratings-summary">
               <div className="overall-rating">
                 <div className="rating-big">{seller.rating}</div>
@@ -160,8 +186,8 @@ export default function SellerProfileContent({ id }) {
                       size={20}
                       style={
                         i < Math.floor(seller.rating)
-                          ? { fill: "#F59E0B", color: "#F59E0B" }
-                          : { color: "#D4D4CE" }
+                          ? { fill: "#FCD34D", color: "#FCD34D" }
+                          : { color: "var(--border-strong)" }
                       }
                     />
                   ))}
@@ -180,7 +206,10 @@ export default function SellerProfileContent({ id }) {
                   <div key={r.star} className="rating-bar-row">
                     <div className="bar-label">{r.star} stars</div>
                     <div className="bar-container">
-                      <div className="bar-fill" style={{ width: `${r.pct}%` }} />
+                      <div
+                        className="bar-fill"
+                        style={{ width: `${r.pct}%` }}
+                      />
                     </div>
                     <div className="bar-percent">{r.pct}%</div>
                   </div>
@@ -188,6 +217,7 @@ export default function SellerProfileContent({ id }) {
               </div>
             </div>
 
+            {/* Individual reviews */}
             <div className="reviews-container">
               {reviews.length > 0 ? (
                 reviews.map((review) => (
@@ -213,8 +243,8 @@ export default function SellerProfileContent({ id }) {
                             size={14}
                             style={
                               i < review.rating
-                                ? { fill: "#F59E0B", color: "#F59E0B" }
-                                : { color: "#D4D4CE" }
+                                ? { fill: "#FCD34D", color: "#FCD34D" }
+                                : { color: "var(--border-strong)" }
                             }
                           />
                         ))}
@@ -225,7 +255,7 @@ export default function SellerProfileContent({ id }) {
                 ))
               ) : (
                 <div className="empty-state">
-                  <MessageSquare size={48} />
+                  <MessageSquare size={44} />
                   <p className="empty-text">No reviews yet for this seller.</p>
                 </div>
               )}
@@ -234,45 +264,45 @@ export default function SellerProfileContent({ id }) {
         )}
       </div>
 
-      {/* ── Sticky Mobile Bar ── */}
+      {/* ══════════════ STICKY MOBILE BAR ══════════════ */}
       <div className="sticky-bar">
         <div className="sticky-bar-inner">
           <button
             className="btn btn-primary"
-            style={{ flex: 1, justifyContent: "center", padding: "12px" }}
-            onClick={() => setPhoneVisible(true)}
+            style={{ flex: 1 }}
+            onClick={() => setPhoneVisible((v) => !v)}
           >
             <Phone size={15} />
             {phoneVisible ? (
-              <span className="phone-reveal" style={{ fontSize: 12 }}>
-                {seller.phone}
-              </span>
+              <span className="phone-reveal">{seller.phone}</span>
             ) : (
               "Call Now"
             )}
           </button>
+
           <a
             href={`https://wa.me/${seller.phone?.replace(/\D/g, "")}`}
             className="btn btn-wp"
-            style={{
-              flex: 1,
-              justifyContent: "center",
-              padding: "12px",
-              textDecoration: "none",
-            }}
+            style={{ flex: 1, textDecoration: "none" }}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <MessageCircle size={15} />
             WhatsApp
           </a>
+
           <button
             className="btn btn-ghost btn-icon"
-            style={{ minWidth: 46 }}
             onClick={() => setSaved((s) => !s)}
-            aria-label="Save"
+            aria-label={saved ? "Unsave seller" : "Save seller"}
           >
             <Heart
               size={17}
-              style={saved ? { fill: "#E11D48", color: "#E11D48" } : {}}
+              style={
+                saved
+                  ? { fill: "var(--danger)", color: "var(--danger)" }
+                  : { color: "var(--text-3)" }
+              }
             />
           </button>
         </div>

@@ -6,6 +6,8 @@ class NotificationService {
   constructor() {
     this.emailTransporter = null;
     this.smsClient = null;
+    this.sendEmail = this.sendEmail.bind(this);
+    this.sendSMS = this.sendSMS.bind(this);
     this.initEmailService();
     this.initSMSService();
   }
@@ -13,7 +15,12 @@ class NotificationService {
   // Initialize email service
   initEmailService() {
     try {
-      this.emailTransporter = nodemailer.createTransporter({
+      if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+        console.warn('⚠️ SMTP_USER and SMTP_PASS credentials not set. Email service running in console mock mode.');
+        return;
+      }
+
+      this.emailTransporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST || 'smtp.gmail.com',
         port: process.env.SMTP_PORT || 587,
         secure: process.env.SMTP_SECURE === 'true',
@@ -37,6 +44,11 @@ class NotificationService {
   // Initialize SMS service
   initSMSService() {
     try {
+      if (!process.env.TWILIO_ACCOUNT_SID || !process.env.TWILIO_AUTH_TOKEN) {
+        console.warn('⚠️ TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN not set. SMS service running in console mock mode.');
+        return;
+      }
+
       this.smsClient = twilio(
         process.env.TWILIO_ACCOUNT_SID,
         process.env.TWILIO_AUTH_TOKEN
@@ -53,36 +65,48 @@ class NotificationService {
     try {
       const { to, subject, template, data = {} } = options;
 
+      if (!this.emailTransporter) {
+        console.log('\n=================== 📨 MOCK EMAIL ===================');
+        console.log(`To:      ${to}`);
+        console.log(`Subject: ${subject || 'Verification / Alert'}`);
+        console.log(`Template: ${template}`);
+        console.log('-----------------------------------------------------');
+        if (data.verificationLink) console.log(`LINK: ${data.verificationLink}`);
+        if (data.otp) console.log(`OTP CODE: ${data.otp}`);
+        console.log('=====================================================\n');
+        return { success: true, messageId: 'mock-email-' + Date.now() };
+      }
+
       const emailTemplates = {
         'email-verification': {
           subject: 'Verify your Suwidha account',
           html: this.generateEmailVerificationTemplate(data),
-          text: `Hello ${data.name},\\n\\nPlease verify your email by clicking the link below:\\n\\n${data.verificationLink}\\n\\nThis link will expire in 10 minutes.\\n\\nThank you,\\nSuwidha Team`
+          text: `Hello ${data.name},\n\nPlease verify your email by clicking the link below:\n\n${data.verificationLink}\n\nThis link will expire in 10 minutes.\n\nThank you,\nSuwidha Team`
         },
         'password-reset': {
           subject: 'Reset your Suwidha password',
           html: this.generatePasswordResetTemplate(data),
-          text: `Hello ${data.name},\\n\\nYou requested to reset your password. Click the link below to reset it:\\n\\n${data.resetLink}\\n\\nThis link will expire in 1 hour.\\n\\nIf you didn't request this, please ignore this email.\\n\\nThank you,\\nSuwidha Team`
+          text: `Hello ${data.name},\n\nYou requested to reset your password. Click the link below to reset it:\n\n${data.resetLink}\n\nThis link will expire in 1 hour.\n\nIf you didn't request this, please ignore this email.\n\nThank you,\nSuwidha Team`
         },
         'welcome': {
           subject: 'Welcome to Suwidha!',
           html: this.generateWelcomeTemplate(data),
-          text: `Welcome to Suwidha, ${data.name}!\\n\\nYour account has been successfully created.\\n\\nThank you for joining our community.\\n\\nBest regards,\\nSuwidha Team`
+          text: `Welcome to Suwidha, ${data.name}!\n\nYour account has been successfully created.\n\nThank you for joining our community.\n\nBest regards,\nSuwidha Team`
         },
         'listing-approved': {
           subject: 'Your listing has been approved!',
           html: this.generateListingApprovedTemplate(data),
-          text: `Congratulations ${data.sellerName}!\\n\\nYour listing "${data.listingTitle}" has been approved and is now live.\\n\\nYou can view it here: ${data.listingUrl}\\n\\nBest regards,\\nSuwidha Team`
+          text: `Congratulations ${data.sellerName}!\n\nYour listing "${data.listingTitle}" has been approved and is now live.\n\nYou can view it here: ${data.listingUrl}\n\nBest regards,\nSuwidha Team`
         },
         'offer-received': {
           subject: 'New offer on your listing',
           html: this.generateOfferReceivedTemplate(data),
-          text: `Hi ${data.sellerName}!\\n\\nYou have received a new offer of $${data.offerAmount} for your listing "${data.listingTitle}".\\n\\nOffer from: ${data.buyerName}\\n\\nView details in your dashboard.\\n\\nBest regards,\\nSuwidha Team`
+          text: `Hi ${data.sellerName}!\n\nYou have received a new offer of $${data.offerAmount} for your listing "${data.listingTitle}".\n\nOffer from: ${data.buyerName}\n\nView details in your dashboard.\n\nBest regards,\nSuwidha Team`
         },
         'message-notification': {
-          subject: 'New message from ${data.senderName}',
+          subject: `New message from ${data.senderName}`,
           html: this.generateMessageNotificationTemplate(data),
-          text: `Hi ${data.recipientName}!\\n\\nYou have a new message from ${data.senderName}.\\n\\n"${data.messagePreview}"\\n\\nCheck your Suwidha inbox.\\n\\nBest regards,\\nSuwidha Team`
+          text: `Hi ${data.recipientName}!\n\nYou have a new message from ${data.senderName}.\n\n"${data.messagePreview}"\n\nCheck your Suwidha inbox.\n\nBest regards,\nSuwidha Team`
         }
       };
 
@@ -91,9 +115,9 @@ class NotificationService {
       const mailOptions = {
         from: process.env.SMTP_FROM || 'noreply@suwidha.com',
         to,
-        subject: template.subject,
-        html: template.html,
-        text: template.text,
+        subject: selectedTemplate.subject,
+        html: selectedTemplate.html,
+        text: selectedTemplate.text,
         headers: {
           'X-Priority': '1',
           'X-Mailgun-Campaign': 'suwidha-notifications'
@@ -119,6 +143,14 @@ class NotificationService {
   async sendSMS(options) {
     try {
       const { to, message } = options;
+
+      if (!this.smsClient) {
+        console.log('\n=================== 📱 MOCK SMS ===================');
+        console.log(`To:      ${to}`);
+        console.log(`Message: ${message}`);
+        console.log('===================================================\n');
+        return { success: true, sid: 'mock-sms-' + Date.now() };
+      }
 
       const result = await this.smsClient.messages.create({
         body: message,

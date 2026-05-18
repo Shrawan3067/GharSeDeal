@@ -1,8 +1,10 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
-const { authMiddleware } = require('../middleware/auth');
-const { rateLimitMiddleware } = require('../middleware/rateLimiter');
+const { authenticateToken } = require('../middleware/auth');
+const authMiddleware = authenticateToken;
+const rateLimitMiddleware = require('../middleware/rateLimiter');
 const AuthService = require('../services/authService');
+const User = require('../models/User');
 const { asyncHandler } = require('../utils/asyncHandler');
 
 const router = express.Router();
@@ -10,6 +12,22 @@ const router = express.Router();
 // Registration endpoint with comprehensive validation
 router.post('/register',
   rateLimitMiddleware.register,
+  (req, res, next) => {
+    if (req.body.phone && !req.body.email) {
+      const cleanPhone = req.body.phone.replace(/[^0-9]/g, '');
+      req.body.username = req.body.username || `user_${cleanPhone}`;
+      req.body.email = req.body.email || `user_${cleanPhone}@gharsedeal.com`;
+      if (req.body.name) {
+        const parts = req.body.name.trim().split(/\s+/);
+        req.body.firstName = req.body.firstName || parts[0] || 'User';
+        req.body.lastName = req.body.lastName || parts.slice(1).join(' ') || '.';
+      } else {
+        req.body.firstName = req.body.firstName || 'User';
+        req.body.lastName = req.body.lastName || 'Account';
+      }
+    }
+    next();
+  },
   [
     body('username')
       .trim()
@@ -21,7 +39,7 @@ router.post('/register',
       .withMessage('Please provide a valid email'),
     body('password')
       .isLength({ min: 8, max: 128 })
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&])[^\s]*$/)
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&][^\s]*$/)
       .withMessage('Password must contain at least 8 characters, including uppercase, lowercase, and number'),
     body('firstName')
       .trim()
@@ -76,12 +94,27 @@ router.post('/register',
 
 // Login endpoint with device tracking
 router.post('/login',
-  rateLimitMiddleware.login,
+  rateLimitMiddleware.auth,
+  (req, res, next) => {
+    if (req.body.phone && !req.body.email) {
+      req.body.email = req.body.phone;
+    } else if (req.body.identifier && !req.body.email) {
+      req.body.email = req.body.identifier;
+    }
+    next();
+  },
   [
     body('email')
-      .isEmail()
-      .normalizeEmail()
-      .withMessage('Please provide a valid email'),
+      .notEmpty()
+      .withMessage('Please provide an email or phone number')
+      .custom((value) => {
+        const isEmail = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/.test(value);
+        const isPhone = /^[\+]?[1-9][\d]{7,15}$/.test(value.replace(/[^0-9+]/g, ''));
+        if (!isEmail && !isPhone) {
+          throw new Error('Please enter a valid email or phone number');
+        }
+        return true;
+      }),
     body('password')
       .notEmpty()
       .withMessage('Password is required'),
@@ -148,6 +181,8 @@ router.post('/login',
         message: 'Login successful',
         data: {
           user: result.user,
+          accessToken: result.accessToken,
+          refreshToken: result.refreshToken,
           sessionId: result.sessionId,
           expiresIn: result.expiresIn
         }
@@ -299,7 +334,7 @@ router.post('/verify-mobile-otp',
 
 // Refresh token endpoint
 router.post('/refresh-token',
-  rateLimitMiddleware.refresh,
+  rateLimitMiddleware.auth,
   [
     body('refreshToken')
       .notEmpty()
@@ -406,7 +441,7 @@ router.post('/reset-password',
       .withMessage('OTP must be 6 digits'),
     body('newPassword')
       .isLength({ min: 8, max: 128 })
-      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&])[^\s]*$/)
+      .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&][^\s]*$/)
       .withMessage('Password must contain at least 8 characters, including uppercase, lowercase, and number')
   ],
   asyncHandler(async (req, res) => {

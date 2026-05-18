@@ -275,47 +275,60 @@ const Sidebar = memo(function Sidebar() {
 
         {/* ── Boost CTA ── */}
         <div
-          className="rounded-2xl p-4 relative overflow-hidden"
-          style={{ background: "#0f172a" }}
+          className="rounded-2xl p-4 relative overflow-hidden shadow-lg"
+          style={{
+            background: "linear-gradient(135deg, #0A1F5C 0%, #060F2E 100%)",
+            border: "1px solid rgba(255,255,255,0.06)",
+          }}
         >
-          {/* Glow halo */}
+          {/* Glow texture - radial glows similar to BoostPage */}
           <div
-            className="absolute -top-5 -right-5 w-24 h-24 rounded-full pointer-events-none"
+            className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(circle, rgba(245,158,11,0.25) 0%, transparent 70%)",
+                "radial-gradient(circle at 80% 20%, rgba(159,110,255,0.2) 0%, transparent 60%), radial-gradient(circle at 20% 80%, rgba(74,122,255,0.15) 0%, transparent 60%)",
             }}
           />
 
-          <span className="text-2xl block mb-2.5">🚀</span>
+          {/* Grid lines pattern overlay - matching boost/page.js exactly */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
+
+          <span className="relative z-10 text-2xl block mb-2.5">🚀</span>
 
           <h3
-            className="text-[14px] font-semibold text-slate-100 mb-1.5"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="relative z-10 text-[14px] font-bold text-white mb-1.5"
+            style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Boost your listing
           </h3>
           <p
-            className="text-[11px] leading-relaxed mb-3.5"
-            style={{ color: "#94a3b8" }}
+            className="relative z-10 text-[11px] leading-relaxed mb-3.5"
+            style={{ color: "rgba(255, 255, 255, 0.72)" }}
           >
             Reach 10× more buyers with a sponsored placement — sold in days, not
             weeks.
           </p>
 
           <a
-            href="/post"
-            className="flex items-center justify-center gap-1.5 w-full py-2 rounded-xl text-[12px] font-semibold transition-all hover:-translate-y-px active:translate-y-0"
+            href="/boost"
+            className="relative z-10 flex items-center justify-center gap-1.5 w-full py-2 rounded-xl text-[12px] font-bold transition-all hover:bg-slate-50 hover:-translate-y-px active:translate-y-0 shadow-md"
             style={{
-              background: "#f59e0b",
-              color: "#451a03",
+              background: "#FFFFFF",
+              color: "#0A1F5C",
             }}
           >
             ✦ Post &amp; boost now
           </a>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-2 mt-3">
+          <div className="relative z-10 grid grid-cols-3 gap-2 mt-3">
             {[
               { num: "10×", lbl: "Visibility" },
               { num: "3×", lbl: "Faster sale" },
@@ -325,19 +338,19 @@ const Sidebar = memo(function Sidebar() {
                 key={lbl}
                 className="flex flex-col items-center py-2 px-1 rounded-lg"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "0.5px solid rgba(255,255,255,0.08)",
+                  background: "rgba(255, 255, 255, 0.07)",
+                  border: "1px solid rgba(255, 255, 255, 0.12)",
                 }}
               >
                 <span
-                  className="text-[13px] font-semibold"
-                  style={{ color: "#f59e0b" }}
+                  className="text-[13px] font-extrabold"
+                  style={{ color: "#A8C4FF" }}
                 >
                   {num}
                 </span>
                 <span
-                  className="text-[9px] mt-0.5 uppercase tracking-wide"
-                  style={{ color: "#64748b" }}
+                  className="text-[9px] mt-0.5 uppercase tracking-wide font-medium"
+                  style={{ color: "rgba(255, 255, 255, 0.55)" }}
                 >
                   {lbl}
                 </span>

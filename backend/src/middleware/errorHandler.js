@@ -2,7 +2,7 @@
 const { logger } = require('../utils/logger');
 
 // Error response format
-const createErrorResponse = (res, statusCode, message, error = null, details = null) => {
+const createErrorResponse = (req, res, statusCode, message, error = null, details = null) => {
   const errorResponse = {
     success: false,
     error: message,
@@ -114,7 +114,7 @@ const errorHandler = (err, req, res, next) => {
       field: detail.path.join('.'),
       message: detail.message
     }));
-    return createErrorResponse(res, statusCode, message, err, details);
+    return createErrorResponse(req, res, statusCode, message, err, details);
   }
 
   // Handle Mongoose validation errors
@@ -123,7 +123,7 @@ const errorHandler = (err, req, res, next) => {
       field: key,
       message: err.errors[key].message
     }));
-    return createErrorResponse(res, statusCode, message, err, details);
+    return createErrorResponse(req, res, statusCode, message, err, details);
   }
 
   // Log error details for debugging
@@ -140,7 +140,7 @@ const errorHandler = (err, req, res, next) => {
     userId: req?.user?.id
   });
 
-  return createErrorResponse(res, statusCode, message, err);
+  return createErrorResponse(req, res, statusCode, message, err);
 };
 
 // Async error handler wrapper
@@ -156,7 +156,7 @@ const asyncHandler = (fn) => {
 
 // 404 handler
 const notFoundHandler = (req, res) => {
-  return createErrorResponse(res, 404, 'Route not found', null, null, {
+  return createErrorResponse(req, res, 404, 'Route not found', null, {
     route: req.originalUrl,
     method: req.method
   });

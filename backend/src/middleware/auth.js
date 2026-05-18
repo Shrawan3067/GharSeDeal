@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { User } = require('../models/User');
+const User = require('../models/User');
 const { cacheUtils, sessionUtils } = require('../config/redis');
 
 // JWT authentication middleware

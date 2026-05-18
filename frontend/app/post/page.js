@@ -28,7 +28,7 @@ import { PRICE_TYPES, BOOST_PLANS } from "../../lib/constants";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
 import { useToast } from "../../components/ui/Toast";
-import { isValidNepalPhone } from "../../lib/utils/validation";
+import { isValidIndianPhone } from "../../lib/utils/validation";
 
 const STEPS = [
   { id: 1, label: "Photos", icon: Camera, description: "Upload images" },
@@ -177,8 +177,8 @@ export default function PostPage() {
     if (step === 4) {
       if (!form.name.trim()) errors.name = "Name is required";
       if (!form.phone.trim()) errors.phone = "Phone number is required";
-      else if (!isValidNepalPhone(form.phone))
-        errors.phone = "Enter a valid Nepal phone (98XXXXXXXX)";
+      else if (!isValidIndianPhone(form.phone))
+        errors.phone = "Enter a valid Indian phone number (10 digits)";
       if (!form.city) errors.city = "City is required";
     }
     setFieldErrors(errors);
@@ -263,7 +263,7 @@ export default function PostPage() {
           </h1>
           <p className="text-muted text-sm mb-6 leading-relaxed">
             Your listing &ldquo;<strong>{form.title}</strong>&rdquo; is now
-            visible to thousands of buyers across Nepal.
+            visible to thousands of buyers across India.
           </p>
 
           {/* Stats preview */}
@@ -275,7 +275,7 @@ export default function PostPage() {
                 value: form.category || "General",
                 icon: Tag,
               },
-              { label: "Location", value: form.city || "Nepal", icon: MapPin },
+              { label: "Location", value: form.city || "India", icon: MapPin },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -1235,9 +1235,9 @@ export default function PostPage() {
                   </label>
                   <div className="flex gap-2">
                     <div className="flex items-center gap-2 px-3 border-2 border-border rounded-xl bg-gray-50">
-                      <span className="text-sm">🇳🇵</span>
+                      <span className="text-sm">🇮🇳</span>
                       <span className="text-sm font-semibold text-primary">
-                        +977
+                        +91
                       </span>
                     </div>
                     <div className="relative flex-1">
@@ -1249,11 +1249,11 @@ export default function PostPage() {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => update("phone", e.target.value)}
-                        placeholder="98XXXXXXXX"
+                        placeholder="9876543210"
                         aria-invalid={!!fieldErrors.phone}
                         className={`w-full pl-10 pr-4 py-3 border-2 rounded-xl text-sm focus:border-accent transition-colors outline-none bg-background ${fieldErrors.phone ? "border-red-400 bg-red-50" : "border-border"}`}
                       />
-                      {form.phone && isValidNepalPhone(form.phone) && (
+                      {form.phone && isValidIndianPhone(form.phone) && (
                         <CheckCircle2
                           size={16}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-success"

@@ -123,19 +123,6 @@ const createRateLimiter = (config) => {
     skipSuccessfulRequests: config.skipSuccessfulRequests,
     skipFailedRequests: config.skipFailedRequests,
     keyGenerator: config.keyGenerator,
-    // Redis store for distributed rate limiting
-    store: {
-      type: 'redis',
-      // Redis configuration
-      host: process.env.REDIS_HOST || 'localhost',
-      port: process.env.REDIS_PORT || 6379,
-      password: process.env.REDIS_PASSWORD || undefined,
-      db: process.env.REDIS_DB || 0,
-      // Key prefix for Redis
-      prefix: 'rl:',
-      // Expiration time in seconds
-      expiry: config.windowMs / 1000
-    },
     // Custom skip function for authenticated users
     skip: async (req) => {
       // Skip rate limiting for authenticated users on certain endpoints
@@ -164,16 +151,18 @@ const createRateLimitMiddleware = (configName) => {
       }
 
       // Apply rate limiting
-      await limiter(req, res);
+      limiter(req, res, (err) => {
+        if (err) return next(err);
 
-      // Add rate limit headers
-      res.set({
-        'X-RateLimit-Limit': config.max.toString(),
-        'X-RateLimit-Remaining': Math.max(0, config.max - (req.rateLimit?.remaining || 0)),
-        'X-RateLimit-Reset': new Date(Date.now() + (req.rateLimit?.resetTime || 0)).toISOString()
+        // Add rate limit headers
+        res.set({
+          'X-RateLimit-Limit': config.max.toString(),
+          'X-RateLimit-Remaining': Math.max(0, config.max - (req.rateLimit?.remaining || 0)),
+          'X-RateLimit-Reset': req.rateLimit?.resetTime ? new Date(req.rateLimit.resetTime).toISOString() : new Date().toISOString()
+        });
+
+        next();
       });
-
-      next();
     } catch (error) {
       console.error('Rate limiting error:', error);
       res.status(500).json({
