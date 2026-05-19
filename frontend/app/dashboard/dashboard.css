@@ -102,74 +102,6 @@
   --radius-2xl: 24px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101010;
-    --surface: #1a1a18;
-    --surface-2: #222220;
-    --surface-3: #2c2c2a;
-    --surface-4: #363633;
-
-    --border: #333330;
-    --border-strong: #4a4a46;
-
-    --text-1: #f5f5f2;
-    --text-2: #ddddd8;
-    --text-3: #a0a09a;
-    --text-4: #6a6a64;
-
-    --accent: #4a7aff;
-    --accent-hover: #5f8dff;
-    --accent-light: #0d1a3a;
-    --accent-mid: #6e97ff;
-    --accent-border: #1e3a7a;
-    --accent-text: #aabfff;
-
-    --purple: #9f6eff;
-    --purple-light: #120a28;
-    --purple-border: #4a2880;
-    --purple-text: #cdb0ff;
-
-    --orange: #ff7b3a;
-    --orange-light: #1f0f04;
-    --orange-border: #7a3010;
-    --orange-text: #ffba8a;
-
-    --success: #2cc76a;
-    --success-light: #041a0c;
-    --success-border: #0a5a28;
-
-    --warning: #f5aa30;
-    --warning-light: #1a1000;
-    --warning-border: #6a4000;
-
-    --danger: #ff5a5a;
-    --danger-light: #1a0404;
-    --danger-border: #7a1a1a;
-
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
-    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
-
-    --primary: #4a7aff;
-    --primary-hover: #5f8dff;
-    --primary-light: #0d1a3a;
-    --slate-900: #f5f5f2;
-    --slate-800: #ddddd8;
-    --slate-700: #c0c0ba;
-    --slate-600: #a0a09a;
-    --slate-500: #7a7a74;
-    --slate-400: #6a6a64;
-    --slate-300: #4a4a46;
-    --slate-200: #333330;
-    --slate-100: #2c2c2a;
-    --slate-50: #222220;
-    --white: #1a1a18;
-    --bg-main: #101010;
-  }
-}
-
 /* ══════════════ RESET ══════════════ */
 *,
 *::before,
@@ -250,12 +182,6 @@ body {
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-xl);
-}
-
-@media (prefers-color-scheme: dark) {
-  .hero-header {
-    background: #060f2e;
-  }
 }
 
 /* Grid lines texture */
@@ -361,12 +287,6 @@ body {
   justify-content: center;
   font-weight: 800;
 }
-@media (prefers-color-scheme: dark) {
-  .notification-badge {
-    border-color: #060f2e;
-  }
-}
-
 /* Profile row */
 .profile-row {
   display: flex;
@@ -416,12 +336,6 @@ body {
   align-items: center;
   justify-content: center;
 }
-@media (prefers-color-scheme: dark) {
-  .verified-badge {
-    border-color: #060f2e;
-  }
-}
-
 .stars-row {
   display: flex;
   gap: 3px;
@@ -672,12 +586,6 @@ body {
   background: linear-gradient(135deg, #1a4fd6, #5e2bac);
   color: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  .tab-pill.active {
-    background: linear-gradient(135deg, #4a7aff, #9f6eff);
-  }
-}
-
 /* ══════════════ TOOLBAR ══════════════ */
 .toolbar {
   display: flex;

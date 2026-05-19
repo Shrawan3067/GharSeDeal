@@ -105,63 +105,6 @@ const css = `
     --focus: 0 0 0 3px rgba(26,79,214,.22);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:            #101010;
-      --surface:       #1A1A18;
-      --surface-2:     #222220;
-      --surface-3:     #2C2C2A;
-      --surface-4:     #363633;
-
-      --border:        #333330;
-      --border-strong: #4A4A46;
-
-      --text-1:        #F5F5F2;
-      --text-2:        #DDDDD8;
-      --text-3:        #A0A09A;
-      --text-4:        #6A6A64;
-
-      --accent:        #4A7AFF;
-      --accent-hover:  #5F8DFF;
-      --accent-light:  #0D1A3A;
-      --accent-mid:    #6E97FF;
-      --accent-border: #1E3A7A;
-      --accent-text:   #AABFFF;
-
-      --orange:        #FF7B3A;
-      --orange-light:  #1F0F04;
-      --orange-border: #7A3010;
-      --orange-text:   #FFBA8A;
-
-      --purple:        #9F6EFF;
-      --purple-light:  #120A28;
-      --purple-border: #4A2880;
-      --purple-text:   #CDB0FF;
-
-      --amber:         #F5AA30;
-      --amber-light:   #1A1000;
-      --amber-border:  #6A4000;
-
-      --success:       #2CC76A;
-      --success-light: #041A0C;
-      --success-border:#0A5A28;
-
-      --warning:       #F5AA30;
-      --warning-light: #1A1000;
-      --warning-border:#6A4000;
-
-      --danger:        #FF5A5A;
-      --danger-light:  #1A0404;
-      --danger-border: #7A1A1A;
-
-      --shadow-xs: 0 1px 2px rgba(0,0,0,.4);
-      --shadow-sm: 0 1px 4px rgba(0,0,0,.5);
-      --shadow-md: 0 4px 16px rgba(0,0,0,.55);
-      --shadow-lg: 0 12px 40px rgba(0,0,0,.6);
-      --shadow-xl: 0 24px 64px rgba(0,0,0,.7);
-    }
-  }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
@@ -187,9 +130,6 @@ const css = `
     margin-bottom: 28px;
     position: relative;
     box-shadow: var(--shadow-xl);
-  }
-  @media (prefers-color-scheme: dark) {
-    .hero { background: #060F2E; }
   }
 
   /* Grid lines texture */
@@ -392,10 +332,6 @@ const css = `
     border: 1.5px solid var(--border);
   }
   .plan-cta-outline:hover { background: var(--surface-3); border-color: var(--border-strong); color: var(--text-1); }
-  @media (prefers-color-scheme: dark) {
-    .plan-cta-accent { background: linear-gradient(135deg, #4A7AFF, #2550CC); }
-    .plan-cta-orange { background: linear-gradient(135deg, #FF7B3A, #C04010); }
-  }
 
   /* ════════════ TESTIMONIALS ════════════ */
   .reviews-grid { display: grid; gap: 12px; }
@@ -451,7 +387,6 @@ const css = `
     background: #0A1F5C;
     position: relative; overflow: hidden;
   }
-  @media (prefers-color-scheme: dark) { .contact-info { background: #060F2E; } }
 
   /* Grid + glows on contact panel too */
   .contact-info::before {
@@ -519,10 +454,6 @@ const css = `
     transition: all .17s; box-shadow: 0 4px 18px rgba(26,79,214,.3);
   }
   .form-submit:hover { transform: translateY(-2px); box-shadow: 0 7px 26px rgba(26,79,214,.4); }
-  @media (prefers-color-scheme: dark) {
-    .form-submit { background: linear-gradient(135deg, #4A7AFF, #2550CC); }
-    .form-input { background: var(--surface-2); }
-  }
 `;
 
 /* ═══════════ DATA ═══════════ */
