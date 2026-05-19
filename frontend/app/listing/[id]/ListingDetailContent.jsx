@@ -644,7 +644,7 @@ export default function ListingDetailContent({ id }) {
       : listing.description;
 
   return (
-    <>
+    <div className="listing-detail-scope">
       <div className="listing-detail-page">
         {/* Breadcrumb */}
         <nav className="crumb" aria-label="Breadcrumb">
@@ -986,6 +986,6 @@ export default function ListingDetailContent({ id }) {
         <ShareModal listing={listing} onClose={() => setShareOpen(false)} />
       )}
       {boostOpen && <BoostModal onClose={() => setBoostOpen(false)} />}
-    </>
+    </div>
   );
 }
