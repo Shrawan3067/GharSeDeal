@@ -32,33 +32,6 @@
   --font-mono: "DM Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  .listing-detail-scope {
-    --bg: #111110;
-    --surface: #1c1c1a;
-    --surface-2: #242422;
-    --border: #2e2e2b;
-    --border-strong: #3d3d3a;
-    --text-1: #eeeeec;
-    --text-2: #b8b8b4;
-    --text-3: #6e6e6a;
-    --accent: #3b82f6;
-    --accent-light: #1e2a45;
-    --accent-border: #2a3d6b;
-    --success: #22c55e;
-    --success-light: #0d2118;
-    --warning: #f59e0b;
-    --warning-light: #1f1800;
-    --boost: #fb923c;
-    --boost-light: #1f0e00;
-    --rose: #fb4673;
-    --rose-light: #200d14;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
-  }
-}
-
 .listing-detail-scope {
 .listing-detail-page {
   max-width: 1160px;
