@@ -1549,44 +1549,6 @@ export default function Navbar() {
 
   return (
     <div className="sticky top-0 z-30">
-      {/* ① Top utility strip */}
-      {/* <div
-        className="hidden sm:block"
-        style={{ background: "#FFFFFF", borderBottom: "1px solid #E5E7EB" }}
-      >
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
-          <div className="flex items-center gap-5">
-            {[
-              { href: "/", label: "Home" },
-              { href: "/faq", label: "FAQ" },
-              { href: "/safety", label: "Safety Tips", hideOnMd: true },
-              { href: "/advertise", label: "Advertise" },
-            ].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`nav-link-item ${link.hideOnMd ? "hidden md:inline" : ""}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-          <div className="flex items-center gap-5">
-            <Link
-              href="/saved"
-              className="nav-link-item flex items-center gap-1.5"
-            >
-              <Heart size={14} /> Saved
-            </Link>
-            <Link
-              href="/alerts"
-              className="nav-link-item flex items-center gap-1.5"
-            >
-              <BellRing size={14} /> Alerts
-            </Link>
-          </div>
-        </div>
-      </div> */}
 
       {/* ② Main header */}
       <header
@@ -1630,7 +1592,7 @@ export default function Navbar() {
               style={{
                 border: cityOpen
                   ? "1.5px solid #0481ff"
-                  : "1.5px solid #000000",
+                  : "1.5px solid #E5E7EB",
                 background: cityOpen ? "rgba(23,200,163,0.04)" : "white",
               }}
             >
@@ -1682,7 +1644,7 @@ export default function Navbar() {
               style={{
                 border: isSearchFocused
                   ? "1.5px solid #0481ff"
-                  : "1.5px solid #000000",
+                  : "1.5px solid #E5E7EB",
                 background: isSearchFocused ? "white" : "#f9fafb",
               }}
             >
@@ -1734,10 +1696,9 @@ export default function Navbar() {
 
               <button
                 type="submit"
-                className="flex items-center justify-center w-[52px] h-[42px] rounded-tr-full rounded-br-full transition-all"
+                className="flex items-center mr-1 justify-center p-2 transition-all"
                 aria-label="Submit search"
                 style={{
-                  background: "#002f34",
                   color: searchQuery ? "white" : "#9ca3af",
                 }}
               >

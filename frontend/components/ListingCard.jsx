@@ -82,7 +82,7 @@ function ListingCard({ listing, horizontal = false }) {
           // ✅ featured border is now 1.5px and uses a real accent color, not just 'border-1'
           listing.featured
             ? "border-[1.5px] border-primary shadow-md"
-            : "border border-border/50 shadow-card",
+            : "border border-border shadow-card",
           horizontal ? "flex h-28 sm:h-32 md:h-36" : "",
         ].join(" ")}
       >
