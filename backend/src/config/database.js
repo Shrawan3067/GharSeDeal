@@ -3,7 +3,15 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
   try {
     const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/suwidha';
-    
+
+    // Log target host only (never credentials) for deploy debugging
+    try {
+      const u = new URL(mongoURI);
+      console.log(`🗄️  MongoDB target: ${u.hostname}${u.pathname}`);
+    } catch (_) {
+      console.log('🗄️  MongoDB URI is set but could not be parsed');
+    }
+
     const options = {
       maxPoolSize: 10, // Maintain up to 10 socket connections
       serverSelectionTimeoutMS: 5000, // Keep trying to send operations for 5 seconds
@@ -34,6 +42,7 @@ const connectDB = async () => {
     return conn;
   } catch (error) {
     console.error('❌ MongoDB Connection Failed:', error.message);
+    console.error('❌ Full error:', error);
     process.exit(1);
   }
 };
