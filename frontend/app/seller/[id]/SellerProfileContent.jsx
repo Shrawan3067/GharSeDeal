@@ -1,11 +1,7 @@
 "use client";
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  MOCK_LISTINGS,
-  MOCK_USERS,
-  MOCK_REVIEWS,
-} from "../../../lib/mockListings";
+import { apiMethods } from "../../../lib/api";
 import ListingCard from "../../../components/ListingCard";
 import "./seller-profile.css";
 import {
@@ -33,21 +29,47 @@ export default function SellerProfileContent({ id }) {
   );
   const [saved, setSaved] = useState(false);
   const [phoneVisible, setPhoneVisible] = useState(false);
+  const [seller, setSeller] = useState(null);
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const reviews = [];
 
   useEffect(() => {
     const tab = searchParams.get("tab");
     setActiveTab(tab === "reviews" ? "reviews" : "listings");
   }, [searchParams]);
 
-  const seller = useMemo(() => MOCK_USERS.find((u) => u.id === id), [id]);
-  const listings = useMemo(
-    () => MOCK_LISTINGS.filter((l) => l.seller?.id === id),
-    [id],
-  );
-  const reviews = useMemo(
-    () => MOCK_REVIEWS.filter((r) => r.sellerId === id),
-    [id],
-  );
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    Promise.all([
+      apiMethods.getUserProfile(id),
+      apiMethods.getUserListings(id, { limit: 60 }),
+    ])
+      .then(([profile, listingsRes]) => {
+        if (cancelled) return;
+        setSeller(profile);
+        setListings(listingsRes.data);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setSeller(null);
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="page" style={{ textAlign: "center", padding: "100px 20px" }}>
+        <p style={{ color: "var(--text-3)" }}>Loading seller profile…</p>
+      </div>
+    );
+  }
 
   /* ── 404 state ── */
   if (!seller) {
@@ -83,7 +105,7 @@ export default function SellerProfileContent({ id }) {
           {/* Avatar */}
           <div className="profile-avatar-wrap">
             <img
-              src={seller.avatar}
+              src={seller.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(seller.name)}&background=0D8ABC&color=fff`}
               alt={seller.name}
               className="profile-avatar"
             />
@@ -125,11 +147,15 @@ export default function SellerProfileContent({ id }) {
                 <div className="stat-lbl">Active Listings</div>
               </div>
               <div className="stat-block">
-                <div className="stat-val">98%</div>
+                <div className="stat-val">
+                  {seller.stats?.responseRate ? `${seller.stats.responseRate}%` : "—"}
+                </div>
                 <div className="stat-lbl">Response Rate</div>
               </div>
               <div className="stat-block">
-                <div className="stat-val">&lt; 1 hr</div>
+                <div className="stat-val">
+                  {seller.stats?.responseTime || "—"}
+                </div>
                 <div className="stat-lbl">Avg. Response</div>
               </div>
             </div>

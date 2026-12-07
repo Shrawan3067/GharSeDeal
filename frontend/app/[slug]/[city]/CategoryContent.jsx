@@ -152,34 +152,51 @@ export default function CategoryContent({
   }, [selectedCity]); // eslint-disable-line
 
   useEffect(() => {
-    setLoading(true);
-    mockAPI
-      .getListings({ category: effectiveCategory, city: selectedCity, search })
-      .then(({ data }) => {
-        setListings(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, [effectiveCategory, selectedCity, search]);
+    const timer = setTimeout(() => {
+      setLoading(true);
+      mockAPI
+        .getListings({
+          category: effectiveCategory,
+          city: selectedCity || undefined,
+          search: search || undefined,
+          minPrice: priceMin || undefined,
+          maxPrice: priceMax || undefined,
+          condition: quality || undefined,
+          negotiable:
+            negotiable === "negotiable"
+              ? true
+              : negotiable === "fixed"
+                ? false
+                : undefined,
+          radius: distance || undefined,
+          featured: featuredOnly || undefined,
+          verified: verifiedSellers || undefined,
+          sortBy: sort,
+          limit: 60,
+        })
+        .then(({ data }) => {
+          setListings(data);
+          setLoading(false);
+        })
+        .catch(() => setLoading(false));
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [
+    effectiveCategory,
+    selectedCity,
+    search,
+    priceMin,
+    priceMax,
+    quality,
+    negotiable,
+    distance,
+    featuredOnly,
+    verifiedSellers,
+    sort,
+  ]);
 
-  /* ── filtering / sorting ──────────────────────────────────────── */
-  const filteredAndSorted = [...listings]
-    .filter((l) => {
-      if (priceMin && l.price < Number(priceMin)) return false;
-      if (priceMax && l.price > Number(priceMax)) return false;
-      if (quality && l.quality !== quality) return false;
-      if (negotiable && l.negotiable !== negotiable) return false;
-      if (distance && l.distance > Number(distance)) return false;
-      if (featuredOnly && !l.featured) return false;
-      if (verifiedSellers && !l.verified) return false;
-      return true;
-    })
-    .sort((a, b) => {
-      if (sort === "price-low") return a.price - b.price;
-      if (sort === "price-high") return b.price - a.price;
-      if (sort === "popular") return b.views - a.views;
-      return 0;
-    });
+  /* ── filtering / sorting is done server-side ──────────────────── */
+  const filteredAndSorted = listings;
 
   const breadcrumbs = [
     { name: "Home", href: "/" },

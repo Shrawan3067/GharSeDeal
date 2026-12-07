@@ -3,7 +3,6 @@ import {
   Suspense,
   useState,
   useEffect,
-  useMemo,
   useRef,
   useCallback,
 } from "react";
@@ -39,7 +38,7 @@ import ListingCard, { ListingCardSkeleton } from "../components/ListingCard";
 import CategoryCard from "../components/CategoryCard";
 import Footer from "../components/Footer";
 import GoogleAdCard from "../components/GoogleAdCard";
-import { MOCK_LISTINGS } from "../lib/mockListings";
+import { apiMethods } from "../lib/api";
 import { CATEGORIES } from "../lib/categories";
 import { useListingContext } from "../context/ListingContext";
 import noListings from "../public/images/no-listings.png";
@@ -221,14 +220,24 @@ function FeaturedListings() {
   const scrollContainerRef = useRef(null);
   const scrollIntervalRef = useRef(null);
 
-  const featured = useMemo(() => {
-    let featuredListings = MOCK_LISTINGS.filter((l) => l.featured);
-    if (selectedCity) {
-      featuredListings = featuredListings.filter(
-        (listing) => listing.city === selectedCity,
-      );
-    }
-    return featuredListings;
+  const [featured, setFeatured] = useState([]);
+  const [featuredLoading, setFeaturedLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setFeaturedLoading(true);
+    apiMethods
+      .getFeaturedListings({ city: selectedCity || undefined, limit: 50 })
+      .then(({ data }) => {
+        if (!cancelled) setFeatured(data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setFeaturedLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [selectedCity]);
 
   // Auto-scroll animation
@@ -260,7 +269,19 @@ function FeaturedListings() {
     };
   }, [isPaused, featured.length]);
 
-  if (selectedCity && featured.length === 0) {
+  if (featuredLoading) {
+    return (
+      <div className="flex gap-3 overflow-x-auto no-scrollbar py-2">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="min-w-[200px] max-w-[200px] flex-shrink-0">
+            <ListingCardSkeleton />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (featured.length === 0) {
     return (
       <>
         <style>
@@ -275,7 +296,7 @@ function FeaturedListings() {
             className="w-full max-w-[200px] h-auto object-contain"
             priority
           />
-          <h3>No featured listings in {selectedCity}</h3>
+          <h3>No featured listings{selectedCity ? ` in ${selectedCity}` : ""}</h3>
           <p>Featured listings will appear here when available</p>
         </div>
       </>
@@ -306,25 +327,63 @@ function NearbyListings() {
   const { selectedCity } = useListingContext();
   const [visibleCount, setVisibleCount] = useState(12);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [nearby, setNearby] = useState([]);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [nearbyLoading, setNearbyLoading] = useState(true);
 
-  const nearby = useMemo(() => {
-    if (!selectedCity) return MOCK_LISTINGS;
-    return MOCK_LISTINGS.filter((listing) => listing.city === selectedCity);
-  }, [selectedCity]);
+  const fetchPage = useCallback(
+    async (pageNum, append = false) => {
+      try {
+        const res = await apiMethods.getListings({
+          city: selectedCity || undefined,
+          page: pageNum,
+          limit: 24,
+          sortBy: "newest",
+        });
+        setNearby((prev) => (append ? [...prev, ...res.data] : res.data));
+        setTotal(res.total ?? res.data.length);
+        setPage(pageNum);
+      } catch (err) {
+        console.error("Failed to load listings:", err);
+      } finally {
+        setNearbyLoading(false);
+        setLoadingMore(false);
+      }
+    },
+    [selectedCity],
+  );
+
+  useEffect(() => {
+    setNearbyLoading(true);
+    setNearby([]);
+    setVisibleCount(12);
+    setPage(1);
+    fetchPage(1);
+  }, [fetchPage]);
 
   const visibleListings = nearby.slice(0, visibleCount);
-  const hasMore = visibleCount < nearby.length;
+  const hasMore = nearby.length < total;
 
   const loadMore = useCallback(() => {
     setLoadingMore(true);
-    // Simulate brief delay for UX
-    setTimeout(() => {
-      setVisibleCount((prev) => prev + 20);
-      setLoadingMore(false);
-    }, 300);
-  }, []);
+    if (visibleCount + 20 >= nearby.length && nearby.length < total) {
+      fetchPage(page + 1, true);
+    }
+    setVisibleCount((prev) => prev + 20);
+  }, [visibleCount, nearby.length, total, page, fetchPage]);
 
-  if (selectedCity && nearby.length === 0) {
+  if (nearbyLoading) {
+    return (
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 listings-grid">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <ListingCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (nearby.length === 0) {
     return (
       <>
         <style>
@@ -339,7 +398,7 @@ function NearbyListings() {
             className="w-full max-w-[200px] h-auto object-contain"
             priority
           />
-          <h3>No listings in {selectedCity}</h3>
+          <h3>No listings{selectedCity ? ` in ${selectedCity}` : ""}</h3>
           <p>Be the first to post a listing in {selectedCity}!</p>
           <Link
             href="/post"
@@ -386,10 +445,19 @@ export default function HomeContent() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { selectedCity } = useListingContext();
 
-  const totalListings = useMemo(() => {
-    if (!selectedCity) return MOCK_LISTINGS.length;
-    return MOCK_LISTINGS.filter((listing) => listing.city === selectedCity)
-      .length;
+  const [totalListings, setTotalListings] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiMethods
+      .getListings({ city: selectedCity || undefined, limit: 1 })
+      .then((res) => {
+        if (!cancelled) setTotalListings(res.total ?? res.data.length);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, [selectedCity]);
 
   return (

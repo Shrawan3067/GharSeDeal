@@ -23,7 +23,10 @@ import {
   Camera,
   GripVertical,
 } from "lucide-react";
-import { CATEGORIES, CITIES } from "../../lib/mockData";
+import { CATEGORIES, CITIES } from "../../lib/categories";
+import { apiMethods, absMediaUrl, getCityGeo } from "../../lib/api";
+import { useAuth } from "../../hooks/useAuth";
+import { useRouter } from "next/navigation";
 import { PRICE_TYPES, BOOST_PLANS } from "../../lib/constants";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
@@ -39,6 +42,8 @@ const STEPS = [
 
 export default function PostPage() {
   const { success: toastSuccess, error: toastError } = useToast();
+  const { isAuthenticated } = useAuth();
+  const router = useRouter();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -52,6 +57,7 @@ export default function PostPage() {
   const [showPreview, setShowPreview] = useState(false);
   const [aiProgress, setAiProgress] = useState(0);
   const [autoFillAnimating, setAutoFillAnimating] = useState({});
+  const [imageFiles, setImageFiles] = useState([]);
 
   const [form, setForm] = useState({
     category: "",
@@ -66,6 +72,24 @@ export default function PostPage() {
     phone: "",
     name: "",
   });
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.replace("/login?next=/post");
+    }
+  }, [isAuthenticated, router]);
+
+  const addImages = (files) => {
+    const imgs = files.filter((f) => f.type.startsWith("image/")).slice(0, 8 - form.images.length);
+    if (imgs.length === 0) return;
+    setImageFiles((prev) => [...prev, ...imgs].slice(0, 8));
+    update("images", [...form.images, ...imgs.map((f) => URL.createObjectURL(f))].slice(0, 8));
+  };
+
+  const removeImage = (index) => {
+    setImageFiles((prev) => prev.filter((_, j) => j !== index));
+    update("images", form.images.filter((_, j) => j !== index));
+  };
 
   const selectedCat = CATEGORIES.find((c) => c.id === form.category);
 
@@ -205,14 +229,64 @@ export default function PostPage() {
   };
 
   const handleSubmit = async () => {
+    if (!isAuthenticated) {
+      router.push("/login?next=/post");
+      return;
+    }
     setSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setSubmitting(false);
-    setSubmitted(true);
-    toastSuccess(
-      "Your listing has been posted successfully!",
-      "Listing Published 🎉",
-    );
+    try {
+      // Upload images first
+      const uploaded = [];
+      for (const file of imageFiles.slice(0, 8)) {
+        const res = await apiMethods.uploadImage(file);
+        const url = res.data?.data?.url;
+        if (url) uploaded.push(absMediaUrl(url));
+      }
+      if (uploaded.length === 0) {
+        throw new Error("No images uploaded. Please add at least one photo.");
+      }
+
+      const geo = getCityGeo(form.city);
+      const payload = {
+        title: form.title.trim(),
+        description: form.description.trim(),
+        price: Number(form.price),
+        currency: "INR",
+        negotiable: form.priceType === "negotiable",
+        category: form.category,
+        subcategory: form.subcategory || undefined,
+        condition: "good",
+        location: {
+          address: form.area || form.city,
+          city: form.city,
+          state: geo?.state || "India",
+          country: "India",
+          coordinates: geo ? [geo.lng, geo.lat] : [0, 0],
+        },
+        images: uploaded,
+        tags: [],
+        attributes: [
+          { name: "priceType", value: form.priceType },
+          { name: "contactName", value: form.name },
+          { name: "contactPhone", value: `+91${form.phone}` },
+        ],
+      };
+
+      await apiMethods.createListing(payload);
+      setSubmitting(false);
+      setSubmitted(true);
+      toastSuccess(
+        "Your listing has been posted successfully!",
+        "Listing Published 🎉",
+      );
+    } catch (err) {
+      setSubmitting(false);
+      const msg =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Failed to publish listing. Please try again.";
+      toastError(msg);
+    }
   };
 
   // Drag and drop handlers
@@ -226,11 +300,7 @@ export default function PostPage() {
   const handleDrop = (e) => {
     e.preventDefault();
     setDragOver(false);
-    const files = Array.from(e.dataTransfer.files)
-      .filter((f) => f.type.startsWith("image/"))
-      .slice(0, 8);
-    const urls = files.map((f) => URL.createObjectURL(f));
-    update("images", [...form.images, ...urls].slice(0, 8));
+    addImages(Array.from(e.dataTransfer.files));
   };
 
   // Completion percentage
@@ -327,6 +397,7 @@ export default function PostPage() {
                 setStep(1);
                 setAiSuggestion(null);
                 setAiApplied(false);
+                setImageFiles([]);
                 setForm({
                   category: "",
                   subcategory: "",
@@ -536,9 +607,8 @@ export default function PostPage() {
                   accept="image/*"
                   className="hidden"
                   onChange={(e) => {
-                    const files = Array.from(e.target.files).slice(0, 8);
-                    const urls = files.map((f) => URL.createObjectURL(f));
-                    update("images", [...form.images, ...urls].slice(0, 8));
+                    addImages(Array.from(e.target.files || []));
+                    e.target.value = "";
                   }}
                 />
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -593,10 +663,7 @@ export default function PostPage() {
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            update(
-                              "images",
-                              form.images.filter((_, j) => j !== i),
-                            );
+                            removeImage(i);
                           }}
                           className="absolute top-1.5 right-1.5 w-6 h-6 bg-black/60 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-danger transition-all"
                         >
@@ -623,17 +690,8 @@ export default function PostPage() {
                           accept="image/*"
                           className="hidden"
                           onChange={(e) => {
-                            const files = Array.from(e.target.files).slice(
-                              0,
-                              8 - form.images.length,
-                            );
-                            const urls = files.map((f) =>
-                              URL.createObjectURL(f),
-                            );
-                            update(
-                              "images",
-                              [...form.images, ...urls].slice(0, 8),
-                            );
+                            addImages(Array.from(e.target.files || []));
+                            e.target.value = "";
                           }}
                         />
                         <Upload size={16} className="text-gray-400 mb-1" />

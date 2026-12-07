@@ -36,7 +36,6 @@ import {
   Star,
   Plus,
 } from "lucide-react";
-import { MOCK_USERS } from "../../lib/mockData";
 import Button from "../../components/Button";
 import Modal from "../../components/Modal";
 import Link from "next/link";

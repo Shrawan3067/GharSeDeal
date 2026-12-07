@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { mockAPI } from '../lib/api';
-import { MOCK_LISTINGS } from '../lib/mockData';
 
 export function useListings(params = {}) {
   const [listings, setListings] = useState([]);

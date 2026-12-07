@@ -84,6 +84,11 @@ const userSchema = new mongoose.Schema({
     enum: ['active', 'suspended', 'deleted'],
     default: 'active'
   },
+  role: {
+    type: String,
+    enum: ['user', 'admin', 'superadmin'],
+    default: 'user'
+  },
   
   // Security and authentication
   lastLogin: {
@@ -266,7 +271,7 @@ userSchema.statics.findByEmailOrUsername = function(identifier) {
       { phone: cleanPhone },
       { phone: `+${cleanPhone}` }
     ]
-  });
+  }).select('+password');
 };
 
 userSchema.statics.findByVerificationToken = function(token) {
@@ -284,3 +289,4 @@ userSchema.statics.findByResetToken = function(token) {
 };
 
 module.exports = mongoose.model('User', userSchema);
+module.exports.User = module.exports;

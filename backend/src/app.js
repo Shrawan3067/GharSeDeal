@@ -42,13 +42,33 @@ app.use(helmet({
   }
 }));
 
+app.set('trust proxy', 1);
+
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 app.use(compression());
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (mobile apps, curl, same-origin)
+    if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+      return callback(null, true);
+    }
+    if (process.env.NODE_ENV !== 'production') {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
+// Serve uploaded files
+const path = require('path');
+app.use('/uploads', express.static(path.join(process.cwd(), process.env.UPLOAD_DIR || 'uploads')));
 
 // Request parsing and logging
 app.use(express.json({ limit: '10mb' }));
@@ -91,7 +111,7 @@ if (process.env.NODE_ENV !== 'production') {
 // Socket.IO setup for real-time features
 const io = socketIo(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+    origin: allowedOrigins.includes('*') ? true : allowedOrigins,
     methods: ['GET', 'POST'],
     credentials: true
   },
@@ -108,8 +128,8 @@ io.use(async (socket, next) => {
       return next(new Error('Authentication error'));
     }
     
-    const { verifyToken } = require('./services/authService');
-    const decoded = verifyToken(token);
+    const authService = require('./services/authService');
+    const decoded = await authService.verifyToken(token, 'access');
     socket.userId = decoded.id;
     next();
   } catch (error) {

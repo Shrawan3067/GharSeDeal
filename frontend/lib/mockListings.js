@@ -3,7 +3,7 @@ export const MOCK_USERS = [
   {
     id: "u1",
     name: "Aarav Sharma",
-    phone: "+977-9801234567",
+    phone: "+91-9801234567",
     verified: true,
     avatar: "https://i.pravatar.cc/150?img=1",
     rating: 4.8,
@@ -12,8 +12,8 @@ export const MOCK_USERS = [
   },
   {
     id: "u2",
-    name: "Priya Thapa",
-    phone: "+977-9841234567",
+    name: "Priya Nair",
+    phone: "+91-9841234567",
     verified: true,
     avatar: "https://i.pravatar.cc/150?img=5",
     rating: 4.5,
@@ -22,8 +22,8 @@ export const MOCK_USERS = [
   },
   {
     id: "u3",
-    name: "Bikash Gurung",
-    phone: "+977-9851234567",
+    name: "Bikash Verma",
+    phone: "+91-9851234567",
     verified: false,
     avatar: "https://i.pravatar.cc/150?img=8",
     rating: 4.2,
@@ -32,8 +32,8 @@ export const MOCK_USERS = [
   },
   {
     id: "u4",
-    name: "Sita Rai",
-    phone: "+977-9861234567",
+    name: "Sita Patel",
+    phone: "+91-9861234567",
     verified: true,
     avatar: "https://i.pravatar.cc/150?img=9",
     rating: 4.9,
@@ -42,8 +42,8 @@ export const MOCK_USERS = [
   },
   {
     id: "u5",
-    name: "Rohan KC",
-    phone: "+977-9871234567",
+    name: "Rohan Kumar",
+    phone: "+91-9871234567",
     verified: false,
     avatar: "https://i.pravatar.cc/150?img=12",
     rating: 4.0,
@@ -74,7 +74,7 @@ export const MOCK_REVIEWS = [
   {
     id: "r3",
     sellerId: "u2",
-    reviewerName: "Rajesh Hamal",
+    reviewerName: "Rajesh Malhotra",
     reviewerAvatar: "https://i.pravatar.cc/150?img=18",
     rating: 5,
     comment: "Great developer! Helped me with my React project. Very knowledgeable.",
@@ -83,7 +83,7 @@ export const MOCK_REVIEWS = [
   {
     id: "r4",
     sellerId: "u4",
-    reviewerName: "Anjali Thapa",
+    reviewerName: "Anjali Gupta",
     reviewerAvatar: "https://i.pravatar.cc/150?img=21",
     rating: 5,
     comment: "The apartment is amazing and exactly as described. Sita was very helpful during the move.",
@@ -92,7 +92,7 @@ export const MOCK_REVIEWS = [
   {
     id: "r5",
     sellerId: "u3",
-    reviewerName: "Bimal Shrestha",
+    reviewerName: "Bimal Sharma",
     reviewerAvatar: "https://i.pravatar.cc/150?img=25",
     rating: 4,
     comment: "Bike is in good condition. Transaction was smooth.",
@@ -122,7 +122,7 @@ export const MOCK_LISTINGS = [
     tags: ["Wiring", "Fan Fitting", "Switchboard", "MCB", "Emergency"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3065, lng: 75.5439, area: "Civil Lines" },
   },
   {
     id: "2",
@@ -145,7 +145,7 @@ export const MOCK_LISTINGS = [
     tags: ["Furnished", "Parking", "24/7 Security", "Balcony"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9000, lng: 75.8618, area: "Haibowal" },
   },
   {
     id: "3",
@@ -165,7 +165,7 @@ export const MOCK_LISTINGS = [
     tags: ["React", "TypeScript", "Remote", "Health Insurance"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3435, lng: 75.5809, area: "Satluj Nagar" },
   },
   {
     id: "4",
@@ -188,7 +188,7 @@ export const MOCK_LISTINGS = [
     tags: ["2023 Model", "Single Owner", "8K KM", "Full Documents"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9576, lng: 77.5861, area: "Whitefield" },
   },
   {
     id: "5",
@@ -208,7 +208,7 @@ export const MOCK_LISTINGS = [
     tags: ["Brand New", "Sealed Box", "Original", "Warranty"],
     seller: MOCK_USERS[4],
     postedAt: "6 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbar Marg" },
+    location: { lat: 31.3305, lng: 75.5679, area: "Karol Bagh" },
   },
   {
     id: "6",
@@ -228,11 +228,11 @@ export const MOCK_LISTINGS = [
     tags: ["All Brands", "Gas Refill", "Installation", "3M Warranty"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6570, lng: 74.8508, area: "Green Avenue" },
   },
   {
     id: "7",
-    title: "Land for Sale – 5 Aana, Road Access",
+    title: "Land for Sale – 5 Cents, Road Access",
     price: 4500000,
     priceType: "fixed",
     city: "Jalandhar",
@@ -245,10 +245,10 @@ export const MOCK_LISTINGS = [
     description:
       "5 aana prime land with 12ft road access in Tokha, North Jalandhar. Flat terrain, suitable for residential construction. Water, electricity lines nearby. Title deed clear.",
     images: ["https://picsum.photos/seed/land1/600/400.jpg"],
-    tags: ["5 Aana", "Road Access", "Flat Land", "Clear Title"],
+    tags: ["5 Cents", "Road Access", "Flat Land", "Clear Title"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7596, lng: 85.324, area: "Tokha" },
+    location: { lat: 31.3175, lng: 75.5549, area: "Tilak Nagar" },
   },
   {
     id: "8",
@@ -268,7 +268,7 @@ export const MOCK_LISTINGS = [
     tags: ["Deep Clean", "Eco Products", "Team Service", "Packages"],
     seller: MOCK_USERS[1],
     postedAt: "4 hours ago",
-    location: { lat: 27.6586, lng: 85.3247, area: "Sanepa" },
+    location: { lat: 30.9110, lng: 75.8728, area: "Tajpur Road" },
   },
   {
     id: "9",
@@ -288,7 +288,7 @@ export const MOCK_LISTINGS = [
     tags: ["2021 Model", "35K KM", "4WD", "Full Insurance"],
     seller: MOCK_USERS[0],
     postedAt: "12 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3045, lng: 75.5419, area: "Urban Estate" },
   },
   {
     id: "10",
@@ -308,7 +308,7 @@ export const MOCK_LISTINGS = [
     tags: ["7 Seater", "Premium Fabric", "Like New", "Quick Sale"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Nayabazar" },
+    location: { lat: 12.9686, lng: 77.5971, area: "Marathahalli" },
   },
   {
     id: "11",
@@ -328,7 +328,7 @@ export const MOCK_LISTINGS = [
     tags: ["SEO", "Social Media", "Stipend", "Certificate"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3415, lng: 75.5789, area: "Green Avenue" },
   },
   {
     id: "12",
@@ -348,7 +348,7 @@ export const MOCK_LISTINGS = [
     tags: ["Custom Furniture", "Woodwork", "12 Years Exp", "Door Fitting"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Adarshanagar" },
+    location: { lat: 12.9556, lng: 77.5841, area: "Banashankari" },
   },
 
   // AUTOMOBILES (Listings 11-20)
@@ -370,7 +370,7 @@ export const MOCK_LISTINGS = [
     tags: ["Activa", "2022", "Low KM"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.9035, lng: 75.8653, area: "Samrala Road" },
   },
   {
     id: "14",
@@ -390,7 +390,7 @@ export const MOCK_LISTINGS = [
     tags: ["Commercial", "Pickup", "Diesel"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industry Road" },
+    location: { lat: 12.9926, lng: 77.5711, area: "Bellandur" },
   },
   {
     id: "15",
@@ -410,7 +410,7 @@ export const MOCK_LISTINGS = [
     tags: ["Alloy", "Wheels", "15 Inch"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3155, lng: 75.5529, area: "Mahavir Nagar" },
   },
   {
     id: "16",
@@ -430,7 +430,7 @@ export const MOCK_LISTINGS = [
     tags: ["Access", "2021", "Scooter"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9796, lng: 77.6081, area: "Hebbal" },
   },
   {
     id: "17",
@@ -450,7 +450,7 @@ export const MOCK_LISTINGS = [
     tags: ["Swift", "2017", "Good Condition"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gongabu" },
+    location: { lat: 31.3025, lng: 75.5399, area: "Sant Nagar" },
   },
   {
     id: "18",
@@ -470,7 +470,7 @@ export const MOCK_LISTINGS = [
     tags: ["Royal Enfield", "Classic", "Bullet"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Baglung Buspark" },
+    location: { lat: 12.9666, lng: 77.5951, area: "RT Nagar" },
   },
   {
     id: "19",
@@ -490,7 +490,7 @@ export const MOCK_LISTINGS = [
     tags: ["Battery", "Exide", "Car"],
     seller: MOCK_USERS[3],
     postedAt: "2 weeks ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Lagankhel" },
+    location: { lat: 30.9145, lng: 75.8763, area: "Mata Rani Chowk" },
   },
   {
     id: "20",
@@ -510,7 +510,7 @@ export const MOCK_LISTINGS = [
     tags: ["Jupiter", "2020", "Scooter"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.4284, lng: 85.0324, area: "Main Bazaar" },
+    location: { lat: 30.8830, lng: 75.8448, area: "Gill Road" },
   },
 
   // BEAUTY & HEALTH (Listings 21-25)
@@ -532,7 +532,7 @@ export const MOCK_LISTINGS = [
     tags: ["Korean", "Skincare", "Set"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maitidevi" },
+    location: { lat: 31.3265, lng: 75.5639, area: "Civil Lines" },
   },
   {
     id: "22",
@@ -552,7 +552,7 @@ export const MOCK_LISTINGS = [
     tags: ["Makeup", "Kit", "Professional"],
     seller: MOCK_USERS[1],
     postedAt: "5 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9906, lng: 77.6191, area: "Koramangala" },
   },
   {
     id: "23",
@@ -574,7 +574,7 @@ export const MOCK_LISTINGS = [
     tags: ["Philips", "Straightener", "Hair"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Patan" },
+    location: { lat: 30.8885, lng: 75.8503, area: "Sahnewal" },
   },
   {
     id: "24",
@@ -596,7 +596,7 @@ export const MOCK_LISTINGS = [
     tags: ["Perfume", "Designer", "Men"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbarmarg" },
+    location: { lat: 31.3320, lng: 75.5694, area: "Adampur" },
   },
   {
     id: "25",
@@ -618,7 +618,7 @@ export const MOCK_LISTINGS = [
     tags: ["Protein", "Whey", "Gym"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Bargachhi" },
+    location: { lat: 12.9961, lng: 77.5746, area: "Jayanagar" },
   },
 
   // BOOKS & LEARNING (Listings 26-30)
@@ -642,7 +642,7 @@ export const MOCK_LISTINGS = [
     tags: ["Textbook", "Science", "Grade 12"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3190, lng: 75.5564, area: "Jawahar Nagar" },
   },
   {
     id: "27",
@@ -664,7 +664,7 @@ export const MOCK_LISTINGS = [
     tags: ["Novel", "Fiction", "Bestseller"],
     seller: MOCK_USERS[1],
     postedAt: "1 week ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9831, lng: 77.6116, area: "Malleshwaram" },
   },
   {
     id: "28",
@@ -686,7 +686,7 @@ export const MOCK_LISTINGS = [
     tags: ["History", "Bestseller", "Non-fiction"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kumaripati" },
+    location: { lat: 30.8810, lng: 75.8428, area: "Tajpur Road" },
   },
   {
     id: "29",
@@ -708,7 +708,7 @@ export const MOCK_LISTINGS = [
     tags: ["Coding", "Web Dev", "Course"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3245, lng: 75.5619, area: "Urban Estate" },
   },
   {
     id: "30",
@@ -730,7 +730,7 @@ export const MOCK_LISTINGS = [
     tags: ["IELTS", "Exam Prep", "Study"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Dattatreya Square" },
+    location: { lat: 31.6510, lng: 74.8948, area: "Guru Nanak Dev Nagar" },
   },
 
   // BUSINESS & INDUSTRIAL (Listings 31-35)
@@ -754,7 +754,7 @@ export const MOCK_LISTINGS = [
     tags: ["Chair", "Office", "Ergonomic"],
     seller: MOCK_USERS[0],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thapathali" },
+    location: { lat: 31.3115, lng: 75.5489, area: "Green Avenue" },
   },
   {
     id: "32",
@@ -774,7 +774,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sewing", "Industrial", "Juki"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Industrial Estate" },
+    location: { lat: 12.9756, lng: 77.6041, area: "Banashankari" },
   },
   {
     id: "33",
@@ -796,7 +796,7 @@ export const MOCK_LISTINGS = [
     tags: ["Steel", "Raw Material", "Construction"],
     seller: MOCK_USERS[2],
     postedAt: "2 weeks ago",
-    location: { lat: 27.4284, lng: 85.0324, area: "Industrial Area" },
+    location: { lat: 30.9235, lng: 75.8353, area: "Samrala Road" },
   },
   {
     id: "34",
@@ -816,7 +816,7 @@ export const MOCK_LISTINGS = [
     tags: ["Digital Marketing", "SEO", "Social Media"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kamalpokhari" },
+    location: { lat: 31.3170, lng: 75.5544, area: "Chintpurni Road" },
   },
   {
     id: "35",
@@ -838,7 +838,7 @@ export const MOCK_LISTINGS = [
     tags: ["Safety", "Helmet", "Industrial"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Gandak Road" },
+    location: { lat: 12.9811, lng: 77.6096, area: "Sarjapur Road" },
   },
 
   // COMPUTERS & PERIPHERALS (Listings 36-45)
@@ -862,7 +862,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dell", "XPS", "i7", "4K"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baluwatar" },
+    location: { lat: 31.3040, lng: 75.5414, area: "Green Model Town" },
   },
   {
     id: "37",
@@ -884,7 +884,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gaming", "RTX", "Desktop"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Gaurighat" },
+    location: { lat: 12.9681, lng: 77.5966, area: "Domlur" },
   },
   {
     id: "38",
@@ -906,7 +906,7 @@ export const MOCK_LISTINGS = [
     tags: ["HP", "LaserJet", "Printer"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Mangalbazar" },
+    location: { lat: 30.9160, lng: 75.8778, area: "Quilla" },
   },
   {
     id: "39",
@@ -928,7 +928,7 @@ export const MOCK_LISTINGS = [
     tags: ["Monitor", "4K", "LG"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Naxal" },
+    location: { lat: 31.3095, lng: 75.5469, area: "Khajuri" },
   },
   {
     id: "40",
@@ -950,7 +950,7 @@ export const MOCK_LISTINGS = [
     tags: ["Keyboard", "Mechanical", "Logitech"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Thimi" },
+    location: { lat: 31.6360, lng: 74.8798, area: "Company Bagh" },
   },
   {
     id: "41",
@@ -972,7 +972,7 @@ export const MOCK_LISTINGS = [
     tags: ["MacBook", "Apple", "M1"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jawalakhel" },
+    location: { lat: 31.3465, lng: 75.5339, area: "Civil Lines" },
   },
   {
     id: "42",
@@ -994,7 +994,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mouse", "Logitech", "Wireless"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sital Chok" },
+    location: { lat: 12.9606, lng: 77.5891, area: "Koramangala" },
   },
   {
     id: "43",
@@ -1016,7 +1016,7 @@ export const MOCK_LISTINGS = [
     tags: ["Lenovo", "ThinkPad", "Business"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9085, lng: 75.8703, area: "Sahnewal" },
   },
   {
     id: "44",
@@ -1038,7 +1038,7 @@ export const MOCK_LISTINGS = [
     tags: ["Epson", "EcoTank", "Ink Tank"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Traffic Chowk" },
+    location: { lat: 12.9476, lng: 77.5761, area: "Whitefield" },
   },
   {
     id: "45",
@@ -1060,7 +1060,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dell", "Monitor", "IPS"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3205, lng: 75.5579, area: "Karol Bagh" },
   },
 
   // ELECTRONICS, TVS & MORE (Listings 46-55)
@@ -1084,7 +1084,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "4K", "Smart TV"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3390, lng: 75.5764, area: "Jawahar Nagar" },
   },
   {
     id: "47",
@@ -1106,7 +1106,7 @@ export const MOCK_LISTINGS = [
     tags: ["JBL", "Speaker", "Bluetooth"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Hallanchowk" },
+    location: { lat: 12.9531, lng: 77.5816, area: "Malleshwaram" },
   },
   {
     id: "48",
@@ -1128,7 +1128,7 @@ export const MOCK_LISTINGS = [
     tags: ["Canon", "DSLR", "Camera"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Krishna Galli" },
+    location: { lat: 30.9010, lng: 75.8628, area: "Tajpur Road" },
   },
   {
     id: "49",
@@ -1150,7 +1150,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS5", "PlayStation", "Gaming"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Sinamangal" },
+    location: { lat: 31.3445, lng: 75.5819, area: "Urban Estate" },
   },
   {
     id: "50",
@@ -1172,7 +1172,7 @@ export const MOCK_LISTINGS = [
     tags: ["LG", "Refrigerator", "Home"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6210, lng: 74.8648, area: "Lallian" },
   },
   {
     id: "51",
@@ -1194,7 +1194,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sony", "OLED", "65 Inch"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3315, lng: 75.5689, area: "Green Avenue" },
   },
   {
     id: "52",
@@ -1216,7 +1216,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sony", "Headphones", "Noise Cancelling"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Pardi" },
+    location: { lat: 12.9956, lng: 77.5741, area: "Banashankari" },
   },
   {
     id: "53",
@@ -1238,7 +1238,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nikon", "DSLR", "Travel"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Nakkhu" },
+    location: { lat: 30.8935, lng: 75.8553, area: "Samrala Road" },
   },
   {
     id: "54",
@@ -1260,7 +1260,7 @@ export const MOCK_LISTINGS = [
     tags: ["Xbox", "Series X", "Gaming"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gaushala" },
+    location: { lat: 31.3370, lng: 75.5744, area: "Chintpurni Road" },
   },
   {
     id: "55",
@@ -1282,7 +1282,7 @@ export const MOCK_LISTINGS = [
     tags: ["Microwave", "Panasonic", "Kitchen"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.4284, lng: 85.0324, area: "Birendra Chowk" },
+    location: { lat: 30.8805, lng: 75.8423, area: "Sherpur Chowk" },
   },
 
   // EVENTS & HAPPENINGS (Listings 56-60)
@@ -1306,7 +1306,7 @@ export const MOCK_LISTINGS = [
     tags: ["Festival", "Music", "VIP"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Tinkune" },
+    location: { lat: 31.3240, lng: 75.5614, area: "Green Model Town" },
   },
   {
     id: "57",
@@ -1328,7 +1328,7 @@ export const MOCK_LISTINGS = [
     tags: ["Workshop", "Marketing", "Learning"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9881, lng: 77.6166, area: "Domlur" },
   },
   {
     id: "58",
@@ -1350,7 +1350,7 @@ export const MOCK_LISTINGS = [
     tags: ["Art", "Exhibition", "Culture"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Patan Museum" },
+    location: { lat: 30.8860, lng: 75.8478, area: "Quilla" },
   },
   {
     id: "59",
@@ -1372,7 +1372,7 @@ export const MOCK_LISTINGS = [
     tags: ["Party", "New Year", "Club"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3295, lng: 75.5669, area: "Khajuri" },
   },
   {
     id: "60",
@@ -1394,7 +1394,7 @@ export const MOCK_LISTINGS = [
     tags: ["Conference", "Tech", "Networking"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Soaltee" },
+    location: { lat: 31.3480, lng: 75.5354, area: "Goraya" },
   },
 
   // FRESH VEGGIES & MEAT (Listings 61-65)
@@ -1418,7 +1418,7 @@ export const MOCK_LISTINGS = [
     tags: ["Organic", "Vegetables", "Weekly"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kapan" },
+    location: { lat: 31.3165, lng: 75.5539, area: "Civil Lines" },
   },
   {
     id: "62",
@@ -1440,7 +1440,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mango", "Fruit", "Seasonal"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bhandardhik" },
+    location: { lat: 12.9806, lng: 77.6091, area: "Koramangala" },
   },
   {
     id: "63",
@@ -1462,7 +1462,7 @@ export const MOCK_LISTINGS = [
     tags: ["Meat", "Buffalo", "Fresh"],
     seller: MOCK_USERS[2],
     postedAt: "3 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Balkumari" },
+    location: { lat: 30.8785, lng: 75.8403, area: "Sahnewal" },
   },
   {
     id: "64",
@@ -1484,7 +1484,7 @@ export const MOCK_LISTINGS = [
     tags: ["Fish", "Fresh", "River"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9676, lng: 77.5961, area: "Whitefield" },
   },
   {
     id: "65",
@@ -1506,7 +1506,7 @@ export const MOCK_LISTINGS = [
     tags: ["Milk", "Organic", "Daily"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Budhanilkantha" },
+    location: { lat: 31.3405, lng: 75.5779, area: "Karol Bagh" },
   },
 
   // FURNISHINGS & APPLIANCES (Listings 66-75)
@@ -1528,7 +1528,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sofa", "L-Shape", "Modern"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Buddhanagar" },
+    location: { lat: 31.3090, lng: 75.5464, area: "Jawahar Nagar" },
   },
   {
     id: "67",
@@ -1550,7 +1550,7 @@ export const MOCK_LISTINGS = [
     tags: ["Wall Art", "Decor", "Abstract"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Ranjana" },
+    location: { lat: 12.9731, lng: 77.6016, area: "Malleshwaram" },
   },
   {
     id: "68",
@@ -1572,7 +1572,7 @@ export const MOCK_LISTINGS = [
     tags: ["Stove", "Kitchen", "Prestige"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Ekantakuna" },
+    location: { lat: 30.9210, lng: 75.8328, area: "Tajpur Road" },
   },
   {
     id: "69",
@@ -1594,7 +1594,7 @@ export const MOCK_LISTINGS = [
     tags: ["Washing Machine", "LG", "Automatic"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3145, lng: 75.5519, area: "Urban Estate" },
   },
   {
     id: "70",
@@ -1616,7 +1616,7 @@ export const MOCK_LISTINGS = [
     tags: ["Lighting", "Pendant", "Modern"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Chamati" },
+    location: { lat: 31.6410, lng: 74.8848, area: "Vikas Nagar" },
   },
   {
     id: "71",
@@ -1638,7 +1638,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bed", "King Size", "Storage"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Dallu" },
+    location: { lat: 31.3015, lng: 75.5389, area: "Green Avenue" },
   },
   {
     id: "72",
@@ -1660,7 +1660,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mirror", "Decor", "Wall"],
     seller: MOCK_USERS[1],
     postedAt: "5 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sabhagriha" },
+    location: { lat: 12.9656, lng: 77.5941, area: "Banashankari" },
   },
   {
     id: "73",
@@ -1682,7 +1682,7 @@ export const MOCK_LISTINGS = [
     tags: ["Chimney", "Kitchen", "Hindware"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Gwarko" },
+    location: { lat: 30.9135, lng: 75.8753, area: "Samrala Road" },
   },
   {
     id: "74",
@@ -1704,7 +1704,7 @@ export const MOCK_LISTINGS = [
     tags: ["Refrigerator", "Whirlpool", "Kitchen"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Jute Mill" },
+    location: { lat: 12.9526, lng: 77.5811, area: "Bellandur" },
   },
   {
     id: "75",
@@ -1726,7 +1726,7 @@ export const MOCK_LISTINGS = [
     tags: ["Lamp", "Floor Lamp", "Modern"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Samakhusi" },
+    location: { lat: 31.3255, lng: 75.5629, area: "Mahavir Nagar" },
   },
 
   // JOBS (Listings 76-85)
@@ -1748,7 +1748,7 @@ export const MOCK_LISTINGS = [
     tags: ["Remote", "Full Stack", "US Company"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3440, lng: 75.5814, area: "Green Model Town" },
   },
   {
     id: "77",
@@ -1770,7 +1770,7 @@ export const MOCK_LISTINGS = [
     tags: ["Part-time", "Sales", "Retail"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9581, lng: 77.5866, area: "Domlur" },
   },
   {
     id: "78",
@@ -1790,7 +1790,7 @@ export const MOCK_LISTINGS = [
     tags: ["Accounting", "Full-time", "Tally"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Harihar Bhawan" },
+    location: { lat: 30.9060, lng: 75.8678, area: "Quilla" },
   },
   {
     id: "79",
@@ -1812,7 +1812,7 @@ export const MOCK_LISTINGS = [
     tags: ["Internship", "Graphic Design", "Creative"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jhamsikhel" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "80",
@@ -1834,7 +1834,7 @@ export const MOCK_LISTINGS = [
     tags: ["Freelance", "Writing", "Remote"],
     seller: MOCK_USERS[4],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3180, lng: 75.5554, area: "Goraya" },
   },
   {
     id: "81",
@@ -1856,7 +1856,7 @@ export const MOCK_LISTINGS = [
     tags: ["React Native", "Mobile", "Developer"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9821, lng: 77.6106, area: "Indiranagar" },
   },
   {
     id: "82",
@@ -1878,7 +1878,7 @@ export const MOCK_LISTINGS = [
     tags: ["Customer Service", "Part-time", "Evening"],
     seller: MOCK_USERS[1],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3050, lng: 75.5424, area: "Model Town" },
   },
   {
     id: "83",
@@ -1900,7 +1900,7 @@ export const MOCK_LISTINGS = [
     tags: ["Manager", "Retail", "Full-time"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Maisthan" },
+    location: { lat: 12.9691, lng: 77.5976, area: "HSR Layout" },
   },
   {
     id: "84",
@@ -1922,7 +1922,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Entry", "Internship", "Office"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.9170, lng: 75.8788, area: "Gobindgarh Chowk" },
   },
   {
     id: "85",
@@ -1944,7 +1944,7 @@ export const MOCK_LISTINGS = [
     tags: ["Social Media", "Freelance", "Remote"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3105, lng: 75.5479, area: "Karol Bagh" },
   },
 
   // MOBILE PHONES & ACCESSORIES (Listings 86-95)
@@ -1968,7 +1968,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nokia", "Feature Phone", "Basic"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Ram Mandir" },
+    location: { lat: 12.9746, lng: 77.6031, area: "BTM Layout" },
   },
   {
     id: "88",
@@ -1990,7 +1990,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cable", "Charger", "USB-C"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Mahalaxmi" },
+    location: { lat: 30.9225, lng: 75.8343, area: "Sarabha Nagar" },
   },
   {
     id: "89",
@@ -2012,7 +2012,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPad", "Apple", "Tablet"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baluwatar" },
+    location: { lat: 31.3160, lng: 75.5534, area: "Shastri Nagar" },
   },
   {
     id: "90",
@@ -2034,7 +2034,7 @@ export const MOCK_LISTINGS = [
     tags: ["Apple Watch", "Wearable", "Fitness"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Kamal Binayak" },
+    location: { lat: 31.6425, lng: 74.8863, area: "Vikas Nagar" },
   },
   {
     id: "92",
@@ -2056,7 +2056,7 @@ export const MOCK_LISTINGS = [
     tags: ["Wireless", "Charger", "Fast"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Milanchowk" },
+    location: { lat: 12.9486, lng: 77.5771, area: "Marathahalli" },
   },
   {
     id: "93",
@@ -2078,7 +2078,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Tablet", "S-Pen"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Khumaltar" },
+    location: { lat: 30.8965, lng: 75.8583, area: "Urban Estate" },
   },
   {
     id: "94",
@@ -2100,7 +2100,7 @@ export const MOCK_LISTINGS = [
     tags: ["Xiaomi", "Fitness", "Band"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 27.4284, lng: 85.0324, area: "Birendra Chowk" },
+    location: { lat: 30.9150, lng: 75.8768, area: "Pakhowal Road" },
   },
   {
     id: "95",
@@ -2122,7 +2122,7 @@ export const MOCK_LISTINGS = [
     tags: ["OnePlus", "Flagship", "Fast Charging"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gaushala" },
+    location: { lat: 31.3085, lng: 75.5459, area: "Sangla" },
   },
 
   // MUSIC INSTRUMENTS (Listings 96-100)
@@ -2146,7 +2146,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yamaha", "Acoustic", "Guitar"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bhrikutimandap" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
   {
     id: "97",
@@ -2168,7 +2168,7 @@ export const MOCK_LISTINGS = [
     tags: ["Casio", "Keyboard", "Beginner"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9911, lng: 77.5696, area: "Sarjapur Road" },
   },
   {
     id: "98",
@@ -2190,7 +2190,7 @@ export const MOCK_LISTINGS = [
     tags: ["Drums", "Percussion", "Complete"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Sanogaun" },
+    location: { lat: 30.8890, lng: 75.8508, area: "Dugri" },
   },
   {
     id: "99",
@@ -2212,7 +2212,7 @@ export const MOCK_LISTINGS = [
     tags: ["Flute", "Bamboo", "Traditional"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Asan" },
+    location: { lat: 31.3325, lng: 75.5699, area: "Sant Nagar" },
   },
   {
     id: "100",
@@ -2234,7 +2234,7 @@ export const MOCK_LISTINGS = [
     tags: ["Microphone", "Studio", "Recording"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Naxal" },
+    location: { lat: 31.3010, lng: 75.5384, area: "Qila Ram Bagh" },
   },
 
   // PETS & PET CARE (Listings 101-105)
@@ -2258,7 +2258,7 @@ export const MOCK_LISTINGS = [
     tags: ["Puppy", "Golden Retriever", "Vaccinated"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Sankhamul" },
+    location: { lat: 31.3195, lng: 75.5569, area: "Khajuri" },
   },
   {
     id: "102",
@@ -2280,7 +2280,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cat", "Persian", "Indoor"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Pame" },
+    location: { lat: 12.9836, lng: 77.6121, area: "Kanakapura Road" },
   },
   {
     id: "103",
@@ -2302,7 +2302,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bird", "Cockatiel", "Tamed"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8815, lng: 75.8433, area: "Model Town" },
   },
   {
     id: "105",
@@ -2324,7 +2324,7 @@ export const MOCK_LISTINGS = [
     tags: ["Leash", "Collar", "Accessories"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Sallaghari" },
+    location: { lat: 31.6330, lng: 74.8768, area: "Sultanwind" },
   },
 
   // PETS ADOPTION & FREE STUFF (Listings 106-110)
@@ -2348,7 +2348,7 @@ export const MOCK_LISTINGS = [
     tags: ["Adoption", "Puppy", "Free"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gongabu" },
+    location: { lat: 31.3435, lng: 75.5809, area: "Satluj Nagar" },
   },
   {
     id: "107",
@@ -2370,7 +2370,7 @@ export const MOCK_LISTINGS = [
     tags: ["Kittens", "Free", "Adoption"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Hemja" },
+    location: { lat: 12.9576, lng: 77.5861, area: "Whitefield" },
   },
   {
     id: "108",
@@ -2392,7 +2392,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pet Sitting", "Dog Walking", "Care"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9055, lng: 75.8673, area: "Focal Point" },
   },
   {
     id: "109",
@@ -2407,14 +2407,14 @@ export const MOCK_LISTINGS = [
     views: 789,
     contacts: 56,
     description:
-      "Lost white Labrador named Snowy. Missing from Baneshwor area. Reward for safe return.",
+      "Lost white Labrador named Snowy. Missing from Civil Lines area. Reward for safe return.",
     images: [
       "https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=600&q=80",
     ],
     tags: ["Lost", "Dog", "Reward"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3490, lng: 75.5364, area: "Jawahar Nagar" },
   },
   {
     id: "110",
@@ -2436,7 +2436,7 @@ export const MOCK_LISTINGS = [
     tags: ["Free", "Books", "Pickup"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Hanumanghat" },
+    location: { lat: 31.6255, lng: 74.8693, area: "Lallian" },
   },
 
   // REAL ESTATE (Listings 111-120)
@@ -2460,7 +2460,7 @@ export const MOCK_LISTINGS = [
     tags: ["Room", "Shared", "Affordable"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3360, lng: 75.5734, area: "Shastri Nagar" },
   },
   {
     id: "112",
@@ -2480,7 +2480,7 @@ export const MOCK_LISTINGS = [
     tags: ["Apartment", "2 BHK", "Parking"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Baidam" },
+    location: { lat: 12.9501, lng: 77.5786, area: "Electronic City" },
   },
   {
     id: "113",
@@ -2502,11 +2502,11 @@ export const MOCK_LISTINGS = [
     tags: ["House", "4 BHK", "Independent"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Godawari" },
+    location: { lat: 30.8980, lng: 75.8598, area: "Kitchlu Nagar" },
   },
   {
     id: "114",
-    title: "Commercial Land - 10 Aana",
+    title: "Commercial Land - 10 Cents",
     price: 12000000,
     priceType: "fixed",
     city: "Jalandhar",
@@ -2522,7 +2522,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "Commercial", "Prime Location"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3415, lng: 75.5789, area: "Green Avenue" },
   },
   {
     id: "115",
@@ -2544,7 +2544,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office", "Commercial", "Furnished"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kamalpokhari" },
+    location: { lat: 31.3100, lng: 75.5474, area: "Baru Sahib" },
   },
   {
     id: "116",
@@ -2566,7 +2566,7 @@ export const MOCK_LISTINGS = [
     tags: ["Room", "Attached Bath", "Furnished"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9035, lng: 75.8653, area: "Samrala Road" },
   },
   {
     id: "117",
@@ -2586,7 +2586,7 @@ export const MOCK_LISTINGS = [
     tags: ["Luxury", "Apartment", "Fully Furnished"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jhamsikhel" },
+    location: { lat: 31.3470, lng: 75.5344, area: "Chintpurni Road" },
   },
   {
     id: "118",
@@ -2608,11 +2608,11 @@ export const MOCK_LISTINGS = [
     tags: ["Duplex", "House", "Mountain View"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Kahun" },
+    location: { lat: 12.9611, lng: 77.5896, area: "Sarjapur Road" },
   },
   {
     id: "119",
-    title: "Residential Land - 3 Aana",
+    title: "Residential Land - 3 Cents",
     price: 2800000,
     priceType: "fixed",
     city: "Amritsar",
@@ -2625,10 +2625,10 @@ export const MOCK_LISTINGS = [
     description:
       "3 aana residential land, road access, water and electricity nearby. Good for house construction.",
     images: ["https://picsum.photos/seed/land1/600/400.jpg"],
-    tags: ["Land", "Residential", "3 Aana"],
+    tags: ["Land", "Residential", "3 Cents"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Lokanthali" },
+    location: { lat: 31.6420, lng: 74.8858, area: "Company Bagh" },
   },
   {
     id: "120",
@@ -2650,7 +2650,7 @@ export const MOCK_LISTINGS = [
     tags: ["Co-working", "Hot Desk", "Startup"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3025, lng: 75.5399, area: "Sant Nagar" },
   },
 
   // SERVICES (Listings 121-130)
@@ -2674,7 +2674,7 @@ export const MOCK_LISTINGS = [
     tags: ["Plumber", "Emergency", "24/7"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3210, lng: 75.5584, area: "Qila Ram Bagh" },
   },
   {
     id: "122",
@@ -2696,7 +2696,7 @@ export const MOCK_LISTINGS = [
     tags: ["Painting", "Interior", "Exterior"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9851, lng: 77.6136, area: "Vijayanagar" },
   },
   {
     id: "123",
@@ -2716,7 +2716,7 @@ export const MOCK_LISTINGS = [
     tags: ["AC", "Installation", "Maintenance"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.8830, lng: 75.8448, area: "Gill Road" },
   },
   {
     id: "124",
@@ -2736,7 +2736,7 @@ export const MOCK_LISTINGS = [
     tags: ["Deep Clean", "Home", "Eco-friendly"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3265, lng: 75.5639, area: "Civil Lines" },
   },
   {
     id: "125",
@@ -2756,7 +2756,7 @@ export const MOCK_LISTINGS = [
     tags: ["Carpenter", "Furniture", "Custom"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Thimi" },
+    location: { lat: 31.6530, lng: 74.8968, area: "Chheharta" },
   },
   {
     id: "126",
@@ -2776,7 +2776,7 @@ export const MOCK_LISTINGS = [
     tags: ["Electrician", "Wiring", "Safety"],
     seller: MOCK_USERS[0],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3135, lng: 75.5509, area: "Satluj Nagar" },
   },
   {
     id: "127",
@@ -2796,7 +2796,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office", "Corporate", "Cleaning"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Business Areas" },
+    location: { lat: 31.3320, lng: 75.5694, area: "Adampur" },
   },
   {
     id: "128",
@@ -2816,7 +2816,7 @@ export const MOCK_LISTINGS = [
     tags: ["Assembly", "Furniture", "IKEA"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9961, lng: 77.5746, area: "Jayanagar" },
   },
   {
     id: "129",
@@ -2836,7 +2836,7 @@ export const MOCK_LISTINGS = [
     tags: ["Repair", "Refrigerator", "All Brands"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.8940, lng: 75.8558, area: "Green Fields" },
   },
   {
     id: "130",
@@ -2858,7 +2858,7 @@ export const MOCK_LISTINGS = [
     tags: ["Painting", "Texture", "Design"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3375, lng: 75.5749, area: "Tilak Nagar" },
   },
 
   // SPORTS & FITNESS (Listings 131-135)
@@ -2882,7 +2882,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gym", "Equipment", "Home"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3060, lng: 75.5434, area: "Shastri Nagar" },
   },
   {
     id: "132",
@@ -2904,7 +2904,7 @@ export const MOCK_LISTINGS = [
     tags: ["Football", "Nike", "Sports"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lamachaur" },
+    location: { lat: 12.9701, lng: 77.5986, area: "Electronic City" },
   },
   {
     id: "133",
@@ -2926,7 +2926,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gym", "Membership", "Fitness"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbar Marg" },
+    location: { lat: 31.3430, lng: 75.5804, area: "Ragho Nagar" },
   },
   {
     id: "134",
@@ -2948,7 +2948,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Mat", "Fitness"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.8865, lng: 75.8483, area: "Urban Estate" },
   },
   {
     id: "135",
@@ -2970,7 +2970,7 @@ export const MOCK_LISTINGS = [
     tags: ["Camping", "Tent", "Outdoor"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Damside" },
+    location: { lat: 12.9756, lng: 77.6041, area: "Banashankari" },
   },
 
   // TOYS & VIDEO GAMES (Listings 136-140)
@@ -2994,7 +2994,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS5", "Games", "Bundle"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3485, lng: 75.5359, area: "Sangla" },
   },
   {
     id: "137",
@@ -3016,7 +3016,7 @@ export const MOCK_LISTINGS = [
     tags: ["LEGO", "Technic", "Porsche"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9626, lng: 77.5911, area: "Bellandur" },
   },
   {
     id: "138",
@@ -3038,7 +3038,7 @@ export const MOCK_LISTINGS = [
     tags: ["Board Game", "Monopoly", "Family"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Lagankhel" },
+    location: { lat: 30.9105, lng: 75.8723, area: "Sherpur Chowk" },
   },
   {
     id: "139",
@@ -3060,7 +3060,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nintendo", "Switch", "Gaming"],
     seller: MOCK_USERS[3],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Naxal" },
+    location: { lat: 31.3040, lng: 75.5414, area: "Green Model Town" },
   },
   {
     id: "140",
@@ -3082,7 +3082,7 @@ export const MOCK_LISTINGS = [
     tags: ["Funko", "Marvel", "Collectible"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6305, lng: 74.8743, area: "Hall Bazar" },
   },
 
   // TRAVEL & TOURS (Listings 141-145)
@@ -3106,7 +3106,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bengaluru", "Tour", "Package"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9866, lng: 77.6151, area: "RT Nagar" },
   },
   {
     id: "142",
@@ -3128,7 +3128,7 @@ export const MOCK_LISTINGS = [
     tags: ["Thailand", "International", "Tour"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3095, lng: 75.5469, area: "Khajuri" },
   },
   {
     id: "143",
@@ -3150,7 +3150,7 @@ export const MOCK_LISTINGS = [
     tags: ["Trekking", "Everest", "Adventure"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3280, lng: 75.5654, area: "Goraya" },
   },
   {
     id: "144",
@@ -3172,7 +3172,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hotel", "Luxury", "Booking"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbar Marg" },
+    location: { lat: 31.3465, lng: 75.5339, area: "Civil Lines" },
   },
   {
     id: "145",
@@ -3194,7 +3194,7 @@ export const MOCK_LISTINGS = [
     tags: ["Guide", "Travel", "Digital"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Digital" },
+    location: { lat: 31.3150, lng: 75.5524, area: "Model Town" },
   },
 
   // WANT TO BUY (Listings 146-150)
@@ -3218,7 +3218,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car", "WTB", "Budget"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Mahendrapool" },
+    location: { lat: 12.9791, lng: 77.6076, area: "HSR Layout" },
   },
   {
     id: "148",
@@ -3238,7 +3238,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sofa", "WTB", "Furniture"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8770, lng: 75.8388, area: "Gobindgarh Chowk" },
   },
   {
     id: "149",
@@ -3260,7 +3260,7 @@ export const MOCK_LISTINGS = [
     tags: ["Books", "MBA", "WTB"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3205, lng: 75.5579, area: "Karol Bagh" },
   },
   {
     id: "150",
@@ -3282,7 +3282,7 @@ export const MOCK_LISTINGS = [
     tags: ["Camera", "WTB", "Photography"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Dattatreya Square" },
+    location: { lat: 31.6470, lng: 74.8908, area: "Vikas Nagar" },
   },
 
   // ADDITIONAL LISTINGS TO REACH 200 (151-200)
@@ -3307,7 +3307,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nike", "Jordan", "Sneakers"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3075, lng: 75.5449, area: "Tilak Nagar" },
   },
   {
     id: "152",
@@ -3329,7 +3329,7 @@ export const MOCK_LISTINGS = [
     tags: ["Lehenga", "Wedding", "Traditional"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Patan" },
+    location: { lat: 30.9010, lng: 75.8628, area: "Tajpur Road" },
   },
   {
     id: "153",
@@ -3351,7 +3351,7 @@ export const MOCK_LISTINGS = [
     tags: ["Winter", "Kids", "Set"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9901, lng: 77.6186, area: "Electronic City" },
   },
   {
     id: "154",
@@ -3373,7 +3373,7 @@ export const MOCK_LISTINGS = [
     tags: ["Ray-Ban", "Sunglasses", "Original"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbar Marg" },
+    location: { lat: 31.3130, lng: 75.5504, area: "Ragho Nagar" },
   },
   {
     id: "155",
@@ -3395,7 +3395,7 @@ export const MOCK_LISTINGS = [
     tags: ["Jeans", "Levi's", "Men"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Main Road" },
+    location: { lat: 12.9771, lng: 77.6056, area: "Rajajinagar" },
   },
 
   // AUTOMOBILES (156-160)
@@ -3419,7 +3419,7 @@ export const MOCK_LISTINGS = [
     tags: ["KTM", "Duke", "390"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3500, lng: 75.5374, area: "Baru Sahib" },
   },
   {
     id: "157",
@@ -3441,7 +3441,7 @@ export const MOCK_LISTINGS = [
     tags: ["Ertiga", "7 Seater", "Family"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9641, lng: 77.5926, area: "JP Nagar" },
   },
   {
     id: "158",
@@ -3461,7 +3461,7 @@ export const MOCK_LISTINGS = [
     tags: ["Ntorq", "Scooter", "2022"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.9120, lng: 75.8738, area: "Khanna Road" },
   },
   {
     id: "159",
@@ -3480,7 +3480,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mirror", "Car Part", "Accessory"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3055, lng: 75.5429, area: "Mahavir Nagar" },
   },
   {
     id: "160",
@@ -3502,7 +3502,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tiago", "TATA", "2020"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9696, lng: 77.5981, area: "Hebbal" },
   },
 
   // ELECTRONICS (161-165)
@@ -3526,7 +3526,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Smartwatch", "Fitness"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Naxal" },
+    location: { lat: 31.3425, lng: 75.5799, area: "Sant Nagar" },
   },
   {
     id: "162",
@@ -3548,7 +3548,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bose", "Speaker", "360 Sound"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9566, lng: 77.5851, area: "RT Nagar" },
   },
   {
     id: "163",
@@ -3570,7 +3570,7 @@ export const MOCK_LISTINGS = [
     tags: ["GoPro", "Action Camera", "Adventure"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9045, lng: 75.8663, area: "Mata Rani Chowk" },
   },
   {
     id: "164",
@@ -3592,7 +3592,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mi TV", "Android", "43 Inch"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3480, lng: 75.5354, area: "Goraya" },
   },
   {
     id: "165",
@@ -3614,7 +3614,7 @@ export const MOCK_LISTINGS = [
     tags: ["Air Fryer", "Philips", "Kitchen"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Thimi" },
+    location: { lat: 31.6245, lng: 74.8683, area: "Town Hall" },
   },
 
   // JOBS (166-170)
@@ -3638,7 +3638,7 @@ export const MOCK_LISTINGS = [
     tags: ["Designer", "UI/UX", "Figma"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jhamsikhel" },
+    location: { lat: 31.3350, lng: 75.5724, area: "Model Town" },
   },
   {
     id: "167",
@@ -3660,7 +3660,7 @@ export const MOCK_LISTINGS = [
     tags: ["Delivery", "Part-time", "Bike"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9491, lng: 77.5776, area: "HSR Layout" },
   },
   {
     id: "168",
@@ -3682,7 +3682,7 @@ export const MOCK_LISTINGS = [
     tags: ["Receptionist", "Hotel", "Full-time"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8970, lng: 75.8588, area: "Gobindgarh Chowk" },
   },
   {
     id: "169",
@@ -3702,7 +3702,7 @@ export const MOCK_LISTINGS = [
     tags: ["SEO", "Internship", "Digital Marketing"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3405, lng: 75.5779, area: "Karol Bagh" },
   },
 
   // SERVICES (171-175)
@@ -3724,7 +3724,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pest Control", "Cleaning", "Safe"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3090, lng: 75.5464, area: "Jawahar Nagar" },
   },
   {
     id: "172",
@@ -3746,7 +3746,7 @@ export const MOCK_LISTINGS = [
     tags: ["Waterproofing", "Plumbing", "Repair"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.9025, lng: 75.8643, area: "Sarabha Nagar" },
   },
   {
     id: "173",
@@ -3768,7 +3768,7 @@ export const MOCK_LISTINGS = [
     tags: ["Event", "Management", "Wedding"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3460, lng: 75.5334, area: "Shastri Nagar" },
   },
   {
     id: "174",
@@ -3790,7 +3790,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car", "Detailing", "Cleaning"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9601, lng: 77.5886, area: "Electronic City" },
   },
   {
     id: "175",
@@ -3812,7 +3812,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tutor", "Class 10", "Education"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3330, lng: 75.5704, area: "Ragho Nagar" },
   },
 
   // REAL ESTATE (176-180)
@@ -3834,7 +3834,7 @@ export const MOCK_LISTINGS = [
     tags: ["Studio", "Furnished", "Apartment"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3015, lng: 75.5389, area: "Green Avenue" },
   },
   {
     id: "177",
@@ -3856,7 +3856,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Retail", "Commercial"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9656, lng: 77.5941, area: "Banashankari" },
   },
   {
     id: "178",
@@ -3876,7 +3876,7 @@ export const MOCK_LISTINGS = [
     tags: ["1 BHK", "Flat", "Rent"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.9135, lng: 75.8753, area: "Samrala Road" },
   },
   {
     id: "179",
@@ -3898,7 +3898,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hostel", "Student", "Affordable"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kirtipur" },
+    location: { lat: 31.3070, lng: 75.5444, area: "Chintpurni Road" },
   },
   {
     id: "180",
@@ -3920,7 +3920,7 @@ export const MOCK_LISTINGS = [
     tags: ["Row House", "3 BHK", "Residential"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Lokanthali" },
+    location: { lat: 31.6335, lng: 74.8773, area: "Hall Bazar" },
   },
 
   // SPORTS & FITNESS (181-185)
@@ -3944,7 +3944,7 @@ export const MOCK_LISTINGS = [
     tags: ["Treadmill", "Cardio", "Home"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3440, lng: 75.5814, area: "Green Model Town" },
   },
   {
     id: "182",
@@ -3966,7 +3966,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cricket", "Bat", "Willow"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Mahendrapool" },
+    location: { lat: 12.9581, lng: 77.5866, area: "Domlur" },
   },
   {
     id: "183",
@@ -3988,7 +3988,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Classes", "Membership"],
     seller: MOCK_USERS[2],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9060, lng: 75.8678, area: "Quilla" },
   },
   {
     id: "184",
@@ -4010,7 +4010,7 @@ export const MOCK_LISTINGS = [
     tags: ["Backpack", "Hiking", "Trekking"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "185",
@@ -4032,7 +4032,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bike", "Stationary", "Cardio"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Main Road" },
+    location: { lat: 12.9636, lng: 77.5921, area: "Kanakapura Road" },
   },
 
   // BEAUTY & HEALTH (186-190)
@@ -4054,7 +4054,7 @@ export const MOCK_LISTINGS = [
     tags: ["Vitamin C", "Serum", "Skincare"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3365, lng: 75.5739, area: "Civil Lines" },
   },
   {
     id: "187",
@@ -4076,7 +4076,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hair Dryer", "Professional", "Styling"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9506, lng: 77.5791, area: "Koramangala" },
   },
   {
     id: "188",
@@ -4098,7 +4098,7 @@ export const MOCK_LISTINGS = [
     tags: ["Chanel", "Perfume", "Luxury"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8985, lng: 75.8603, area: "Sahnewal" },
   },
   {
     id: "189",
@@ -4118,7 +4118,7 @@ export const MOCK_LISTINGS = [
     tags: ["Makeup", "Brushes", "Set"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3420, lng: 75.5794, area: "Adampur" },
   },
   {
     id: "190",
@@ -4140,7 +4140,7 @@ export const MOCK_LISTINGS = [
     tags: ["Protein", "Bar", "Snack"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6185, lng: 74.8623, area: "Ram Bagh" },
   },
 
   // BOOKS & LEARNING (191-195)
@@ -4164,7 +4164,7 @@ export const MOCK_LISTINGS = [
     tags: ["Class 11", "Science", "Textbook"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3290, lng: 75.5664, area: "Jawahar Nagar" },
   },
   {
     id: "192",
@@ -4186,7 +4186,7 @@ export const MOCK_LISTINGS = [
     tags: ["Self-help", "Habits", "Bestseller"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9931, lng: 77.5716, area: "Malleshwaram" },
   },
   {
     id: "193",
@@ -4208,7 +4208,7 @@ export const MOCK_LISTINGS = [
     tags: ["Harry Potter", "Fiction", "Box Set"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.8910, lng: 75.8528, area: "Tajpur Road" },
   },
   {
     id: "194",
@@ -4230,7 +4230,7 @@ export const MOCK_LISTINGS = [
     tags: ["Course", "Digital Marketing", "Online"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Digital" },
+    location: { lat: 31.3345, lng: 75.5719, area: "Urban Estate" },
   },
   {
     id: "195",
@@ -4252,7 +4252,7 @@ export const MOCK_LISTINGS = [
     tags: ["GRE", "Exam Prep", "Study"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Dattatreya Square" },
+    location: { lat: 31.6110, lng: 74.8548, area: "Attari Road" },
   },
 
   // PETS (196-200)
@@ -4276,7 +4276,7 @@ export const MOCK_LISTINGS = [
     tags: ["Puppy", "German Shepherd", "Vaccinated"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Budhanilkantha" },
+    location: { lat: 31.3215, lng: 75.5589, area: "Green Avenue" },
   },
   {
     id: "197",
@@ -4298,7 +4298,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cat Tree", "Accessories", "Scratching"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9856, lng: 77.6141, area: "Banashankari" },
   },
   {
     id: "198",
@@ -4320,7 +4320,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bird Cage", "Parrot", "Accessories"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8835, lng: 75.8453, area: "Samrala Road" },
   },
   {
     id: "199",
@@ -4342,7 +4342,7 @@ export const MOCK_LISTINGS = [
     tags: ["Rabbit", "Free", "Adoption"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
   {
     id: "200",
@@ -4364,7 +4364,7 @@ export const MOCK_LISTINGS = [
     tags: ["Harness", "Dog", "Reflective"],
     seller: MOCK_USERS[4],
     postedAt: "5 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Thimi" },
+    location: { lat: 31.6535, lng: 74.8473, area: "Lawrence Road" },
   },
   {
     id: "201",
@@ -4387,7 +4387,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pipe Fitting", "Repairs", "Installation", "Emergency"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 28.695, lng: 80.5976, area: "City Center" },
+    location: { lat: 12.9596, lng: 77.5881, area: "Hebbal" },
   },
   {
     id: "202",
@@ -4410,7 +4410,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Parking", "24/7 Water", "Well Ventilated"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 28.695, lng: 80.5976, area: "New Road" },
+    location: { lat: 12.9781, lng: 77.6066, area: "Domlur" },
   },
   {
     id: "203",
@@ -4433,7 +4433,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pulsar 150", "2021 Model", "Single Owner", "Insurance"],
     seller: MOCK_USERS[3],
     postedAt: "6 hours ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Transport Nagar" },
+    location: { lat: 12.9466, lng: 77.5751, area: "RT Nagar" },
   },
   {
     id: "205",
@@ -4455,7 +4455,7 @@ export const MOCK_LISTINGS = [
     tags: ["Accounting", "Bookkeeping", "Tax Filing", "Payroll"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Business Park" },
+    location: { lat: 12.9651, lng: 77.5936, area: "Vijayanagar" },
   },
   {
     id: "206",
@@ -4475,7 +4475,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Desk", "Wooden", "Executive"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3380, lng: 75.5754, area: "Goraya" },
   },
   {
     id: "207",
@@ -4495,7 +4495,7 @@ export const MOCK_LISTINGS = [
     tags: ["Content Writing", "Remote", "Part-Time"],
     seller: MOCK_USERS[1],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3065, lng: 75.5439, area: "Civil Lines" },
   },
   {
     id: "208",
@@ -4515,7 +4515,7 @@ export const MOCK_LISTINGS = [
     tags: ["Alto", "2015", "City Car"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9706, lng: 77.5991, area: "Koramangala" },
   },
   {
     id: "209",
@@ -4535,7 +4535,7 @@ export const MOCK_LISTINGS = [
     tags: ["Single Room", "Bus Park", "Wifi"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Bus Park Area" },
+    location: { lat: 12.9891, lng: 77.6176, area: "HSR Layout" },
   },
   {
     id: "210",
@@ -4555,7 +4555,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone 12", "Blue", "64GB"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8870, lng: 75.8488, area: "Gobindgarh Chowk" },
   },
   {
     id: "211",
@@ -4575,7 +4575,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tutor", "Grade 8", "Home Tuition"],
     seller: MOCK_USERS[0],
     postedAt: "6 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3305, lng: 75.5679, area: "Karol Bagh" },
   },
   {
     id: "212",
@@ -4595,11 +4595,11 @@ export const MOCK_LISTINGS = [
     tags: ["Sony", "43 Inch", "Smart TV"],
     seller: MOCK_USERS[1],
     postedAt: "1 week ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Chipledhunga" },
+    location: { lat: 12.9946, lng: 77.5731, area: "BTM Layout" },
   },
   {
     id: "213",
-    title: "Land for Sale – 8 Aana, Bengaluru",
+    title: "Land for Sale – 8 Cents, Bengaluru",
     price: 4000000,
     priceType: "fixed",
     city: "Bengaluru",
@@ -4612,10 +4612,10 @@ export const MOCK_LISTINGS = [
     description:
       "8 aana land in Bengaluru, road access, suitable for residential or commercial use.",
     images: ["https://picsum.photos/seed/land213/600/400.jpg"],
-    tags: ["Land", "8 Aana", "Road Access"],
+    tags: ["Land", "8 Cents", "Road Access"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9631, lng: 77.5916, area: "Malleshwaram" },
   },
   {
     id: "214",
@@ -4635,7 +4635,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nursing", "Staff Nurse", "Hospital"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3360, lng: 75.5734, area: "Shastri Nagar" },
   },
   {
     id: "215",
@@ -4655,7 +4655,7 @@ export const MOCK_LISTINGS = [
     tags: ["HP", "Core i5", "Laptop"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9501, lng: 77.5786, area: "Electronic City" },
   },
   {
     id: "216",
@@ -4675,7 +4675,7 @@ export const MOCK_LISTINGS = [
     tags: ["Deep Cleaning", "Home", "Office"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3230, lng: 75.5604, area: "Ragho Nagar" },
   },
   {
     id: "217",
@@ -4695,7 +4695,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yamaha", "R15", "Sport Bike"],
     seller: MOCK_USERS[1],
     postedAt: "5 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9871, lng: 77.6156, area: "Rajajinagar" },
   },
   {
     id: "218",
@@ -4715,7 +4715,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "Fully Furnished", "Luxury"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.8850, lng: 75.8468, area: "Pakhowal Road" },
   },
   {
     id: "219",
@@ -4735,7 +4735,7 @@ export const MOCK_LISTINGS = [
     tags: ["Wedding", "Photography", "Album"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3285, lng: 75.5659, area: "Sangla" },
   },
   {
     id: "220",
@@ -4755,7 +4755,7 @@ export const MOCK_LISTINGS = [
     tags: ["LG", "Washing Machine", "Fully Auto"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9926, lng: 77.5711, area: "Bellandur" },
   },
   {
     id: "221",
@@ -4775,7 +4775,7 @@ export const MOCK_LISTINGS = [
     tags: ["React", "Internship", "Frontend"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3155, lng: 75.5529, area: "Mahavir Nagar" },
   },
   {
     id: "222",
@@ -4795,7 +4795,7 @@ export const MOCK_LISTINGS = [
     tags: ["Himalayan", "Royal Enfield", "Adventure"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Damside" },
+    location: { lat: 12.9796, lng: 77.6081, area: "Hebbal" },
   },
   {
     id: "223",
@@ -4815,7 +4815,7 @@ export const MOCK_LISTINGS = [
     tags: ["Studio", "Fully Furnished", "Modern"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3025, lng: 75.5399, area: "Sant Nagar" },
   },
   {
     id: "224",
@@ -4835,7 +4835,7 @@ export const MOCK_LISTINGS = [
     tags: ["SEO", "SMM", "Google Ads"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3210, lng: 75.5584, area: "Qila Ram Bagh" },
   },
   {
     id: "225",
@@ -4855,7 +4855,7 @@ export const MOCK_LISTINGS = [
     tags: ["MacBook Pro", "M1", "Apple"],
     seller: MOCK_USERS[4],
     postedAt: "3 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9145, lng: 75.8763, area: "Mata Rani Chowk" },
   },
   {
     id: "226",
@@ -4875,7 +4875,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Nexon", "Diesel"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Bargachhi" },
+    location: { lat: 12.9536, lng: 77.5821, area: "Kanakapura Road" },
   },
   {
     id: "227",
@@ -4895,7 +4895,7 @@ export const MOCK_LISTINGS = [
     tags: ["IELTS", "Tutor", "Exam Prep"],
     seller: MOCK_USERS[1],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3265, lng: 75.5639, area: "Civil Lines" },
   },
   {
     id: "228",
@@ -4915,7 +4915,7 @@ export const MOCK_LISTINGS = [
     tags: ["OnePlus", "Nord", "5G"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9906, lng: 77.6191, area: "Koramangala" },
   },
   {
     id: "229",
@@ -4935,7 +4935,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "5 Kattha", "Industrial"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Adarshanagar" },
+    location: { lat: 12.9591, lng: 77.5876, area: "HSR Layout" },
   },
   {
     id: "230",
@@ -4955,7 +4955,7 @@ export const MOCK_LISTINGS = [
     tags: ["Electrician", "Wiring", "Repair"],
     seller: MOCK_USERS[4],
     postedAt: "5 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.9070, lng: 75.8688, area: "Gobindgarh Chowk" },
   },
   {
     id: "231",
@@ -4975,7 +4975,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gaming Chair", "RGB", "Ergonomic"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3505, lng: 75.5379, area: "Karol Bagh" },
   },
   {
     id: "232",
@@ -4995,7 +4995,7 @@ export const MOCK_LISTINGS = [
     tags: ["Marketing", "Travel", "Full Time"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9646, lng: 77.5931, area: "BTM Layout" },
   },
   {
     id: "233",
@@ -5015,7 +5015,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Double Door", "Refrigerator"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "New Road" },
+    location: { lat: 12.9831, lng: 77.6116, area: "Malleshwaram" },
   },
   {
     id: "234",
@@ -5035,7 +5035,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Prime Location"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Main Road" },
+    location: { lat: 12.9516, lng: 77.5801, area: "Yelahanka" },
   },
   {
     id: "235",
@@ -5055,7 +5055,7 @@ export const MOCK_LISTINGS = [
     tags: ["PHP", "Laravel", "Full Stack"],
     seller: MOCK_USERS[4],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3245, lng: 75.5619, area: "Urban Estate" },
   },
   {
     id: "236",
@@ -5075,7 +5075,7 @@ export const MOCK_LISTINGS = [
     tags: ["Canon", "DSLR", "Camera"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9180, lng: 75.8798, area: "Kitchlu Nagar" },
   },
   {
     id: "237",
@@ -5095,7 +5095,7 @@ export const MOCK_LISTINGS = [
     tags: ["4 BHK", "Independent", "Furnished"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Budhanilkantha" },
+    location: { lat: 31.3115, lng: 75.5489, area: "Green Avenue" },
   },
   {
     id: "238",
@@ -5115,7 +5115,7 @@ export const MOCK_LISTINGS = [
     tags: ["AC Repair", "Gas Refill", "Cleaning"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9756, lng: 77.6041, area: "Banashankari" },
   },
   {
     id: "239",
@@ -5135,7 +5135,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPad", "9th Gen", "64GB"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gaushala" },
+    location: { lat: 31.3485, lng: 75.5359, area: "Sangla" },
   },
   {
     id: "240",
@@ -5155,7 +5155,7 @@ export const MOCK_LISTINGS = [
     tags: ["Civil Engineer", "Site Supervisor", "AutoCad"],
     seller: MOCK_USERS[4],
     postedAt: "6 hours ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9626, lng: 77.5911, area: "Bellandur" },
   },
   {
     id: "241",
@@ -5175,7 +5175,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hyundai", "Grand i10", "2018"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3355, lng: 75.5729, area: "Mahavir Nagar" },
   },
   {
     id: "242",
@@ -5195,7 +5195,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Space", "Commercial", "Parking"],
     seller: MOCK_USERS[1],
     postedAt: "1 week ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8790, lng: 75.8408, area: "Dugri" },
   },
   {
     id: "243",
@@ -5215,7 +5215,7 @@ export const MOCK_LISTINGS = [
     tags: ["Grocery", "Delivery", "Free"],
     seller: MOCK_USERS[2],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3225, lng: 75.5599, area: "Sant Nagar" },
   },
   {
     id: "244",
@@ -5235,7 +5235,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS5", "Digital Edition", "Gaming"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9866, lng: 77.6151, area: "RT Nagar" },
   },
   {
     id: "245",
@@ -5255,7 +5255,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Wash", "Detailing", "Polishing"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3095, lng: 75.5469, area: "Khajuri" },
   },
   {
     id: "246",
@@ -5270,12 +5270,12 @@ export const MOCK_LISTINGS = [
     views: 678,
     contacts: 53,
     description:
-      "Looking for male roommate to share 2 BHK flat in Baneshwor. Wifi, kitchen included.",
+      "Looking for male roommate to share 2 BHK flat in Model Town. Wifi, kitchen included.",
     images: ["https://picsum.photos/seed/roommate246/600/400.jpg"],
     tags: ["Roommate", "Shared", "Male"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3280, lng: 75.5654, area: "Goraya" },
   },
   {
     id: "247",
@@ -5295,7 +5295,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honda Dio", "2021", "Scooter"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9921, lng: 77.5706, area: "Indiranagar" },
   },
   {
     id: "248",
@@ -5315,7 +5315,7 @@ export const MOCK_LISTINGS = [
     tags: ["Baking", "Oven", "Mixer"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8900, lng: 75.8518, area: "Haibowal" },
   },
   {
     id: "249",
@@ -5335,7 +5335,7 @@ export const MOCK_LISTINGS = [
     tags: ["Digital Marketing", "SEO", "SMM"],
     seller: MOCK_USERS[3],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thapathali" },
+    location: { lat: 31.3335, lng: 75.5709, area: "Satluj Nagar" },
   },
   {
     id: "250",
@@ -5355,7 +5355,7 @@ export const MOCK_LISTINGS = [
     tags: ["1 BHK", "Furnished", "Short Stay"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9476, lng: 77.5761, area: "Whitefield" },
   },
   {
     id: "251",
@@ -5375,7 +5375,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone 13", "128GB", "Midnight"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3205, lng: 75.5579, area: "Karol Bagh" },
   },
   {
     id: "252",
@@ -5395,7 +5395,7 @@ export const MOCK_LISTINGS = [
     tags: ["Painting", "Interior", "Exterior"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.9140, lng: 75.8758, area: "Green Fields" },
   },
   {
     id: "253",
@@ -5415,7 +5415,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bajaj", "Discover", "Mileage"],
     seller: MOCK_USERS[2],
     postedAt: "5 hours ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9531, lng: 77.5816, area: "Malleshwaram" },
   },
   {
     id: "254",
@@ -5435,11 +5435,11 @@ export const MOCK_LISTINGS = [
     tags: ["Event", "Birthday", "Anniversary"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3260, lng: 75.5634, area: "Shastri Nagar" },
   },
   {
     id: "255",
-    title: "Land for Sale – 10 Aana, Bengaluru",
+    title: "Land for Sale – 10 Cents, Bengaluru",
     price: 6000000,
     priceType: "fixed",
     city: "Bengaluru",
@@ -5452,10 +5452,10 @@ export const MOCK_LISTINGS = [
     description:
       "10 aana land in Bengaluru, mountain view, road access, suitable for resort or home.",
     images: ["https://picsum.photos/seed/land255/600/400.jpg"],
-    tags: ["Land", "10 Aana", "Mountain View"],
+    tags: ["Land", "10 Cents", "Mountain View"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sarangkot Road" },
+    location: { lat: 12.9901, lng: 77.6186, area: "Electronic City" },
   },
   {
     id: "256",
@@ -5475,7 +5475,7 @@ export const MOCK_LISTINGS = [
     tags: ["Content Writer", "Remote", "SEO"],
     seller: MOCK_USERS[0],
     postedAt: "6 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3130, lng: 75.5504, area: "Ragho Nagar" },
   },
   {
     id: "257",
@@ -5495,7 +5495,7 @@ export const MOCK_LISTINGS = [
     tags: ["Lenovo", "ThinkPad", "Core i7"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Traffic Chowk" },
+    location: { lat: 12.9771, lng: 77.6056, area: "Rajajinagar" },
   },
   {
     id: "258",
@@ -5515,7 +5515,7 @@ export const MOCK_LISTINGS = [
     tags: ["Plumber", "Emergency", "Repair"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9956, lng: 77.5741, area: "Banashankari" },
   },
   {
     id: "259",
@@ -5535,7 +5535,7 @@ export const MOCK_LISTINGS = [
     tags: ["TVS", "Jupiter", "2022"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3185, lng: 75.5559, area: "Sangla" },
   },
   {
     id: "260",
@@ -5555,7 +5555,7 @@ export const MOCK_LISTINGS = [
     tags: ["Graphic Design", "Freelance", "Logo"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Remote" },
+    location: { lat: 30.9120, lng: 75.8738, area: "Khanna Road" },
   },
   {
     id: "261",
@@ -5575,7 +5575,7 @@ export const MOCK_LISTINGS = [
     tags: ["Double Bed", "Wooden", "Mattress"],
     seller: MOCK_USERS[0],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3055, lng: 75.5429, area: "Mahavir Nagar" },
   },
   {
     id: "262",
@@ -5595,7 +5595,7 @@ export const MOCK_LISTINGS = [
     tags: ["CCTV", "Security", "Installation"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3240, lng: 75.5614, area: "Green Model Town" },
   },
   {
     id: "263",
@@ -5615,7 +5615,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Ghantaghar" },
+    location: { lat: 12.9881, lng: 77.6166, area: "Domlur" },
   },
   {
     id: "264",
@@ -5635,7 +5635,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nanny", "Babysitter", "Full Time"],
     seller: MOCK_USERS[3],
     postedAt: "1 week ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9566, lng: 77.5851, area: "RT Nagar" },
   },
   {
     id: "265",
@@ -5655,7 +5655,7 @@ export const MOCK_LISTINGS = [
     tags: ["Xiaomi", "4K TV", "55 Inch"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gongabu" },
+    location: { lat: 31.3295, lng: 75.5669, area: "Khajuri" },
   },
   {
     id: "266",
@@ -5675,7 +5675,7 @@ export const MOCK_LISTINGS = [
     tags: ["Driver", "Private Car", "Full Time"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9230, lng: 75.8348, area: "Gill Road" },
   },
   {
     id: "267",
@@ -5694,7 +5694,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS4", "Slim", "Gaming"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9621, lng: 77.5906, area: "Indiranagar" },
   },
   {
     id: "268",
@@ -5714,7 +5714,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Chair", "Ergonomic", "Adjustable"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3350, lng: 75.5724, area: "Model Town" },
   },
   {
     id: "269",
@@ -5734,7 +5734,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "3 Kattha", "Residential"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Adarshanagar" },
+    location: { lat: 12.9491, lng: 77.5776, area: "HSR Layout" },
   },
   {
     id: "270",
@@ -5754,7 +5754,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Repair", "Mechanic", "Service"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9676, lng: 77.5961, area: "Whitefield" },
   },
   {
     id: "271",
@@ -5774,7 +5774,7 @@ export const MOCK_LISTINGS = [
     tags: ["Accountant", "CA Firm", "Tally"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3405, lng: 75.5779, area: "Karol Bagh" },
   },
   {
     id: "272",
@@ -5794,7 +5794,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone 11", "64GB", "White"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9546, lng: 77.5831, area: "BTM Layout" },
   },
   {
     id: "273",
@@ -5814,7 +5814,7 @@ export const MOCK_LISTINGS = [
     tags: ["5 BHK", "Independent", "Garden"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6355, lng: 74.8793, area: "Ranjit Avenue" },
   },
   {
     id: "274",
@@ -5834,7 +5834,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cleaning", "Weekly", "Home"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.9210, lng: 75.8328, area: "Tajpur Road" },
   },
   {
     id: "275",
@@ -5854,7 +5854,7 @@ export const MOCK_LISTINGS = [
     tags: ["Asus ROG", "Gaming", "RTX 3060"],
     seller: MOCK_USERS[4],
     postedAt: "6 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3145, lng: 75.5519, area: "Urban Estate" },
   },
   {
     id: "276",
@@ -5874,7 +5874,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Winger", "12 Seater"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Bargachhi" },
+    location: { lat: 12.9786, lng: 77.6071, area: "Marathahalli" },
   },
   {
     id: "277",
@@ -5894,7 +5894,7 @@ export const MOCK_LISTINGS = [
     tags: ["Web Hosting", "Domain", ".com"],
     seller: MOCK_USERS[1],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Digital" },
+    location: { lat: 31.3015, lng: 75.5389, area: "Green Avenue" },
   },
   {
     id: "278",
@@ -5914,7 +5914,7 @@ export const MOCK_LISTINGS = [
     tags: ["1 BHK", "Semi Furnished", "Rent"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "New Road" },
+    location: { lat: 12.9656, lng: 77.5941, area: "Banashankari" },
   },
   {
     id: "279",
@@ -5934,7 +5934,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dental", "Assistant", "Clinic"],
     seller: MOCK_USERS[3],
     postedAt: "4 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Mahendrapool" },
+    location: { lat: 12.9841, lng: 77.6126, area: "JP Nagar" },
   },
   {
     id: "280",
@@ -5953,7 +5953,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Tab S7", "S-Pen"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3070, lng: 75.5444, area: "Chintpurni Road" },
   },
   {
     id: "281",
@@ -5973,7 +5973,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mason", "Brick Work", "Plaster"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3255, lng: 75.5629, area: "Mahavir Nagar" },
   },
   {
     id: "282",
@@ -5993,7 +5993,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honda", "CB Shine", "Mileage"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9896, lng: 77.6181, area: "Hebbal" },
   },
   {
     id: "283",
@@ -6013,7 +6013,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Flat", "For Sale"],
     seller: MOCK_USERS[2],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3125, lng: 75.5499, area: "Sant Nagar" },
   },
   {
     id: "284",
@@ -6033,7 +6033,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pizza", "Workshop", "Cooking"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9766, lng: 77.6051, area: "RT Nagar" },
   },
   {
     id: "285",
@@ -6053,7 +6053,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Analyst", "Entry Level", "SQL"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "286",
@@ -6073,7 +6073,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Microwave", "Convection"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8930, lng: 75.8548, area: "Gill Road" },
   },
   {
     id: "287",
@@ -6092,7 +6092,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shared Room", "Near College", "Affordable"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kirtipur" },
+    location: { lat: 31.3365, lng: 75.5739, area: "Civil Lines" },
   },
   {
     id: "288",
@@ -6112,7 +6112,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Polish", "Ceramic Coating", "Detailing"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9506, lng: 77.5791, area: "Koramangala" },
   },
   {
     id: "289",
@@ -6131,7 +6131,7 @@ export const MOCK_LISTINGS = [
     tags: ["Realme", "5G", "128GB"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9691, lng: 77.5976, area: "HSR Layout" },
   },
   {
     id: "290",
@@ -6151,7 +6151,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Commercial", "Storage"],
     seller: MOCK_USERS[4],
     postedAt: "1 week ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3420, lng: 75.5794, area: "Adampur" },
   },
   {
     id: "291",
@@ -6171,7 +6171,7 @@ export const MOCK_LISTINGS = [
     tags: ["Security", "Night Shift", "Guard"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.8855, lng: 75.8473, area: "Focal Point" },
   },
   {
     id: "292",
@@ -6191,7 +6191,7 @@ export const MOCK_LISTINGS = [
     tags: ["MBA", "Books", "Set"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3290, lng: 75.5664, area: "Jawahar Nagar" },
   },
   {
     id: "293",
@@ -6211,7 +6211,7 @@ export const MOCK_LISTINGS = [
     tags: ["Swift", "2019", "Petrol"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Chipledhunga" },
+    location: { lat: 12.9931, lng: 77.5716, area: "Malleshwaram" },
   },
   {
     id: "294",
@@ -6231,7 +6231,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bike Rental", "Scooty", "Bengaluru"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9616, lng: 77.5901, area: "Yelahanka" },
   },
   {
     id: "295",
@@ -6251,7 +6251,7 @@ export const MOCK_LISTINGS = [
     tags: ["LG", "Soundbar", "Bluetooth"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3345, lng: 75.5719, area: "Urban Estate" },
   },
   {
     id: "296",
@@ -6271,7 +6271,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "Semi Furnished", "House"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.8780, lng: 75.8398, area: "Kitchlu Nagar" },
   },
   {
     id: "297",
@@ -6291,7 +6291,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nanny", "Part Time", "Evening"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3215, lng: 75.5589, area: "Green Avenue" },
   },
   {
     id: "298",
@@ -6310,7 +6310,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gaming PC", "Ryzen 5", "GTX 1660"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9856, lng: 77.6141, area: "Banashankari" },
   },
   {
     id: "299",
@@ -6330,7 +6330,7 @@ export const MOCK_LISTINGS = [
     tags: ["Trekking", "Guide", "Annapurna"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9541, lng: 77.5826, area: "JP Nagar" },
   },
   {
     id: "300",
@@ -6350,7 +6350,7 @@ export const MOCK_LISTINGS = [
     tags: ["Canon", "Printer", "All-in-One"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gaushala" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
   {
     id: "301",
@@ -6370,7 +6370,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9911, lng: 77.5696, area: "Sarjapur Road" },
   },
   {
     id: "302",
@@ -6390,7 +6390,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tutor", "Primary", "Home"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8890, lng: 75.8508, area: "Dugri" },
   },
   {
     id: "303",
@@ -6410,7 +6410,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone 14 Pro Max", "256GB", "Deep Purple"],
     seller: MOCK_USERS[2],
     postedAt: "1 hour ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Durbar Marg" },
+    location: { lat: 31.3325, lng: 75.5699, area: "Sant Nagar" },
   },
   {
     id: "304",
@@ -6430,7 +6430,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pulsar", "NS200", "2021"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Traffic Chowk" },
+    location: { lat: 12.9466, lng: 77.5751, area: "RT Nagar" },
   },
   {
     id: "305",
@@ -6450,7 +6450,7 @@ export const MOCK_LISTINGS = [
     tags: ["Water Tank", "Cleaning", "Disinfection"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3195, lng: 75.5569, area: "Khajuri" },
   },
   {
     id: "306",
@@ -6470,7 +6470,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "2 Ropani", "Residential"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Tokha" },
+    location: { lat: 31.3380, lng: 75.5754, area: "Goraya" },
   },
   {
     id: "307",
@@ -6490,7 +6490,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Entry", "Excel", "Full Time"],
     seller: MOCK_USERS[1],
     postedAt: "5 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Mahendrapool" },
+    location: { lat: 12.9521, lng: 77.5806, area: "Indiranagar" },
   },
   {
     id: "308",
@@ -6510,7 +6510,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dining Table", "6 Seater", "Wooden"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9000, lng: 75.8618, area: "Haibowal" },
   },
   {
     id: "309",
@@ -6530,7 +6530,7 @@ export const MOCK_LISTINGS = [
     tags: ["AC Service", "Gas Refill", "Cleaning"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9891, lng: 77.6176, area: "HSR Layout" },
   },
   {
     id: "310",
@@ -6550,7 +6550,7 @@ export const MOCK_LISTINGS = [
     tags: ["TVS", "Apache", "160cc"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9576, lng: 77.5861, area: "Whitefield" },
   },
   {
     id: "311",
@@ -6570,7 +6570,7 @@ export const MOCK_LISTINGS = [
     tags: ["1 BHK", "Furnished", "Short Term"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3305, lng: 75.5679, area: "Karol Bagh" },
   },
   {
     id: "312",
@@ -6590,7 +6590,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mobile Repair", "iPhone", "Samsung"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9946, lng: 77.5731, area: "BTM Layout" },
   },
   {
     id: "313",
@@ -6610,7 +6610,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "QLED", "65 Inch"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3175, lng: 75.5549, area: "Tilak Nagar" },
   },
   {
     id: "314",
@@ -6630,7 +6630,7 @@ export const MOCK_LISTINGS = [
     tags: ["Front Office", "Hotel", "Hospitality"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9816, lng: 77.6101, area: "Yelahanka" },
   },
   {
     id: "315",
@@ -6649,7 +6649,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga Mat", "Non-Slip", "Premium"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3045, lng: 75.5419, area: "Urban Estate" },
   },
   {
     id: "316",
@@ -6669,7 +6669,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Commercial", "Storage"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Industrial Estate" },
+    location: { lat: 12.9686, lng: 77.5971, area: "Marathahalli" },
   },
   {
     id: "317",
@@ -6689,7 +6689,7 @@ export const MOCK_LISTINGS = [
     tags: ["Digital Marketing", "Internship", "Paid"],
     seller: MOCK_USERS[1],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3415, lng: 75.5789, area: "Green Avenue" },
   },
   {
     id: "318",
@@ -6709,7 +6709,7 @@ export const MOCK_LISTINGS = [
     tags: ["IFB", "Washing Machine", "Fully Auto"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8850, lng: 75.8468, area: "Pakhowal Road" },
   },
   {
     id: "319",
@@ -6729,7 +6729,7 @@ export const MOCK_LISTINGS = [
     tags: ["Kawasaki", "Ninja", "Sport"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3285, lng: 75.5659, area: "Sangla" },
   },
   {
     id: "320",
@@ -6749,7 +6749,7 @@ export const MOCK_LISTINGS = [
     tags: ["Studio", "Creative", "Rent"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.9220, lng: 75.8338, area: "Khanna Road" },
   },
   {
     id: "321",
@@ -6769,7 +6769,7 @@ export const MOCK_LISTINGS = [
     tags: ["Career", "Counseling", "Guidance"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3155, lng: 75.5529, area: "Mahavir Nagar" },
   },
   {
     id: "322",
@@ -6789,11 +6789,11 @@ export const MOCK_LISTINGS = [
     tags: ["Google Pixel", "128GB", "Camera"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9796, lng: 77.6081, area: "Hebbal" },
   },
   {
     id: "323",
-    title: "Land for Sale – 7 Aana, Bengaluru",
+    title: "Land for Sale – 7 Cents, Bengaluru",
     price: 4200000,
     priceType: "fixed",
     city: "Bengaluru",
@@ -6806,10 +6806,10 @@ export const MOCK_LISTINGS = [
     description:
       "7 aana land in Bengaluru, mountain view, road access, residential area.",
     images: ["https://picsum.photos/seed/land323/600/400.jpg"],
-    tags: ["Land", "7 Aana", "Mountain View"],
+    tags: ["Land", "7 Cents", "Mountain View"],
     seller: MOCK_USERS[2],
     postedAt: "5 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sarangkot Road" },
+    location: { lat: 12.9481, lng: 77.5766, area: "Domlur" },
   },
   {
     id: "324",
@@ -6829,7 +6829,7 @@ export const MOCK_LISTINGS = [
     tags: ["Plumber", "Bathroom", "Kitchen"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "All Areas" },
+    location: { lat: 12.9666, lng: 77.5951, area: "RT Nagar" },
   },
   {
     id: "325",
@@ -6849,7 +6849,7 @@ export const MOCK_LISTINGS = [
     tags: ["HR", "Assistant", "Entry Level"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3395, lng: 75.5769, area: "Khajuri" },
   },
   {
     id: "326",
@@ -6869,7 +6869,7 @@ export const MOCK_LISTINGS = [
     tags: ["Whirlpool", "Double Door", "Refrigerator"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8830, lng: 75.8448, area: "Gill Road" },
   },
   {
     id: "327",
@@ -6889,7 +6889,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honda City", "2017", "Petrol"],
     seller: MOCK_USERS[1],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3265, lng: 75.5639, area: "Civil Lines" },
   },
   {
     id: "328",
@@ -6909,7 +6909,7 @@ export const MOCK_LISTINGS = [
     tags: ["Carpenter", "Furniture", "Repair"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9906, lng: 77.6191, area: "Koramangala" },
   },
   {
     id: "329",
@@ -6929,7 +6929,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Space", "500 sq ft", "Commercial"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thapathali" },
+    location: { lat: 31.3135, lng: 75.5509, area: "Satluj Nagar" },
   },
   {
     id: "330",
@@ -6949,7 +6949,7 @@ export const MOCK_LISTINGS = [
     tags: ["Photography", "Events", "Portrait"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9776, lng: 77.6061, area: "Whitefield" },
   },
   {
     id: "331",
@@ -6969,7 +6969,7 @@ export const MOCK_LISTINGS = [
     tags: ["Redmi", "Note 11 Pro", "128GB"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9961, lng: 77.5746, area: "Jayanagar" },
   },
   {
     id: "332",
@@ -6989,7 +6989,7 @@ export const MOCK_LISTINGS = [
     tags: ["Scooty", "Rent", "Monthly"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9646, lng: 77.5931, area: "BTM Layout" },
   },
   {
     id: "333",
@@ -7009,7 +7009,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "4 Kattha", "Residential"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Adarshanagar" },
+    location: { lat: 12.9831, lng: 77.6116, area: "Malleshwaram" },
   },
   {
     id: "334",
@@ -7029,7 +7029,7 @@ export const MOCK_LISTINGS = [
     tags: ["IT Support", "Part Time", "Network"],
     seller: MOCK_USERS[3],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3060, lng: 75.5434, area: "Shastri Nagar" },
   },
   {
     id: "335",
@@ -7049,7 +7049,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sony", "Home Theater", "5.1 Channel"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.8995, lng: 75.8613, area: "Civil Lines" },
   },
   {
     id: "336",
@@ -7069,7 +7069,7 @@ export const MOCK_LISTINGS = [
     tags: ["Event", "Wedding", "Management"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3430, lng: 75.5804, area: "Ragho Nagar" },
   },
   {
     id: "337",
@@ -7089,7 +7089,7 @@ export const MOCK_LISTINGS = [
     tags: ["KTM", "Duke 250", "2021"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9571, lng: 77.5856, area: "Rajajinagar" },
   },
   {
     id: "338",
@@ -7109,7 +7109,7 @@ export const MOCK_LISTINGS = [
     tags: ["Couple Friendly", "Attached Bath", "Wifi"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3300, lng: 75.5674, area: "Baru Sahib" },
   },
   {
     id: "339",
@@ -7129,7 +7129,7 @@ export const MOCK_LISTINGS = [
     tags: ["Content Writer", "SEO", "Remote"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3485, lng: 75.5359, area: "Sangla" },
   },
   {
     id: "340",
@@ -7149,7 +7149,7 @@ export const MOCK_LISTINGS = [
     tags: ["Study Table", "Wooden", "Drawer"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8920, lng: 75.8538, area: "Khanna Road" },
   },
   {
     id: "341",
@@ -7169,7 +7169,7 @@ export const MOCK_LISTINGS = [
     tags: ["Flooring", "Tiles", "Marble"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3355, lng: 75.5729, area: "Mahavir Nagar" },
   },
   {
     id: "342",
@@ -7189,7 +7189,7 @@ export const MOCK_LISTINGS = [
     tags: ["Xbox", "Series S", "Gaming"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9496, lng: 77.5781, area: "Hebbal" },
   },
   {
     id: "343",
@@ -7209,7 +7209,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "House", "Mountain View"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Kahun" },
+    location: { lat: 12.9681, lng: 77.5966, area: "Domlur" },
   },
   {
     id: "344",
@@ -7229,7 +7229,7 @@ export const MOCK_LISTINGS = [
     tags: ["CCTV", "4MP", "Security"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3410, lng: 75.5784, area: "Qila Ram Bagh" },
   },
   {
     id: "345",
@@ -7249,7 +7249,7 @@ export const MOCK_LISTINGS = [
     tags: ["Driver", "Tour", "Travel"],
     seller: MOCK_USERS[4],
     postedAt: "2 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9551, lng: 77.5836, area: "Vijayanagar" },
   },
   {
     id: "346",
@@ -7269,7 +7269,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sofa Set", "Fabric", "3+2+1"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3280, lng: 75.5654, area: "Goraya" },
   },
   {
     id: "347",
@@ -7288,7 +7288,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "2 Kattha", "Residential"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9921, lng: 77.5706, area: "Indiranagar" },
   },
   {
     id: "348",
@@ -7308,7 +7308,7 @@ export const MOCK_LISTINGS = [
     tags: ["Flutter", "Mobile App", "Developer"],
     seller: MOCK_USERS[2],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3150, lng: 75.5524, area: "Model Town" },
   },
   {
     id: "349",
@@ -7328,7 +7328,7 @@ export const MOCK_LISTINGS = [
     tags: ["Daikin", "Inverter AC", "1.5 Ton"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Satdobato" },
+    location: { lat: 30.9085, lng: 75.8703, area: "Sahnewal" },
   },
   {
     id: "350",
@@ -7348,7 +7348,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bike Mechanic", "Garage", "Full Time"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9476, lng: 77.5761, area: "Whitefield" },
   },
   {
     id: "351",
@@ -7368,7 +7368,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Galaxy Watch", "Smartwatch"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3205, lng: 75.5579, area: "Karol Bagh" },
   },
   {
     id: "352",
@@ -7387,7 +7387,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Cabin", "Private", "AC"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3390, lng: 75.5764, area: "Jawahar Nagar" },
   },
   {
     id: "353",
@@ -7407,7 +7407,7 @@ export const MOCK_LISTINGS = [
     tags: ["Translation", "Hindi", "English"],
     seller: MOCK_USERS[2],
     postedAt: "5 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3075, lng: 75.5449, area: "Tilak Nagar" },
   },
   {
     id: "354",
@@ -7426,7 +7426,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hyundai", "i20", "2016"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9716, lng: 77.6001, area: "Yelahanka" },
   },
   {
     id: "355",
@@ -7446,7 +7446,7 @@ export const MOCK_LISTINGS = [
     tags: ["Kent", "Water Purifier", "RO"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9195, lng: 75.8813, area: "Civil Lines" },
   },
   {
     id: "356",
@@ -7466,7 +7466,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sales", "Real Estate", "Commission"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3130, lng: 75.5504, area: "Ragho Nagar" },
   },
   {
     id: "357",
@@ -7485,7 +7485,7 @@ export const MOCK_LISTINGS = [
     tags: ["Logitech", "Gaming Mouse", "G402"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9771, lng: 77.6056, area: "Rajajinagar" },
   },
   {
     id: "358",
@@ -7505,7 +7505,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Furnished", "AC"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jhamsikhel" },
+    location: { lat: 31.3500, lng: 75.5374, area: "Baru Sahib" },
   },
   {
     id: "359",
@@ -7525,7 +7525,7 @@ export const MOCK_LISTINGS = [
     tags: ["Packers", "Movers", "Household"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3185, lng: 75.5559, area: "Sangla" },
   },
   {
     id: "360",
@@ -7544,7 +7544,7 @@ export const MOCK_LISTINGS = [
     tags: ["Oppo", "Reno 8", "5G"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9826, lng: 77.6111, area: "Bellandur" },
   },
   {
     id: "361",
@@ -7564,7 +7564,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "10 Kattha", "Industrial"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9511, lng: 77.5796, area: "Sarjapur Road" },
   },
   {
     id: "362",
@@ -7584,7 +7584,7 @@ export const MOCK_LISTINGS = [
     tags: ["Beautician", "Makeup", "Home Service"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3240, lng: 75.5614, area: "Green Model Town" },
   },
   {
     id: "363",
@@ -7604,7 +7604,7 @@ export const MOCK_LISTINGS = [
     tags: ["Project Manager", "Construction", "Civil"],
     seller: MOCK_USERS[2],
     postedAt: "5 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9881, lng: 77.6166, area: "Domlur" },
   },
   {
     id: "364",
@@ -7623,7 +7623,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dressing Table", "Wooden", "Mirror"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8860, lng: 75.8478, area: "Quilla" },
   },
   {
     id: "365",
@@ -7643,7 +7643,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bike Riding", "Classes", "Beginner"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3295, lng: 75.5669, area: "Khajuri" },
   },
   {
     id: "366",
@@ -7663,11 +7663,11 @@ export const MOCK_LISTINGS = [
     tags: ["Mahindra", "Scorpio", "7 Seater"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3480, lng: 75.5354, area: "Goraya" },
   },
   {
     id: "367",
-    title: "Plot for Sale – 5 Aana, Ludhiyana",
+    title: "Plot for Sale – 5 Cents, Ludhiyana",
     price: 4500000,
     priceType: "fixed",
     city: "Ludhiyana",
@@ -7680,10 +7680,10 @@ export const MOCK_LISTINGS = [
     description:
       "5 aana land in Ludhiyana, residential area, road access, clear title.",
     images: ["https://picsum.photos/seed/land367/600/400.jpg"],
-    tags: ["Land", "5 Aana", "Residential"],
+    tags: ["Land", "5 Cents", "Residential"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Godawari" },
+    location: { lat: 30.8915, lng: 75.8533, area: "Model Town" },
   },
   {
     id: "368",
@@ -7703,7 +7703,7 @@ export const MOCK_LISTINGS = [
     tags: ["Customer Support", "Night Shift", "Remote"],
     seller: MOCK_USERS[2],
     postedAt: "1 hour ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3350, lng: 75.5724, area: "Model Town" },
   },
   {
     id: "369",
@@ -7722,7 +7722,7 @@ export const MOCK_LISTINGS = [
     tags: ["Rice Cooker", "Philips", "Kitchen"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9491, lng: 77.5776, area: "HSR Layout" },
   },
   {
     id: "370",
@@ -7742,7 +7742,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gym Trainer", "Personal Training", "Fitness"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3220, lng: 75.5594, area: "Adampur" },
   },
   {
     id: "371",
@@ -7762,7 +7762,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bedroom Set", "Furniture", "Wooden"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Traffic Chowk" },
+    location: { lat: 12.9861, lng: 77.6146, area: "Jayanagar" },
   },
   {
     id: "372",
@@ -7782,7 +7782,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Main Road" },
+    location: { lat: 12.9546, lng: 77.5831, area: "BTM Layout" },
   },
   {
     id: "373",
@@ -7802,7 +7802,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tutor", "Class 12", "Science"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kirtipur" },
+    location: { lat: 31.3275, lng: 75.5649, area: "Tilak Nagar" },
   },
   {
     id: "374",
@@ -7822,7 +7822,7 @@ export const MOCK_LISTINGS = [
     tags: ["JBL", "Bluetooth", "Speaker"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9916, lng: 77.5701, area: "Yelahanka" },
   },
   {
     id: "375",
@@ -7842,7 +7842,7 @@ export const MOCK_LISTINGS = [
     tags: ["Ford", "EcoSport", "2018"],
     seller: MOCK_USERS[4],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3145, lng: 75.5519, area: "Urban Estate" },
   },
   {
     id: "376",
@@ -7862,7 +7862,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bosch", "Dishwasher", "Kitchen"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9080, lng: 75.8698, area: "Kitchlu Nagar" },
   },
   {
     id: "377",
@@ -7882,7 +7882,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "House", "Amritsar"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6095, lng: 74.8533, area: "Putligarh" },
   },
   {
     id: "378",
@@ -7902,7 +7902,7 @@ export const MOCK_LISTINGS = [
     tags: ["CA", "Tax", "Consultation"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3200, lng: 75.5574, area: "Baru Sahib" },
   },
   {
     id: "379",
@@ -7922,7 +7922,7 @@ export const MOCK_LISTINGS = [
     tags: ["Noise", "Smartwatch", "Fitness"],
     seller: MOCK_USERS[3],
     postedAt: "5 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9841, lng: 77.6126, area: "JP Nagar" },
   },
   {
     id: "380",
@@ -7942,7 +7942,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Storage", "Commercial"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3070, lng: 75.5444, area: "Chintpurni Road" },
   },
   {
     id: "381",
@@ -7962,7 +7962,7 @@ export const MOCK_LISTINGS = [
     tags: ["Content Creator", "Social Media", "Reels"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3255, lng: 75.5629, area: "Mahavir Nagar" },
   },
   {
     id: "382",
@@ -7982,7 +7982,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Chair", "Mesh", "Ergonomic"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9190, lng: 75.8808, area: "Dugri" },
   },
   {
     id: "383",
@@ -8001,7 +8001,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yamaha", "FZ", "2021"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9581, lng: 77.5866, area: "Domlur" },
   },
   {
     id: "384",
@@ -8021,7 +8021,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "1 Bigha", "Industrial"],
     seller: MOCK_USERS[3],
     postedAt: "4 hours ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9766, lng: 77.6051, area: "RT Nagar" },
   },
   {
     id: "385",
@@ -8041,7 +8041,7 @@ export const MOCK_LISTINGS = [
     tags: ["Makeup", "Bridal", "Artist"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "386",
@@ -8061,7 +8061,7 @@ export const MOCK_LISTINGS = [
     tags: ["Business Analyst", "IT", "Documentation"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3180, lng: 75.5554, area: "Goraya" },
   },
   {
     id: "387",
@@ -8080,7 +8080,7 @@ export const MOCK_LISTINGS = [
     tags: ["Air Cooler", "Symphony", "Summer"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9821, lng: 77.6106, area: "Indiranagar" },
   },
   {
     id: "388",
@@ -8099,7 +8099,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Semi Furnished", "Bengaluru"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Baidam" },
+    location: { lat: 12.9506, lng: 77.5791, area: "Koramangala" },
   },
   {
     id: "389",
@@ -8119,7 +8119,7 @@ export const MOCK_LISTINGS = [
     tags: ["Decorator", "Wedding", "Party"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3235, lng: 75.5609, area: "Satluj Nagar" },
   },
   {
     id: "390",
@@ -8139,7 +8139,7 @@ export const MOCK_LISTINGS = [
     tags: ["OnePlus", "10 Pro", "256GB"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9170, lng: 75.8788, area: "Gobindgarh Chowk" },
   },
   {
     id: "391",
@@ -8159,7 +8159,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "407", "Truck"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Transport Nagar" },
+    location: { lat: 12.9561, lng: 77.5846, area: "Jayanagar" },
   },
   {
     id: "392",
@@ -8179,7 +8179,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "8 Kattha", "Commercial"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9746, lng: 77.6031, area: "BTM Layout" },
   },
   {
     id: "393",
@@ -8199,7 +8199,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Group Class", "Fitness"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3475, lng: 75.5349, area: "Tilak Nagar" },
   },
   {
     id: "394",
@@ -8219,7 +8219,7 @@ export const MOCK_LISTINGS = [
     tags: ["HP", "Laser Printer", "All-in-One"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Mahendrapool" },
+    location: { lat: 12.9616, lng: 77.5901, area: "Yelahanka" },
   },
   {
     id: "395",
@@ -8239,7 +8239,7 @@ export const MOCK_LISTINGS = [
     tags: ["Receptionist", "Hotel", "Female"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9801, lng: 77.6086, area: "Electronic City" },
   },
   {
     id: "396",
@@ -8258,7 +8258,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS4 Pro", "Gaming", "1TB"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Gaushala" },
+    location: { lat: 31.3030, lng: 75.5404, area: "Ragho Nagar" },
   },
   {
     id: "397",
@@ -8278,7 +8278,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "Independent", "Furnished"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.8965, lng: 75.8583, area: "Urban Estate" },
   },
   {
     id: "398",
@@ -8298,7 +8298,7 @@ export const MOCK_LISTINGS = [
     tags: ["Carpet", "Cleaning", "Stain Removal"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3400, lng: 75.5774, area: "Baru Sahib" },
   },
   {
     id: "399",
@@ -8318,7 +8318,7 @@ export const MOCK_LISTINGS = [
     tags: ["Vivo", "V27", "5G"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9541, lng: 77.5826, area: "JP Nagar" },
   },
   {
     id: "400",
@@ -8338,7 +8338,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Loading", "Staff"],
     seller: MOCK_USERS[4],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
   {
     id: "401",
@@ -8358,7 +8358,7 @@ export const MOCK_LISTINGS = [
     tags: ["Organic", "Vegetables", "Daily Supply"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalimati" },
+    location: { lat: 31.3455, lng: 75.5329, area: "Mahavir Nagar" },
   },
   {
     id: "402",
@@ -8378,7 +8378,7 @@ export const MOCK_LISTINGS = [
     tags: ["Graphic Design", "Freelance", "Logo"],
     seller: MOCK_USERS[1],
     postedAt: "5 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.8890, lng: 75.8508, area: "Dugri" },
   },
   {
     id: "403",
@@ -8398,7 +8398,7 @@ export const MOCK_LISTINGS = [
     tags: ["Persian", "Cat", "Vaccinated"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9781, lng: 77.6066, area: "Domlur" },
   },
   {
     id: "404",
@@ -8418,7 +8418,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Nexon", "2022"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9466, lng: 77.5751, area: "RT Nagar" },
   },
   {
     id: "405",
@@ -8438,7 +8438,7 @@ export const MOCK_LISTINGS = [
     tags: ["Math", "Tutor", "SEE"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.8945, lng: 75.8563, area: "Mata Rani Chowk" },
   },
   {
     id: "406",
@@ -8458,7 +8458,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "Ludhiyana", "Commercial"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "Bypass Road" },
+    location: { lat: 30.9130, lng: 75.8748, area: "Gill Road" },
   },
   {
     id: "407",
@@ -8478,7 +8478,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone", "14 Pro Max", "256GB"],
     seller: MOCK_USERS[1],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Road" },
+    location: { lat: 31.3065, lng: 75.5439, area: "Civil Lines" },
   },
   {
     id: "408",
@@ -8497,7 +8497,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yamaha", "Scooter", "2020"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9706, lng: 77.5991, area: "Koramangala" },
   },
   {
     id: "409",
@@ -8516,7 +8516,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hotel", "Lake View", "Daily Rent"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9891, lng: 77.6176, area: "HSR Layout" },
   },
   {
     id: "410",
@@ -8536,7 +8536,7 @@ export const MOCK_LISTINGS = [
     tags: ["Electrician", "Wiring", "Installation"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3120, lng: 75.5494, area: "Adampur" },
   },
   {
     id: "411",
@@ -8556,7 +8556,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Entry", "Excel", "Project"],
     seller: MOCK_USERS[0],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3305, lng: 75.5679, area: "Karol Bagh" },
   },
   {
     id: "412",
@@ -8576,7 +8576,7 @@ export const MOCK_LISTINGS = [
     tags: ["Canon", "DSLR", "1500D"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9240, lng: 75.8358, area: "Green Fields" },
   },
   {
     id: "413",
@@ -8595,7 +8595,7 @@ export const MOCK_LISTINGS = [
     tags: ["Maruti", "Alto", "2015"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Ghantaghar" },
+    location: { lat: 12.9631, lng: 77.5916, area: "Malleshwaram" },
   },
   {
     id: "414",
@@ -8614,7 +8614,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Flat", "Amritsar"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Chamati" },
+    location: { lat: 31.6440, lng: 74.8878, area: "Town Hall" },
   },
   {
     id: "415",
@@ -8634,7 +8634,7 @@ export const MOCK_LISTINGS = [
     tags: ["Party Palace", "Wedding", "Venue"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3045, lng: 75.5419, area: "Urban Estate" },
   },
   {
     id: "416",
@@ -8654,7 +8654,7 @@ export const MOCK_LISTINGS = [
     tags: ["English", "Hindi", "Translation"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 26.7288, lng: 85.9263, area: "Remote" },
+    location: { lat: 30.8980, lng: 75.8598, area: "Kitchlu Nagar" },
   },
   {
     id: "417",
@@ -8674,7 +8674,7 @@ export const MOCK_LISTINGS = [
     tags: ["AC", "Service", "Repair"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9871, lng: 77.6156, area: "Rajajinagar" },
   },
   {
     id: "418",
@@ -8694,7 +8694,7 @@ export const MOCK_LISTINGS = [
     tags: ["React JS", "Remote", "Developer"],
     seller: MOCK_USERS[2],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3100, lng: 75.5474, area: "Baru Sahib" },
   },
   {
     id: "419",
@@ -8713,7 +8713,7 @@ export const MOCK_LISTINGS = [
     tags: ["Jersey", "Cow", "Livestock"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.0504, lng: 81.6169, area: "Kohalpur" },
+    location: { lat: 12.9741, lng: 77.6026, area: "JP Nagar" },
   },
   {
     id: "420",
@@ -8733,7 +8733,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "4K TV", "55 inch"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.9220, lng: 75.8338, area: "Khanna Road" },
   },
   {
     id: "421",
@@ -8753,7 +8753,7 @@ export const MOCK_LISTINGS = [
     tags: ["Room", "Male", "Student"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Golpark" },
+    location: { lat: 30.8905, lng: 75.8523, area: "Sherpur Chowk" },
   },
   {
     id: "422",
@@ -8773,7 +8773,7 @@ export const MOCK_LISTINGS = [
     tags: ["Roofing", "CGI", "Construction"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3340, lng: 75.5714, area: "Green Model Town" },
   },
   {
     id: "423",
@@ -8793,7 +8793,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dental", "Teeth Whitening", "Clinic"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Chipledhunga" },
+    location: { lat: 12.9481, lng: 77.5766, area: "Domlur" },
   },
   {
     id: "424",
@@ -8813,7 +8813,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pulsar", "Bajaj", "150cc"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9666, lng: 77.5951, area: "RT Nagar" },
   },
   {
     id: "425",
@@ -8832,7 +8832,7 @@ export const MOCK_LISTINGS = [
     tags: ["Desktop", "Core i5", "Gaming"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3395, lng: 75.5769, area: "Khajuri" },
   },
   {
     id: "426",
@@ -8852,7 +8852,7 @@ export const MOCK_LISTINGS = [
     tags: ["Poultry", "Farm", "Business"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "Industrial Area" },
+    location: { lat: 30.8830, lng: 75.8448, area: "Gill Road" },
   },
   {
     id: "427",
@@ -8872,7 +8872,7 @@ export const MOCK_LISTINGS = [
     tags: ["Guitar", "Keyboard", "Music Class"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3265, lng: 75.5639, area: "Civil Lines" },
   },
   {
     id: "428",
@@ -8892,7 +8892,7 @@ export const MOCK_LISTINGS = [
     tags: ["Trekking", "ABC", "Bengaluru"],
     seller: MOCK_USERS[2],
     postedAt: "4 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9906, lng: 77.6191, area: "Koramangala" },
   },
   {
     id: "429",
@@ -8912,7 +8912,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mobile Repair", "Course", "Vocational"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9591, lng: 77.5876, area: "HSR Layout" },
   },
   {
     id: "430",
@@ -8932,7 +8932,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 26.7288, lng: 85.9263, area: "Main Market" },
+    location: { lat: 30.9070, lng: 75.8688, area: "Gobindgarh Chowk" },
   },
   {
     id: "431",
@@ -8952,7 +8952,7 @@ export const MOCK_LISTINGS = [
     tags: ["Grocery", "Delivery", "Home"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3505, lng: 75.5379, area: "Karol Bagh" },
   },
   {
     id: "432",
@@ -8972,7 +8972,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gym", "Membership", "Fitness"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "New Road" },
+    location: { lat: 12.9646, lng: 77.5931, area: "BTM Layout" },
   },
   {
     id: "433",
@@ -8992,7 +8992,7 @@ export const MOCK_LISTINGS = [
     tags: ["Labrador", "Puppy", "Pure Breed"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Godawari" },
+    location: { lat: 30.9125, lng: 75.8743, area: "Sarabha Nagar" },
   },
   {
     id: "434",
@@ -9012,7 +9012,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tally", "Accounting", "Software"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thapathali" },
+    location: { lat: 31.3060, lng: 75.5434, area: "Shastri Nagar" },
   },
   {
     id: "435",
@@ -9032,11 +9032,11 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Tiago", "2021"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.0504, lng: 81.6169, area: "Surkhet Road" },
+    location: { lat: 12.9701, lng: 77.5986, area: "Electronic City" },
   },
   {
     id: "436",
-    title: "Commercial Plot for Sale – 10 Aana",
+    title: "Commercial Plot for Sale – 10 Cents",
     price: 9500000,
     priceType: "fixed",
     city: "Jalandhar",
@@ -9052,7 +9052,7 @@ export const MOCK_LISTINGS = [
     tags: ["Commercial", "Land", "Main Road"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3430, lng: 75.5804, area: "Ragho Nagar" },
   },
   {
     id: "437",
@@ -9072,7 +9072,7 @@ export const MOCK_LISTINGS = [
     tags: ["IELTS", "Preparation", "English"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9571, lng: 77.5856, area: "Rajajinagar" },
   },
   {
     id: "438",
@@ -9092,7 +9092,7 @@ export const MOCK_LISTINGS = [
     tags: ["Chicken", "Fresh", "Farm"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Chowk" },
+    location: { lat: 12.9756, lng: 77.6041, area: "Banashankari" },
   },
   {
     id: "439",
@@ -9112,7 +9112,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Wash", "Detailing", "Polishing"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3485, lng: 75.5359, area: "Sangla" },
   },
   {
     id: "440",
@@ -9132,7 +9132,7 @@ export const MOCK_LISTINGS = [
     tags: ["HP", "Core i7", "Laptop"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 26.8142, lng: 87.2823, area: "Bhanuchowk" },
+    location: { lat: 30.8920, lng: 75.8538, area: "Khanna Road" },
   },
   {
     id: "441",
@@ -9151,7 +9151,7 @@ export const MOCK_LISTINGS = [
     tags: ["School Bus", "35 Seater", "Diesel"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Koteshwor" },
+    location: { lat: 31.3355, lng: 75.5729, area: "Mahavir Nagar" },
   },
   {
     id: "442",
@@ -9171,7 +9171,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tiffin", "Home Cooked", "Lunch"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.8790, lng: 75.8408, area: "Dugri" },
   },
   {
     id: "443",
@@ -9191,7 +9191,7 @@ export const MOCK_LISTINGS = [
     tags: ["Photoshop", "Illustrator", "Design"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3225, lng: 75.5599, area: "Sant Nagar" },
   },
   {
     id: "444",
@@ -9211,7 +9211,7 @@ export const MOCK_LISTINGS = [
     tags: ["Loan", "Bike", "Finance"],
     seller: MOCK_USERS[3],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3410, lng: 75.5784, area: "Qila Ram Bagh" },
   },
   {
     id: "445",
@@ -9231,7 +9231,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cold Storage", "Rent", "Commercial"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9551, lng: 77.5836, area: "Vijayanagar" },
   },
   {
     id: "446",
@@ -9251,7 +9251,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nanny", "Babysitter", "Full Time"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9736, lng: 77.6021, area: "Kanakapura Road" },
   },
   {
     id: "447",
@@ -9271,7 +9271,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Desk", "Wooden", "Furniture"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3465, lng: 75.5339, area: "Civil Lines" },
   },
   {
     id: "448",
@@ -9291,7 +9291,7 @@ export const MOCK_LISTINGS = [
     tags: ["Paragliding", "Adventure", "Bengaluru"],
     seller: MOCK_USERS[2],
     postedAt: "1 hour ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sarangkot" },
+    location: { lat: 12.9606, lng: 77.5891, area: "Koramangala" },
   },
   {
     id: "449",
@@ -9311,7 +9311,7 @@ export const MOCK_LISTINGS = [
     tags: ["Site Engineer", "Civil", "Fresher"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "New Road" },
+    location: { lat: 30.9085, lng: 75.8703, area: "Sahnewal" },
   },
   {
     id: "450",
@@ -9331,7 +9331,7 @@ export const MOCK_LISTINGS = [
     tags: ["Rice", "Sona Mansuli", "Bulk"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 26.7288, lng: 85.9263, area: "Rice Mill Area" },
+    location: { lat: 30.8770, lng: 75.8388, area: "Gobindgarh Chowk" },
   },
   {
     id: "451",
@@ -9351,7 +9351,7 @@ export const MOCK_LISTINGS = [
     tags: ["Front Desk", "Hotel", "Night Shift"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3205, lng: 75.5579, area: "Karol Bagh" },
   },
   {
     id: "452",
@@ -9371,7 +9371,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "S23 Ultra", "256GB"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9846, lng: 77.6131, area: "BTM Layout" },
   },
   {
     id: "453",
@@ -9391,7 +9391,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "5 Kattha", "Commercial"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.8825, lng: 75.8443, area: "Sarabha Nagar" },
   },
   {
     id: "454",
@@ -9411,7 +9411,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honda", "Activa", "2022"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9716, lng: 77.6001, area: "Yelahanka" },
   },
   {
     id: "455",
@@ -9431,7 +9431,7 @@ export const MOCK_LISTINGS = [
     tags: ["Plumber", "Emergency", "Repair"],
     seller: MOCK_USERS[4],
     postedAt: "5 hours ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.9195, lng: 75.8813, area: "Civil Lines" },
   },
   {
     id: "456",
@@ -9451,7 +9451,7 @@ export const MOCK_LISTINGS = [
     tags: ["German Shepherd", "Puppy", "Vaccinated"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Budhanilkantha" },
+    location: { lat: 31.3130, lng: 75.5504, area: "Ragho Nagar" },
   },
   {
     id: "457",
@@ -9471,7 +9471,7 @@ export const MOCK_LISTINGS = [
     tags: ["SEE", "Science", "Preparation"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9771, lng: 77.6056, area: "Rajajinagar" },
   },
   {
     id: "458",
@@ -9491,7 +9491,7 @@ export const MOCK_LISTINGS = [
     tags: ["Organic", "Vegetables", "Home Delivery"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3500, lng: 75.5374, area: "Baru Sahib" },
   },
   {
     id: "459",
@@ -9511,7 +9511,7 @@ export const MOCK_LISTINGS = [
     tags: ["Annapurna", "Trekking", "Circuit"],
     seller: MOCK_USERS[3],
     postedAt: "4 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9641, lng: 77.5926, area: "JP Nagar" },
   },
   {
     id: "460",
@@ -9531,7 +9531,7 @@ export const MOCK_LISTINGS = [
     tags: ["LG", "OLED", "4K TV"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9120, lng: 75.8738, area: "Khanna Road" },
   },
   {
     id: "461",
@@ -9551,7 +9551,7 @@ export const MOCK_LISTINGS = [
     tags: ["Accountant", "Tally", "Full Time"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Adarshanagar" },
+    location: { lat: 12.9511, lng: 77.5796, area: "Sarjapur Road" },
   },
   {
     id: "462",
@@ -9571,7 +9571,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone", "13", "128GB"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3240, lng: 75.5614, area: "Green Model Town" },
   },
   {
     id: "463",
@@ -9591,7 +9591,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "House", "Mountain View"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Kahun" },
+    location: { lat: 12.9881, lng: 77.6166, area: "Domlur" },
   },
   {
     id: "464",
@@ -9611,7 +9611,7 @@ export const MOCK_LISTINGS = [
     tags: ["Royal Enfield", "Classic 350", "2020"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9566, lng: 77.5851, area: "RT Nagar" },
   },
   {
     id: "465",
@@ -9631,7 +9631,7 @@ export const MOCK_LISTINGS = [
     tags: ["Makeup", "Bridal", "Beautician"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3295, lng: 75.5669, area: "Khajuri" },
   },
   {
     id: "466",
@@ -9651,7 +9651,7 @@ export const MOCK_LISTINGS = [
     tags: ["Golden Retriever", "Female", "Vaccinated"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Godawari" },
+    location: { lat: 30.9230, lng: 75.8348, area: "Gill Road" },
   },
   {
     id: "467",
@@ -9671,7 +9671,7 @@ export const MOCK_LISTINGS = [
     tags: ["Web Development", "Full Stack", "Course"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3165, lng: 75.5539, area: "Civil Lines" },
   },
   {
     id: "468",
@@ -9691,7 +9691,7 @@ export const MOCK_LISTINGS = [
     tags: ["Milk", "Fresh", "Daily Delivery"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9806, lng: 77.6091, area: "Koramangala" },
   },
   {
     id: "469",
@@ -9711,7 +9711,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Space", "Furnished", "Prime Location"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3035, lng: 75.5409, area: "Satluj Nagar" },
   },
   {
     id: "470",
@@ -9731,7 +9731,7 @@ export const MOCK_LISTINGS = [
     tags: ["Paragliding", "Tandem", "Adventure"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sarangkot" },
+    location: { lat: 12.9676, lng: 77.5961, area: "Whitefield" },
   },
   {
     id: "471",
@@ -9751,7 +9751,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS5", "PlayStation", "Gaming"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9861, lng: 77.6146, area: "Jayanagar" },
   },
   {
     id: "472",
@@ -9771,7 +9771,7 @@ export const MOCK_LISTINGS = [
     tags: ["Civil Engineer", "Site Supervisor", "Construction"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "New Road" },
+    location: { lat: 30.8840, lng: 75.8458, area: "Green Fields" },
   },
   {
     id: "473",
@@ -9791,7 +9791,7 @@ export const MOCK_LISTINGS = [
     tags: ["OnePlus", "Nord", "128GB"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3275, lng: 75.5649, area: "Tilak Nagar" },
   },
   {
     id: "474",
@@ -9811,7 +9811,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.9210, lng: 75.8328, area: "Tajpur Road" },
   },
   {
     id: "475",
@@ -9831,7 +9831,7 @@ export const MOCK_LISTINGS = [
     tags: ["Electrician", "Wiring", "Repair"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9601, lng: 77.5886, area: "Electronic City" },
   },
   {
     id: "476",
@@ -9851,7 +9851,7 @@ export const MOCK_LISTINGS = [
     tags: ["Persian", "Cat", "Vaccinated"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9080, lng: 75.8698, area: "Kitchlu Nagar" },
   },
   {
     id: "477",
@@ -9871,7 +9871,7 @@ export const MOCK_LISTINGS = [
     tags: ["IELTS", "Coaching", "Band 7"],
     seller: MOCK_USERS[1],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3015, lng: 75.5389, area: "Green Avenue" },
   },
   {
     id: "478",
@@ -9891,7 +9891,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Nexon EV", "Electric"],
     seller: MOCK_USERS[2],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3200, lng: 75.5574, area: "Baru Sahib" },
   },
   {
     id: "479",
@@ -9911,7 +9911,7 @@ export const MOCK_LISTINGS = [
     tags: ["2 BHK", "Furnished", "Lake View"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Baidam" },
+    location: { lat: 12.9841, lng: 77.6126, area: "JP Nagar" },
   },
   {
     id: "480",
@@ -9931,7 +9931,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tiffin", "Vegetarian", "Home Cooked"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3070, lng: 75.5444, area: "Chintpurni Road" },
   },
   {
     id: "481",
@@ -9951,7 +9951,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bose", "QC45", "Headphones"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.9005, lng: 75.8623, area: "Sherpur Chowk" },
   },
   {
     id: "482",
@@ -9971,7 +9971,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Personal Training", "Fitness"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9896, lng: 77.6181, area: "Hebbal" },
   },
   {
     id: "483",
@@ -9991,7 +9991,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "2 Bigha", "Industrial"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9581, lng: 77.5866, area: "Domlur" },
   },
   {
     id: "484",
@@ -10011,7 +10011,7 @@ export const MOCK_LISTINGS = [
     tags: ["MacBook", "M2", "Apple"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3310, lng: 75.5684, area: "Qila Ram Bagh" },
   },
   {
     id: "485",
@@ -10031,7 +10031,7 @@ export const MOCK_LISTINGS = [
     tags: ["Content Writer", "SEO", "Remote"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "486",
@@ -10051,7 +10051,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bajaj", "Pulsar", "NS200"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 28.0504, lng: 81.6169, area: "Surkhet Road" },
+    location: { lat: 12.9636, lng: 77.5921, area: "Kanakapura Road" },
   },
   {
     id: "487",
@@ -10071,7 +10071,7 @@ export const MOCK_LISTINGS = [
     tags: ["Carpenter", "Modular Kitchen", "Furniture"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3365, lng: 75.5739, area: "Civil Lines" },
   },
   {
     id: "488",
@@ -10091,7 +10091,7 @@ export const MOCK_LISTINGS = [
     tags: ["Chicken", "Fresh", "Farm"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9506, lng: 77.5791, area: "Koramangala" },
   },
   {
     id: "489",
@@ -10111,7 +10111,7 @@ export const MOCK_LISTINGS = [
     tags: ["Room", "Female", "Safe"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3235, lng: 75.5609, area: "Satluj Nagar" },
   },
   {
     id: "490",
@@ -10131,7 +10131,7 @@ export const MOCK_LISTINGS = [
     tags: ["Everest", "Base Camp", "Trekking"],
     seller: MOCK_USERS[4],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3420, lng: 75.5794, area: "Adampur" },
   },
   {
     id: "491",
@@ -10151,7 +10151,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "QLED", "8K"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3105, lng: 75.5479, area: "Karol Bagh" },
   },
   {
     id: "492",
@@ -10171,7 +10171,7 @@ export const MOCK_LISTINGS = [
     tags: ["Digital Marketing", "Manager", "SEO"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9746, lng: 77.6031, area: "BTM Layout" },
   },
   {
     id: "493",
@@ -10191,7 +10191,7 @@ export const MOCK_LISTINGS = [
     tags: ["Beagle", "Puppy", "Vaccinated"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.9225, lng: 75.8343, area: "Sarabha Nagar" },
   },
   {
     id: "494",
@@ -10211,7 +10211,7 @@ export const MOCK_LISTINGS = [
     tags: ["Carpet", "Steam Cleaning", "Stain Removal"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3160, lng: 75.5534, area: "Shastri Nagar" },
   },
   {
     id: "495",
@@ -10231,7 +10231,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hyundai", "Grand i10", "2019"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9801, lng: 77.6086, area: "Electronic City" },
   },
   {
     id: "496",
@@ -10251,7 +10251,7 @@ export const MOCK_LISTINGS = [
     tags: ["3D Animation", "Maya", "Blender"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3030, lng: 75.5404, area: "Ragho Nagar" },
   },
   {
     id: "497",
@@ -10271,7 +10271,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Storage", "Commercial"],
     seller: MOCK_USERS[1],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9671, lng: 77.5956, area: "Rajajinagar" },
   },
   {
     id: "498",
@@ -10291,7 +10291,7 @@ export const MOCK_LISTINGS = [
     tags: ["Translation", "Hindi", "English"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3400, lng: 75.5774, area: "Baru Sahib" },
   },
   {
     id: "499",
@@ -10311,7 +10311,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gaming PC", "RTX 3060", "i7"],
     seller: MOCK_USERS[3],
     postedAt: "3 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9541, lng: 77.5826, area: "JP Nagar" },
   },
   {
     id: "500",
@@ -10331,7 +10331,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hotel Manager", "5 Star", "Hospitality"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
   {
     id: "501",
@@ -10351,7 +10351,7 @@ export const MOCK_LISTINGS = [
     tags: ["Fruits", "Fresh", "Farm Direct"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9911, lng: 77.5696, area: "Sarjapur Road" },
   },
   {
     id: "502",
@@ -10371,7 +10371,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "Apartment", "Luxury"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Jhamsikhel" },
+    location: { lat: 31.3140, lng: 75.5514, area: "Green Model Town" },
   },
   {
     id: "503",
@@ -10391,7 +10391,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bike Mechanic", "Service", "Full Time"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.9075, lng: 75.8693, area: "Jassian" },
   },
   {
     id: "504",
@@ -10411,7 +10411,7 @@ export const MOCK_LISTINGS = [
     tags: ["Canon", "EOS R8", "Mirrorless"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8760, lng: 75.8378, area: "Quilla" },
   },
   {
     id: "505",
@@ -10431,7 +10431,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yamaha", "FZS", "2023"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9651, lng: 77.5936, area: "Vijayanagar" },
   },
   {
     id: "506",
@@ -10451,7 +10451,7 @@ export const MOCK_LISTINGS = [
     tags: ["Piano", "Music", "Classes"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3380, lng: 75.5754, area: "Goraya" },
   },
   {
     id: "507",
@@ -10471,11 +10471,11 @@ export const MOCK_LISTINGS = [
     tags: ["Home Cleaning", "Deep Clean", "Professional"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9521, lng: 77.5806, area: "Indiranagar" },
   },
   {
     id: "508",
-    title: "Land for Sale – 10 Aana, Bengaluru",
+    title: "Land for Sale – 10 Cents, Bengaluru",
     price: 2800000,
     priceType: "fixed",
     city: "Bengaluru",
@@ -10488,10 +10488,10 @@ export const MOCK_LISTINGS = [
     description:
       "10 aana land, residential area, road access, clear title, peaceful location.",
     images: ["https://picsum.photos/seed/land508/600/400.jpg"],
-    tags: ["Land", "10 Aana", "Residential"],
+    tags: ["Land", "10 Cents", "Residential"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 28.695, lng: 80.5976, area: "Attariya" },
+    location: { lat: 12.9706, lng: 77.5991, area: "Koramangala" },
   },
   {
     id: "509",
@@ -10511,7 +10511,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Analyst", "SQL", "Python"],
     seller: MOCK_USERS[3],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3435, lng: 75.5809, area: "Satluj Nagar" },
   },
   {
     id: "510",
@@ -10531,7 +10531,7 @@ export const MOCK_LISTINGS = [
     tags: ["Redmi", "Note 12 Pro", "256GB"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.0504, lng: 81.6169, area: "Main Bazar" },
+    location: { lat: 12.9576, lng: 77.5861, area: "Whitefield" },
   },
   {
     id: "511",
@@ -10551,7 +10551,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mountain Flight", "Everest", "Adventure"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3305, lng: 75.5679, area: "Karol Bagh" },
   },
   {
     id: "512",
@@ -10571,7 +10571,7 @@ export const MOCK_LISTINGS = [
     tags: ["Sony", "XM5", "Headphones"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3490, lng: 75.5364, area: "Jawahar Nagar" },
   },
   {
     id: "513",
@@ -10591,7 +10591,7 @@ export const MOCK_LISTINGS = [
     tags: ["3 BHK", "Furnished", "House"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.8925, lng: 75.8543, area: "Sarabha Nagar" },
   },
   {
     id: "514",
@@ -10611,7 +10611,7 @@ export const MOCK_LISTINGS = [
     tags: ["AC Repair", "Gas Refill", "Service"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9816, lng: 77.6101, area: "Yelahanka" },
   },
   {
     id: "515",
@@ -10631,7 +10631,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pug", "Puppy", "Female"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Traffic Chowk" },
+    location: { lat: 12.9501, lng: 77.5786, area: "Electronic City" },
   },
   {
     id: "516",
@@ -10651,7 +10651,7 @@ export const MOCK_LISTINGS = [
     tags: ["React Native", "Mobile", "Remote"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3230, lng: 75.5604, area: "Ragho Nagar" },
   },
   {
     id: "517",
@@ -10671,7 +10671,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honey", "Organic", "Natural"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9871, lng: 77.6156, area: "Rajajinagar" },
   },
   {
     id: "518",
@@ -10691,7 +10691,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Desk", "Adjustable", "Electric"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3100, lng: 75.5474, area: "Baru Sahib" },
   },
   {
     id: "519",
@@ -10711,7 +10711,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata Ace", "Mini Truck", "2019"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Transport Nagar" },
+    location: { lat: 12.9741, lng: 77.6026, area: "JP Nagar" },
   },
   {
     id: "520",
@@ -10731,7 +10731,7 @@ export const MOCK_LISTINGS = [
     tags: ["Wedding", "Event Management", "Package"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3470, lng: 75.5344, area: "Chintpurni Road" },
   },
   {
     id: "521",
@@ -10751,7 +10751,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone", "15 Pro Max", "512GB"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Road" },
+    location: { lat: 31.3155, lng: 75.5529, area: "Mahavir Nagar" },
   },
   {
     id: "522",
@@ -10771,11 +10771,11 @@ export const MOCK_LISTINGS = [
     tags: ["Graphic Design", "Photoshop", "Illustrator"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9796, lng: 77.6081, area: "Hebbal" },
   },
   {
     id: "523",
-    title: "Plot for Sale – 2 Aana, Ludhiyana",
+    title: "Plot for Sale – 2 Cents, Ludhiyana",
     price: 2200000,
     priceType: "fixed",
     city: "Ludhiyana",
@@ -10788,10 +10788,10 @@ export const MOCK_LISTINGS = [
     description:
       "2 aana land, residential area, road access, clear title, good location.",
     images: ["https://picsum.photos/seed/plot523/600/400.jpg"],
-    tags: ["Land", "2 Aana", "Residential"],
+    tags: ["Land", "2 Cents", "Residential"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Godawari" },
+    location: { lat: 30.8775, lng: 75.8393, area: "Jassian" },
   },
   {
     id: "524",
@@ -10811,7 +10811,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mobile Repair", "Screen Replacement", "All Brands"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3210, lng: 75.5584, area: "Qila Ram Bagh" },
   },
   {
     id: "525",
@@ -10831,7 +10831,7 @@ export const MOCK_LISTINGS = [
     tags: ["KTM", "Duke 390", "2022"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9851, lng: 77.6136, area: "Vijayanagar" },
   },
   {
     id: "526",
@@ -10851,7 +10851,7 @@ export const MOCK_LISTINGS = [
     tags: ["Eggs", "Farm Fresh", "Free Range"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9536, lng: 77.5821, area: "Kanakapura Road" },
   },
   {
     id: "527",
@@ -10871,7 +10871,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Retreat", "Wellness"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9721, lng: 77.6006, area: "Indiranagar" },
   },
   {
     id: "528",
@@ -10891,7 +10891,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dell", "XPS", "Core i9"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3450, lng: 75.5824, area: "Model Town" },
   },
   {
     id: "529",
@@ -10911,7 +10911,7 @@ export const MOCK_LISTINGS = [
     tags: ["Product Photography", "E-commerce", "Studio"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.8885, lng: 75.8503, area: "Sahnewal" },
   },
   {
     id: "530",
@@ -10931,7 +10931,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Commercial", "Main Road"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.9070, lng: 75.8688, area: "Gobindgarh Chowk" },
   },
   {
     id: "531",
@@ -10951,7 +10951,7 @@ export const MOCK_LISTINGS = [
     tags: ["UI/UX", "Designer", "Freelance"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3505, lng: 75.5379, area: "Karol Bagh" },
   },
   {
     id: "532",
@@ -10970,7 +10970,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mi Band", "Fitness", "Tracker"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9646, lng: 77.5931, area: "BTM Layout" },
   },
   {
     id: "533",
@@ -10990,7 +10990,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cooking", "Indian Cuisine", "Classes"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3375, lng: 75.5749, area: "Tilak Nagar" },
   },
   {
     id: "534",
@@ -11010,7 +11010,7 @@ export const MOCK_LISTINGS = [
     tags: ["Tata", "Harrier", "2022"],
     seller: MOCK_USERS[3],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3060, lng: 75.5434, area: "Shastri Nagar" },
   },
   {
     id: "535",
@@ -11030,7 +11030,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "15 Kattha", "Industrial"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "Industrial Area" },
+    location: { lat: 30.8995, lng: 75.8613, area: "Civil Lines" },
   },
   {
     id: "536",
@@ -11050,7 +11050,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pet Grooming", "Dogs", "Cats"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9180, lng: 75.8798, area: "Kitchlu Nagar" },
   },
   {
     id: "537",
@@ -11070,7 +11070,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cement", "Construction", "Material"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3115, lng: 75.5489, area: "Green Avenue" },
   },
   {
     id: "538",
@@ -11090,7 +11090,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bungee", "Adventure", "Last Resort"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3300, lng: 75.5674, area: "Baru Sahib" },
   },
   {
     id: "539",
@@ -11110,7 +11110,7 @@ export const MOCK_LISTINGS = [
     tags: ["Gaming Chair", "Ergonomic", "RGB"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9941, lng: 77.5726, area: "JP Nagar" },
   },
   {
     id: "540",
@@ -11130,7 +11130,7 @@ export const MOCK_LISTINGS = [
     tags: ["Customer Support", "Night Shift", "Remote"],
     seller: MOCK_USERS[4],
     postedAt: "5 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3170, lng: 75.5544, area: "Chintpurni Road" },
   },
   {
     id: "541",
@@ -11150,7 +11150,7 @@ export const MOCK_LISTINGS = [
     tags: ["Vegetables", "Subscription", "Organic"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3355, lng: 75.5729, area: "Mahavir Nagar" },
   },
   {
     id: "542",
@@ -11170,7 +11170,7 @@ export const MOCK_LISTINGS = [
     tags: ["1 BHK", "Apartment", "Semi Furnished"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.8790, lng: 75.8408, area: "Dugri" },
   },
   {
     id: "543",
@@ -11190,7 +11190,7 @@ export const MOCK_LISTINGS = [
     tags: ["Suzuki", "Access", "125cc"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9681, lng: 77.5966, area: "Domlur" },
   },
   {
     id: "544",
@@ -11210,7 +11210,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga", "Teacher Training", "200 Hour"],
     seller: MOCK_USERS[3],
     postedAt: "3 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9866, lng: 77.6151, area: "RT Nagar" },
   },
   {
     id: "545",
@@ -11230,7 +11230,7 @@ export const MOCK_LISTINGS = [
     tags: ["Painting", "Interior", "Exterior"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3095, lng: 75.5469, area: "Khajuri" },
   },
   {
     id: "546",
@@ -11250,7 +11250,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "Galaxy Watch", "Smartwatch"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3280, lng: 75.5654, area: "Goraya" },
   },
   {
     id: "547",
@@ -11270,7 +11270,7 @@ export const MOCK_LISTINGS = [
     tags: ["Security", "Guard", "Night Shift"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "New Road" },
+    location: { lat: 30.9215, lng: 75.8333, area: "Model Town" },
   },
   {
     id: "548",
@@ -11290,7 +11290,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "3 Ropani", "Mountain View"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Sarangkot" },
+    location: { lat: 12.9606, lng: 77.5891, area: "Koramangala" },
   },
   {
     id: "549",
@@ -11310,7 +11310,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Rental", "Self Drive", "Daily"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3335, lng: 75.5709, area: "Satluj Nagar" },
   },
   {
     id: "550",
@@ -11330,7 +11330,7 @@ export const MOCK_LISTINGS = [
     tags: ["MacBook", "M3", "Apple"],
     seller: MOCK_USERS[4],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3020, lng: 75.5394, area: "Adampur" },
   },
   {
     id: "551",
@@ -11350,7 +11350,7 @@ export const MOCK_LISTINGS = [
     tags: ["Waiter", "Restaurant", "Fine Dining"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9661, lng: 77.5946, area: "Jayanagar" },
   },
   {
     id: "552",
@@ -11370,7 +11370,7 @@ export const MOCK_LISTINGS = [
     tags: ["Vivo", "V29", "5G"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3390, lng: 75.5764, area: "Jawahar Nagar" },
   },
   {
     id: "553",
@@ -11390,7 +11390,7 @@ export const MOCK_LISTINGS = [
     tags: ["Warehouse", "Storage", "Commercial"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.0104, lng: 84.8773, area: "Industrial Area" },
+    location: { lat: 12.9531, lng: 77.5816, area: "Malleshwaram" },
   },
   {
     id: "554",
@@ -11410,7 +11410,7 @@ export const MOCK_LISTINGS = [
     tags: ["Honda", "CB350", "2022"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jawalakhel" },
+    location: { lat: 30.9010, lng: 75.8628, area: "Tajpur Road" },
   },
   {
     id: "555",
@@ -11430,7 +11430,7 @@ export const MOCK_LISTINGS = [
     tags: ["Electrician", "Industrial", "Panel"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Industrial Estate" },
+    location: { lat: 12.9901, lng: 77.6186, area: "Electronic City" },
   },
   {
     id: "556",
@@ -11450,7 +11450,7 @@ export const MOCK_LISTINGS = [
     tags: ["Labrador", "Female", "Puppy"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9586, lng: 77.5871, area: "Marathahalli" },
   },
   {
     id: "557",
@@ -11470,7 +11470,7 @@ export const MOCK_LISTINGS = [
     tags: ["IELTS", "Speaking", "Practice"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3315, lng: 75.5689, area: "Green Avenue" },
   },
   {
     id: "558",
@@ -11490,7 +11490,7 @@ export const MOCK_LISTINGS = [
     tags: ["Paneer", "Fresh", "Homemade"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6842, lng: 84.4356, area: "Narayangadh" },
+    location: { lat: 12.9956, lng: 77.5741, area: "Banashankari" },
   },
   {
     id: "559",
@@ -11510,7 +11510,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mardi Himal", "Trekking", "5 Days"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9641, lng: 77.5926, area: "JP Nagar" },
   },
   {
     id: "560",
@@ -11530,7 +11530,7 @@ export const MOCK_LISTINGS = [
     tags: ["LG", "Smart TV", "32 inch"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.9120, lng: 75.8738, area: "Khanna Road" },
   },
   {
     id: "561",
@@ -11550,7 +11550,7 @@ export const MOCK_LISTINGS = [
     tags: ["Account", "Assistant", "Fresher"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3055, lng: 75.5429, area: "Mahavir Nagar" },
   },
   {
     id: "562",
@@ -11570,7 +11570,7 @@ export const MOCK_LISTINGS = [
     tags: ["Google", "Pixel 8", "128GB"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9696, lng: 77.5981, area: "Hebbal" },
   },
   {
     id: "563",
@@ -11590,7 +11590,7 @@ export const MOCK_LISTINGS = [
     tags: ["4 BHK", "House", "Prime Location"],
     seller: MOCK_USERS[2],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3425, lng: 75.5799, area: "Sant Nagar" },
   },
   {
     id: "564",
@@ -11610,7 +11610,7 @@ export const MOCK_LISTINGS = [
     tags: ["TVS", "Apache", "200cc"],
     seller: MOCK_USERS[3],
     postedAt: "2 days ago",
-    location: { lat: 28.0504, lng: 81.6169, area: "Main Bazar" },
+    location: { lat: 12.9566, lng: 77.5851, area: "RT Nagar" },
   },
   {
     id: "565",
@@ -11630,7 +11630,7 @@ export const MOCK_LISTINGS = [
     tags: ["Makeup", "Party", "Event"],
     seller: MOCK_USERS[4],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "All Areas" },
+    location: { lat: 30.9045, lng: 75.8663, area: "Mata Rani Chowk" },
   },
   {
     id: "566",
@@ -11650,7 +11650,7 @@ export const MOCK_LISTINGS = [
     tags: ["Husky", "Siberian", "Puppy"],
     seller: MOCK_USERS[0],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Budhanilkantha" },
+    location: { lat: 31.3480, lng: 75.5354, area: "Goraya" },
   },
   {
     id: "567",
@@ -11670,7 +11670,7 @@ export const MOCK_LISTINGS = [
     tags: ["Python", "Programming", "Course"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Putalisadak" },
+    location: { lat: 31.3165, lng: 75.5539, area: "Civil Lines" },
   },
   {
     id: "568",
@@ -11690,7 +11690,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mango", "Alphonso", "Fresh"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 26.7288, lng: 85.9263, area: "Main Market" },
+    location: { lat: 30.9100, lng: 75.8718, area: "Haibowal" },
   },
   {
     id: "569",
@@ -11710,7 +11710,7 @@ export const MOCK_LISTINGS = [
     tags: ["Studio", "Furnished", "Lake View"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Baidam" },
+    location: { lat: 12.9491, lng: 77.5776, area: "HSR Layout" },
   },
   {
     id: "570",
@@ -11730,7 +11730,7 @@ export const MOCK_LISTINGS = [
     tags: ["Rafting", "Trishuli", "Adventure"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Thamel" },
+    location: { lat: 31.3220, lng: 75.5594, area: "Adampur" },
   },
   {
     id: "571",
@@ -11750,7 +11750,7 @@ export const MOCK_LISTINGS = [
     tags: ["JBL", "Charge 5", "Speaker"],
     seller: MOCK_USERS[0],
     postedAt: "2 days ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9861, lng: 77.6146, area: "Jayanagar" },
   },
   {
     id: "572",
@@ -11770,11 +11770,11 @@ export const MOCK_LISTINGS = [
     tags: ["SEO", "Digital Marketing", "Analytics"],
     seller: MOCK_USERS[1],
     postedAt: "3 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3090, lng: 75.5464, area: "Jawahar Nagar" },
   },
   {
     id: "573",
-    title: "Commercial Plot for Sale – 20 Aana",
+    title: "Commercial Plot for Sale – 20 Cents",
     price: 18000000,
     priceType: "fixed",
     city: "Ludhiyana",
@@ -11790,7 +11790,7 @@ export const MOCK_LISTINGS = [
     tags: ["Commercial", "Land", "Main Road"],
     seller: MOCK_USERS[2],
     postedAt: "1 day ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Jhamsikhel" },
+    location: { lat: 30.9025, lng: 75.8643, area: "Sarabha Nagar" },
   },
   {
     id: "574",
@@ -11810,7 +11810,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mobile Cover", "Accessories", "Wholesale"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Road" },
+    location: { lat: 31.3460, lng: 75.5334, area: "Shastri Nagar" },
   },
   {
     id: "575",
@@ -11830,7 +11830,7 @@ export const MOCK_LISTINGS = [
     tags: ["Pest Control", "Home", "Office"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "All Areas" },
+    location: { lat: 12.9601, lng: 77.5886, area: "Electronic City" },
   },
   {
     id: "576",
@@ -11850,7 +11850,7 @@ export const MOCK_LISTINGS = [
     tags: ["Royal Enfield", "Himalayan", "Adventure"],
     seller: MOCK_USERS[0],
     postedAt: "3 hours ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9786, lng: 77.6071, area: "Marathahalli" },
   },
   {
     id: "577",
@@ -11869,7 +11869,7 @@ export const MOCK_LISTINGS = [
     tags: ["Yoga Mat", "Cork", "Eco Friendly"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Bansbari" },
+    location: { lat: 31.3015, lng: 75.5389, area: "Green Avenue" },
   },
   {
     id: "578",
@@ -11889,7 +11889,7 @@ export const MOCK_LISTINGS = [
     tags: ["Shop", "Lakeside", "Retail"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9656, lng: 77.5941, area: "Banashankari" },
   },
   {
     id: "579",
@@ -11909,7 +11909,7 @@ export const MOCK_LISTINGS = [
     tags: ["Nanny", "Infant", "Live-in"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "All Areas" },
+    location: { lat: 31.3385, lng: 75.5759, area: "Sangla" },
   },
   {
     id: "580",
@@ -11929,7 +11929,7 @@ export const MOCK_LISTINGS = [
     tags: ["Data Entry", "Work from Home", "Typing"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3070, lng: 75.5444, area: "Chintpurni Road" },
   },
   {
     id: "581",
@@ -11949,7 +11949,7 @@ export const MOCK_LISTINGS = [
     tags: ["Milk", "Fresh", "Morning Delivery"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.671, lng: 85.4298, area: "Suryabinayak" },
+    location: { lat: 31.6335, lng: 74.8773, area: "Lawrence Road" },
   },
   {
     id: "582",
@@ -11969,7 +11969,7 @@ export const MOCK_LISTINGS = [
     tags: ["PS5", "Digital Edition", "Gaming"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3440, lng: 75.5814, area: "Green Model Town" },
   },
   {
     id: "583",
@@ -11989,7 +11989,7 @@ export const MOCK_LISTINGS = [
     tags: ["Civil Engineer", "Road", "Construction"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.4315, lng: 85.0316, area: "Bypass Road" },
+    location: { lat: 30.8875, lng: 75.8493, area: "Jassian" },
   },
   {
     id: "584",
@@ -12009,7 +12009,7 @@ export const MOCK_LISTINGS = [
     tags: ["Dining Table", "Wooden", "6 Seater"],
     seller: MOCK_USERS[3],
     postedAt: "4 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Kupondole" },
+    location: { lat: 30.9060, lng: 75.8678, area: "Quilla" },
   },
   {
     id: "585",
@@ -12029,7 +12029,7 @@ export const MOCK_LISTINGS = [
     tags: ["Car Service", "Repair", "All Brands"],
     seller: MOCK_USERS[4],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalanki" },
+    location: { lat: 31.3495, lng: 75.5369, area: "Khajuri" },
   },
   {
     id: "586",
@@ -12049,7 +12049,7 @@ export const MOCK_LISTINGS = [
     tags: ["Mahindra", "Thar", "2022"],
     seller: MOCK_USERS[0],
     postedAt: "4 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Chabahil" },
+    location: { lat: 31.3180, lng: 75.5554, area: "Goraya" },
   },
   {
     id: "587",
@@ -12069,7 +12069,7 @@ export const MOCK_LISTINGS = [
     tags: ["Land", "1 Kattha", "Residential"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 26.8142, lng: 87.2823, area: "Bhanuchowk" },
+    location: { lat: 30.9115, lng: 75.8733, area: "Model Town" },
   },
   {
     id: "588",
@@ -12089,7 +12089,7 @@ export const MOCK_LISTINGS = [
     tags: ["Cat Boarding", "Pet Care", "Monthly"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9506, lng: 77.5791, area: "Koramangala" },
   },
   {
     id: "589",
@@ -12109,7 +12109,7 @@ export const MOCK_LISTINGS = [
     tags: ["Grapes", "Fresh", "Seedless"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Kalimati" },
+    location: { lat: 31.3235, lng: 75.5609, area: "Satluj Nagar" },
   },
   {
     id: "590",
@@ -12129,7 +12129,7 @@ export const MOCK_LISTINGS = [
     tags: ["Technical Writer", "Content", "Remote"],
     seller: MOCK_USERS[4],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Remote" },
+    location: { lat: 31.3420, lng: 75.5794, area: "Adampur" },
   },
   {
     id: "591",
@@ -12149,7 +12149,7 @@ export const MOCK_LISTINGS = [
     tags: ["Bajaj", "Discover", "125cc"],
     seller: MOCK_USERS[0],
     postedAt: "3 days ago",
-    location: { lat: 27.7005, lng: 83.4783, area: "Traffic Chowk" },
+    location: { lat: 30.8855, lng: 75.8473, area: "Focal Point" },
   },
   {
     id: "592",
@@ -12169,7 +12169,7 @@ export const MOCK_LISTINGS = [
     tags: ["CA", "Audit", "Tax"],
     seller: MOCK_USERS[1],
     postedAt: "1 day ago",
-    location: { lat: 27.7172, lng: 85.324, area: "New Baneshwor" },
+    location: { lat: 31.3290, lng: 75.5664, area: "Jawahar Nagar" },
   },
   {
     id: "593",
@@ -12189,7 +12189,7 @@ export const MOCK_LISTINGS = [
     tags: ["Office Chair", "Leather", "High Back"],
     seller: MOCK_USERS[2],
     postedAt: "2 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Bagar" },
+    location: { lat: 12.9931, lng: 77.5716, area: "Malleshwaram" },
   },
   {
     id: "594",
@@ -12209,7 +12209,7 @@ export const MOCK_LISTINGS = [
     tags: ["Hotel Room", "Monthly", "AC"],
     seller: MOCK_USERS[3],
     postedAt: "3 days ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9616, lng: 77.5901, area: "Yelahanka" },
   },
   {
     id: "595",
@@ -12229,7 +12229,7 @@ export const MOCK_LISTINGS = [
     tags: ["Zumba", "Fitness", "Group Class"],
     seller: MOCK_USERS[4],
     postedAt: "4 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Baneshwor" },
+    location: { lat: 31.3345, lng: 75.5719, area: "Urban Estate" },
   },
   {
     id: "596",
@@ -12249,7 +12249,7 @@ export const MOCK_LISTINGS = [
     tags: ["iPhone", "SE", "2022"],
     seller: MOCK_USERS[0],
     postedAt: "1 day ago",
-    location: { lat: 26.4522, lng: 87.2718, area: "Mangalbare" },
+    location: { lat: 12.9486, lng: 77.5771, area: "Marathahalli" },
   },
   {
     id: "597",
@@ -12269,7 +12269,7 @@ export const MOCK_LISTINGS = [
     tags: ["Clinic", "Medical", "Rent"],
     seller: MOCK_USERS[1],
     postedAt: "2 days ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Maharajgunj" },
+    location: { lat: 31.3215, lng: 75.5589, area: "Green Avenue" },
   },
   {
     id: "598",
@@ -12289,7 +12289,7 @@ export const MOCK_LISTINGS = [
     tags: ["JavaScript", "Frontend", "React"],
     seller: MOCK_USERS[2],
     postedAt: "3 days ago",
-    location: { lat: 27.6588, lng: 85.3247, area: "Pulchowk" },
+    location: { lat: 30.9150, lng: 75.8768, area: "Pakhowal Road" },
   },
   {
     id: "599",
@@ -12309,7 +12309,7 @@ export const MOCK_LISTINGS = [
     tags: ["Eggs", "Organic", "Free Range"],
     seller: MOCK_USERS[3],
     postedAt: "1 day ago",
-    location: { lat: 28.2096, lng: 83.9856, area: "Lakeside" },
+    location: { lat: 12.9541, lng: 77.5826, area: "JP Nagar" },
   },
   {
     id: "600",
@@ -12329,7 +12329,7 @@ export const MOCK_LISTINGS = [
     tags: ["Samsung", "QLED", "65 inch"],
     seller: MOCK_USERS[4],
     postedAt: "2 hours ago",
-    location: { lat: 27.7172, lng: 85.324, area: "Lazimpat" },
+    location: { lat: 31.3270, lng: 75.5644, area: "Chintpurni Road" },
   },
 ];
 

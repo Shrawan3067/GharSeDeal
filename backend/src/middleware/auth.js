@@ -27,8 +27,8 @@ const authenticateToken = async (req, res, next) => {
     }
 
     // Verify token
-    const { verifyToken } = require('../services/authService');
-    const decoded = await verifyToken(token, 'access');
+    const authService = require('../services/authService');
+    const decoded = await authService.verifyToken(token, 'access');
     
     if (!decoded) {
       return res.status(401).json({
@@ -63,6 +63,7 @@ const authenticateToken = async (req, res, next) => {
     req.token = decoded;
     next();
   } catch (error) {
+    console.error('Auth middleware error:', error);
     return res.status(401).json({
       success: false,
       error: 'Authentication failed',
@@ -136,8 +137,8 @@ const optionalAuth = async (req, res, next) => {
     }
 
     // Verify token
-    const { verifyToken } = require('../services/authService');
-    const decoded = await verifyToken(token, 'access');
+    const authService = require('../services/authService');
+    const decoded = await authService.verifyToken(token, 'access');
     
     if (!decoded) {
       return next();

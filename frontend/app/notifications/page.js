@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Bell,
   BellRing,
@@ -19,6 +19,47 @@ import {
 } from "lucide-react";
 import Sidebar from "../../components/Sidebar";
 import Link from "next/link";
+import { apiMethods } from "../../lib/api";
+
+function timeAgo(dateStr) {
+  if (!dateStr) return "";
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return `${Math.floor(days / 7)}w ago`;
+}
+
+const TYPE_STYLE = {
+  inquiry: { type: "inquiries", icon: MessageCircle, bg: "rgba(59,130,246,0.1)", color: "#3b82f6" },
+  message: { type: "inquiries", icon: MessageCircle, bg: "rgba(59,130,246,0.1)", color: "#3b82f6" },
+  view: { type: "views", icon: TrendingUp, bg: "rgba(16,185,129,0.1)", color: "#059669" },
+  save: { type: "saves", icon: Heart, bg: "rgba(239,68,68,0.08)", color: "#dc2626" },
+  system: { type: "system", icon: AlertTriangle, bg: "rgba(245,158,11,0.1)", color: "#f59e0b" },
+  listing: { type: "system", icon: Sparkles, bg: "rgba(139,92,246,0.1)", color: "#7c3aed" },
+};
+
+function normalizeNotification(n) {
+  const style = TYPE_STYLE[n.type] || TYPE_STYLE.system;
+  const listingMatch = n.link?.match(/\/listing\/([^/?#]+)/);
+  return {
+    id: n._id,
+    type: style.type,
+    icon: style.icon,
+    bg: style.bg,
+    color: style.color,
+    title: n.title,
+    desc: n.body || "",
+    time: timeAgo(n.createdAt),
+    unread: !n.read,
+    listingId: listingMatch?.[1] || null,
+    createdAt: n.createdAt,
+  };
+}
 
 const NOTIFICATION_TYPES = [
   { id: "all", label: "All", icon: Bell },
@@ -31,81 +72,6 @@ const NOTIFICATION_TYPES = [
 const SORT_OPTIONS = [
   { id: "newest", label: "Newest First", icon: Clock },
   { id: "oldest", label: "Oldest First", icon: Calendar },
-];
-
-const MOCK_NOTIFICATIONS = [
-  {
-    id: 1,
-    type: "inquiries",
-    icon: Sparkles,
-    bg: "rgba(139,92,246,0.1)",
-    color: "#7c3aed",
-    title: "New inquiry on your listing",
-    desc: "Someone is interested in your electrician service",
-    time: "2m ago",
-    unread: true,
-    listingId: "123",
-  },
-  {
-    id: 2,
-    type: "views",
-    icon: TrendingUp,
-    bg: "rgba(16,185,129,0.1)",
-    color: "#059669",
-    title: "Your listing hit 50 views",
-    desc: "Professional Plumber is trending",
-    time: "1h ago",
-    unread: true,
-    listingId: "124",
-  },
-  {
-    id: 3,
-    type: "saves",
-    icon: Heart,
-    bg: "rgba(239,68,68,0.08)",
-    color: "#dc2626",
-    title: "3 people saved your listing",
-    desc: "AC repair service is popular",
-    time: "3h ago",
-    unread: false,
-    listingId: "125",
-  },
-  {
-    id: 4,
-    type: "inquiries",
-    icon: MessageCircle,
-    bg: "rgba(59,130,246,0.1)",
-    color: "#3b82f6",
-    title: "New message from buyer",
-    desc: "Ramesh sent you a message about your car listing",
-    time: "5h ago",
-    unread: false,
-    listingId: "126",
-  },
-  {
-    id: 5,
-    type: "system",
-    icon: AlertTriangle,
-    bg: "rgba(245,158,11,0.1)",
-    color: "#f59e0b",
-    title: "Listing needs attention",
-    desc: "Your listing is about to expire in 3 days",
-    time: "1d ago",
-    unread: false,
-    listingId: "127",
-  },
-  {
-    id: 6,
-    type: "views",
-    icon: TrendingUp,
-    bg: "rgba(16,185,129,0.1)",
-    color: "#059669",
-    title: "Your listing hit 100 views",
-    desc: "Furniture set is getting popular",
-    time: "2d ago",
-    unread: false,
-    listingId: "128",
-  },
 ];
 
 function NotificationCard({ notification, onRead, onDelete }) {
@@ -237,18 +203,36 @@ export default function NotificationsPage() {
   const [sortBy, setSortBy] = useState("newest");
   const [selectedItems, setSelectedItems] = useState(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);
-  const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [showSortDropdown, setShowSortDropdown] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiMethods
+      .getNotifications()
+      .then((data) => {
+        if (!cancelled) {
+          setNotifications((data.notifications || []).map(normalizeNotification));
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Filter and sort notifications
   const filteredNotifications = useMemo(() => {
     return notifications
       .filter((n) => selectedType === "all" || n.type === selectedType)
       .sort((a, b) => {
-        if (sortBy === "newest") {
-          return b.id - a.id;
-        }
-        return a.id - b.id;
+        const ta = new Date(a.createdAt || 0).getTime();
+        const tb = new Date(b.createdAt || 0).getTime();
+        return sortBy === "newest" ? tb - ta : ta - tb;
       });
   }, [notifications, selectedType, sortBy]);
 
@@ -274,6 +258,7 @@ export default function NotificationsPage() {
   };
 
   const handleMarkAsRead = (id) => {
+    apiMethods.markNotificationRead(id).catch(() => {});
     setNotifications((prev) =>
       prev.map((n) => (n.id === id ? { ...n, unread: false } : n))
     );
@@ -284,6 +269,7 @@ export default function NotificationsPage() {
   };
 
   const handleDelete = (id) => {
+    apiMethods.deleteNotification(id).catch(() => {});
     setNotifications((prev) => prev.filter((n) => n.id !== id));
     setSelectedItems((prev) => {
       const newSet = new Set(prev);

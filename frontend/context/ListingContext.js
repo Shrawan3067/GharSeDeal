@@ -18,7 +18,7 @@ export function ListingProvider({ children }) {
   const [listings, setListings] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedSubcategory, setSelectedSubcategory] = useState(null);
-  const [selectedCity, setSelectedCity] = useState("Delhi");
+  const [selectedCity, setSelectedCity] = useState("");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

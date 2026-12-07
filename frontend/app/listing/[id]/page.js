@@ -1,11 +1,27 @@
-import { MOCK_LISTINGS } from '../../../lib/mockListings';
 import ListingDetailContent from './ListingDetailContent';
+import { normalizeListing } from '../../../lib/api';
 
-const BASE_URL = 'https://gharsedeal.com';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://gharsedeal.com';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
+const API_ORIGIN = API_URL.replace(/\/api\/v1\/?$/, '');
+const absUrl = (u) => (u && u.startsWith('/') ? `${API_ORIGIN}${u}` : u);
+
+async function fetchListing(id) {
+  try {
+    const res = await fetch(`${API_URL}/listings/${id}`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return normalizeListing(json.data);
+  } catch {
+    return null;
+  }
+}
 
 export async function generateMetadata({ params }) {
-  const { id } = params;
-  const listing = MOCK_LISTINGS.find((l) => l.id === id);
+  const { id } = await params;
+  const listing = await fetchListing(id);
 
   if (!listing) {
     return {
@@ -16,7 +32,7 @@ export async function generateMetadata({ params }) {
 
   const title = listing.title;
   const description = listing.description?.slice(0, 155) || `${listing.title} — available on GharSeDeal.`;
-  const categoryName = listing.category?.replace(/-/g, ' ');
+  const categoryName = listing.categoryName || String(listing.category || '').replace(/-/g, ' ');
 
   return {
     title,
@@ -27,14 +43,14 @@ export async function generateMetadata({ params }) {
       url: `${BASE_URL}/listing/${id}`,
       type: 'website',
       images: listing.images?.[0]
-        ? [{ url: listing.images[0], width: 1200, height: 630, alt: title }]
+        ? [{ url: absUrl(listing.images[0]), width: 1200, height: 630, alt: title }]
         : undefined,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: listing.images?.[0] ? [listing.images[0]] : undefined,
+      images: listing.images?.[0] ? [absUrl(listing.images[0])] : undefined,
     },
     alternates: {
       canonical: `/listing/${id}`,
@@ -50,6 +66,7 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function ListingDetailPage({ params }) {
-  return <ListingDetailContent id={params.id} />;
+export default async function ListingDetailPage({ params }) {
+  const { id } = await params;
+  return <ListingDetailContent id={id} />;
 }

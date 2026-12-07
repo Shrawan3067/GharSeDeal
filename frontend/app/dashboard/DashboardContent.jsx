@@ -1,5 +1,8 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { apiMethods } from "../../lib/api";
+import { useAuth } from "../../hooks/useAuth";
 import "./dashboard.css";
 
 /* ══════════════ ICON HELPER ══════════════ */
@@ -90,92 +93,13 @@ const icons = {
 };
 
 /* ══════════════ DATA ══════════════ */
-const USER = {
-  name: "Arjun Mehta",
-  phone: "+977 98-4523-1890",
-  rating: 4.8,
-  reviews: 26,
-  verified: true,
-  initials: "AM",
-  memberSince: "2024",
-  location: "Bengaluru",
-};
 
-const STATS_DATA = {
-  totalListings: 12,
-  activeListings: 8,
-  totalViews: "3,291",
-  contactClicks: 184,
-  profileCompletion: 78,
-};
 
-const LISTINGS = [
-  {
-    id: 1,
-    title: "iPhone 14 Pro — 256GB Deep Purple",
-    price: 145000,
-    status: "active",
-    views: 342,
-    contacts: 28,
-    postedAt: "3 days ago",
-    boosted: true,
-    lowViews: false,
-    category: "Electronics",
-    image: "📱",
-  },
-  {
-    id: 2,
-    title: "Honda CB 350 — 2022 Model ABS",
-    price: 520000,
-    status: "active",
-    views: 210,
-    contacts: 15,
-    postedAt: "1 week ago",
-    boosted: false,
-    lowViews: true,
-    category: "Vehicles",
-    image: "🏍️",
-  },
-  {
-    id: 3,
-    title: "MacBook Air M2 — Space Gray 8GB",
-    price: 189000,
-    status: "active",
-    views: 89,
-    contacts: 6,
-    postedAt: "2 weeks ago",
-    boosted: false,
-    lowViews: false,
-    category: "Electronics",
-    image: "💻",
-  },
-  {
-    id: 4,
-    title: "Vintage Sofa Set — 5 Seater Teak",
-    price: 45000,
-    status: "inactive",
-    views: 34,
-    contacts: 2,
-    postedAt: "1 month ago",
-    boosted: false,
-    lowViews: false,
-    category: "Furniture",
-    image: "🛋️",
-  },
-  {
-    id: 5,
-    title: "Sony A7III Camera Body Only",
-    price: 280000,
-    status: "active",
-    views: 178,
-    contacts: 21,
-    postedAt: "5 days ago",
-    boosted: true,
-    lowViews: false,
-    category: "Electronics",
-    image: "📷",
-  },
-];
+
+
+
+
+const REVIEWS = [];
 
 const WEEK_DATA = [
   { day: "Mon", views: 35, contacts: 4 },
@@ -187,29 +111,7 @@ const WEEK_DATA = [
   { day: "Sun", views: 71, contacts: 10 },
 ];
 
-const REVIEWS = [
-  {
-    rating: 5,
-    text: "Excellent service, very professional and on time. Would definitely hire again.",
-    from: "Sunita Shrestha",
-    ago: "2 days ago",
-    initials: "SS",
-  },
-  {
-    rating: 4,
-    text: "Good service, pricing was fair. Communication could have been a bit better but overall satisfied.",
-    from: "Binod Karki",
-    ago: "1 week ago",
-    initials: "BK",
-  },
-  {
-    rating: 5,
-    text: "Best in Bengaluru! Fixed everything in one day. Highly recommended.",
-    from: "Pratima Maharjan",
-    ago: "2 weeks ago",
-    initials: "PM",
-  },
-];
+
 
 const BOOST_PLANS = [
   {
@@ -475,16 +377,30 @@ function StatCard({
 }
 
 /* ══════════════ LISTING ROW ══════════════ */
-function ListingRow({ listing, onBoost, onDelete }) {
+function ListingRow({ listing, onBoost, onDelete, onToggle }) {
   const [confirm, setConfirm] = useState(false);
   const [active, setActive] = useState(listing.status === "active");
   const [menu, setMenu] = useState(false);
 
+  useEffect(() => {
+    setActive(listing.status === "active");
+  }, [listing.status]);
+
   return (
     <div className="listing-row" style={{ opacity: active ? 1 : 0.6 }}>
       <div style={{ display: "flex", alignItems: "stretch", width: "100%" }}>
-        {/* Emoji thumb */}
-        <div className="listing-image-box">{listing.image}</div>
+        {/* Thumb */}
+        <div className="listing-image-box">
+          {listing.image && String(listing.image).startsWith("http") ? (
+            <img
+              src={listing.image}
+              alt=""
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 10 }}
+            />
+          ) : (
+            listing.image
+          )}
+        </div>
 
         {/* Content */}
         <div className="listing-content">
@@ -744,7 +660,11 @@ function ListingRow({ listing, onBoost, onDelete }) {
           }}
         >
           <button
-            onClick={() => setActive(!active)}
+            onClick={() => {
+              const next = !active;
+              setActive(next);
+              if (onToggle) onToggle(listing, next);
+            }}
             title={active ? "Deactivate" : "Activate"}
             style={{
               width: 30,
@@ -906,8 +826,39 @@ function Modal({ open, onClose, children }) {
 }
 
 /* ══════════════ MAIN DASHBOARD ══════════════ */
+const DASHBOARD_STATUS = {
+  active: "active",
+  sold: "sold",
+  pending: "pending",
+  draft: "inactive",
+  expired: "inactive",
+  rejected: "inactive",
+  flagged: "inactive",
+  deleted: "inactive",
+};
+
+function toDashboardListing(l) {
+  return {
+    id: l.id,
+    title: l.title,
+    price: l.price,
+    status: DASHBOARD_STATUS[l.status] || "inactive",
+    views: l.views || 0,
+    contacts: l.contacts || 0,
+    postedAt: l.postedAt,
+    boosted: !!l.boosted,
+    lowViews: (l.views || 0) < 50,
+    category: l.categoryName || String(l.category || "").replace(/-/g, " "),
+    image: l.images?.[0] || "📦",
+  };
+}
+
 export default function Dashboard() {
-  const [listings, setListings] = useState(LISTINGS);
+  const router = useRouter();
+  const { user: authUser, isAuthenticated, loading: authLoading } = useAuth();
+  const [listings, setListings] = useState([]);
+  const [listingsLoading, setListingsLoading] = useState(true);
+  const [unreadNotifs, setUnreadNotifs] = useState(0);
   const [activeTab, setActiveTab] = useState("listings");
   const [boostModal, setBoostModal] = useState(null);
   const [selectedPlan, setSelectedPlan] = useState(null);
@@ -922,7 +873,94 @@ export default function Dashboard() {
     );
   }, []);
 
-  const handleDelete = (id) => setListings((l) => l.filter((x) => x.id !== id));
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      router.replace("/login?next=/dashboard");
+    }
+  }, [authLoading, isAuthenticated, router]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    apiMethods
+      .getMyListings({ status: "all", limit: 100 })
+      .then((res) => {
+        if (!cancelled) {
+          setListings(res.data.map(toDashboardListing));
+          setListingsLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setListingsLoading(false);
+      });
+    apiMethods
+      .getNotifications()
+      .then((data) => {
+        if (!cancelled) setUnreadNotifs(data.unreadCount || 0);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
+
+  const USER = useMemo(() => {
+    const name = authUser
+      ? `${authUser.firstName || ""} ${authUser.lastName || ""}`.trim() ||
+        authUser.username ||
+        "User"
+      : "User";
+    const stats = authUser?.stats || {};
+    return {
+      name,
+      phone: authUser?.phone || "",
+      rating: stats.rating || 0,
+      reviews: stats.reviewCount || 0,
+      verified: (authUser?.badges || []).some((b) => b.type === "verified"),
+      initials: name
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase(),
+      memberSince: authUser?.createdAt
+        ? new Date(authUser.createdAt).getFullYear().toString()
+        : "",
+      location:
+        authUser?.location?.city || authUser?.preferences?.city || "India",
+    };
+  }, [authUser]);
+
+  const STATS_DATA = useMemo(
+    () => ({
+      totalListings: listings.length,
+      activeListings: listings.filter((l) => l.status === "active").length,
+      totalViews: listings
+        .reduce((sum, l) => sum + (l.views || 0), 0)
+        .toLocaleString("en-IN"),
+      contactClicks: listings.reduce((sum, l) => sum + (l.contacts || 0), 0),
+      profileCompletion: authUser ? 100 : 0,
+    }),
+    [listings, authUser],
+  );
+
+  const handleDelete = (id) => {
+    apiMethods.deleteListing(id).catch(() => {});
+    setListings((l) => l.filter((x) => x.id !== id));
+  };
+
+  const handleToggle = (listing, nextActive) => {
+    apiMethods
+      .updateListing(listing.id, { status: nextActive ? "active" : "draft" })
+      .catch(() => {});
+    setListings((l) =>
+      l.map((x) =>
+        x.id === listing.id
+          ? { ...x, status: nextActive ? "active" : "inactive" }
+          : x,
+      ),
+    );
+  };
   const filtered = listings
     .filter((l) =>
       statusFilter === "all"
@@ -945,7 +983,7 @@ export default function Dashboard() {
       count: listings.length,
     },
     { id: "analytics", label: "Analytics", icon: icons.activity },
-    { id: "reviews", label: "Reviews", icon: icons.msg, count: 3 },
+    { id: "reviews", label: "Reviews", icon: icons.msg, count: REVIEWS.length },
     { id: "saved", label: "Saved", icon: icons.bookmark },
   ];
 
@@ -964,6 +1002,14 @@ export default function Dashboard() {
     fontWeight: 500,
   };
 
+  if (authLoading || !isAuthenticated) {
+    return (
+      <div style={{ textAlign: "center", padding: "80px 20px", color: "var(--text-3)" }}>
+        Loading dashboard…
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="dashboard-container">
@@ -979,7 +1025,9 @@ export default function Dashboard() {
               {[icons.bell, icons.settings].map((ic, i) => (
                 <button key={i} className="icon-btn">
                   <Icon d={ic} size={15} />
-                  {i === 0 && <span className="notification-badge">3</span>}
+                  {i === 0 && unreadNotifs > 0 && (
+                    <span className="notification-badge">{unreadNotifs > 9 ? "9+" : unreadNotifs}</span>
+                  )}
                 </button>
               ))}
             </div>
@@ -1307,6 +1355,7 @@ export default function Dashboard() {
                       listing={l}
                       onBoost={setBoostModal}
                       onDelete={handleDelete}
+                      onToggle={handleToggle}
                     />
                   </div>
                 ))

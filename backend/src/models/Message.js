@@ -331,3 +331,4 @@ messageSchema.statics.searchMessages = function(chatId, query) {
 };
 
 module.exports = mongoose.model('Message', messageSchema);
+module.exports.Message = module.exports;

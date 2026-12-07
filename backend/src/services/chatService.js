@@ -62,7 +62,7 @@ class ChatService {
       }
 
       // Validate sender is participant
-      if (!chat.participants.includes(senderId)) {
+      if (!chat.participants.some(p => p.toString() === String(senderId))) {
         throw new Error('Not authorized to send message in this chat');
       }
 
@@ -121,7 +121,7 @@ class ChatService {
       }
 
       // Validate user is participant
-      if (!chat.participants.includes(userId)) {
+      if (!chat.participants.some(p => p.toString() === String(userId))) {
         throw new Error('Not authorized to read messages in this chat');
       }
 
@@ -180,7 +180,7 @@ class ChatService {
       }
 
       // Validate user is participant
-      if (!chat.participants.includes(userId)) {
+      if (!chat.participants.some(p => p.toString() === String(userId))) {
         throw new Error('Not authorized to view this chat');
       }
 
@@ -238,7 +238,7 @@ class ChatService {
       }
 
       // Validate user is participant
-      if (!chat.participants.includes(userId)) {
+      if (!chat.participants.some(p => p.toString() === String(userId))) {
         throw new Error('Not authorized in this chat');
       }
 
@@ -411,7 +411,7 @@ class ChatService {
         participants: userId,
         status: 'active'
       })
-        .populate('participants', 'username firstName lastName avatar')
+        .populate('participants', 'username firstName lastName avatar phone')
         .populate('lastMessage')
         .sort({ lastActivity: -1 })
         .skip(skip)
@@ -479,7 +479,7 @@ class ChatService {
       }
 
       // Validate user is participant
-      if (!chat.participants.includes(userId)) {
+      if (!chat.participants.some(p => p.toString() === String(userId))) {
         throw new Error('Not authorized to delete this chat');
       }
 

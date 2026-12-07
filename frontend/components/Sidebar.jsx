@@ -8,7 +8,7 @@ import {
   useRef,
   memo,
 } from "react";
-import { CATEGORIES } from "../lib/mockData";
+import { CATEGORIES } from "../lib/categories";
 import CategoryItem from "./CategoryItem";
 import { usePathname } from "next/navigation";
 

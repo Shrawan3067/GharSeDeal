@@ -1,7 +1,22 @@
 /** @type {import('next').NextConfig} */
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
+let apiHost = 'localhost';
+let apiOrigin = 'http://localhost:3000';
+try {
+  const u = new URL(apiUrl);
+  apiHost = u.hostname;
+  apiOrigin = u.origin;
+} catch {}
+
 const nextConfig = {
   images: {
     remotePatterns: [
+      // Backend API host (uploaded listing images)
+      { protocol: 'https', hostname: apiHost },
+      { protocol: 'http', hostname: apiHost },
+      { protocol: 'https', hostname: '*.onrender.com' },
+      // Avatar fallback service
+      { protocol: 'https', hostname: 'ui-avatars.com' },
       // Placeholder images
       { protocol: 'https', hostname: 'via.placeholder.com' },
       // Sample avatars
@@ -31,7 +46,8 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://nominatim.openstreetmap.org",
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://nominatim.openstreetmap.org " +
+              apiOrigin,
           },
           {
             key: 'Permissions-Policy',

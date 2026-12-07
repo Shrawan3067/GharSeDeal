@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, Suspense } from "react";
+import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -10,7 +10,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ListingCard, { ListingCardSkeleton } from "../../components/ListingCard";
-import { MOCK_LISTINGS } from "../../lib/mockListings";
+import { apiMethods } from "../../lib/api";
 import { useListingContext } from "../../context/ListingContext";
 import { SORT_OPTIONS } from "../../lib/constants";
 import Footer from "../../components/Footer";
@@ -132,63 +132,40 @@ function SearchResults() {
     setVerifiedSellers(false);
   };
 
-  const filteredAndSorted = useMemo(() => {
-    let listings = [...MOCK_LISTINGS];
+  const [listings, setListings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [total, setTotal] = useState(0);
 
-    // keyword from URL
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      listings = listings.filter(
-        (l) =>
-          l.title.toLowerCase().includes(q) ||
-          l.description?.toLowerCase().includes(q) ||
-          l.tags?.some((t) => t.toLowerCase().includes(q)) ||
-          l.category?.toLowerCase().includes(q) ||
-          l.subcategory?.toLowerCase().includes(q),
-      );
-    }
-
-    // inline search refinement
-    if (localSearch) {
-      const q = localSearch.toLowerCase();
-      listings = listings.filter(
-        (l) =>
-          l.title.toLowerCase().includes(q) ||
-          l.description?.toLowerCase().includes(q),
-      );
-    }
-
-    if (cityParam) listings = listings.filter((l) => l.city === cityParam);
-    if (priceMin)
-      listings = listings.filter((l) => l.price >= Number(priceMin));
-    if (priceMax)
-      listings = listings.filter((l) => l.price <= Number(priceMax));
-    if (quality) listings = listings.filter((l) => l.quality === quality);
-    if (negotiable)
-      listings = listings.filter((l) => l.negotiable === negotiable);
-    if (distance)
-      listings = listings.filter((l) => l.distance <= Number(distance));
-    if (featuredOnly) listings = listings.filter((l) => l.featured);
-    if (verifiedSellers) listings = listings.filter((l) => l.verified);
-
-    switch (sort) {
-      case "newest":
-        listings.sort((a, b) => new Date(b.postedAt) - new Date(a.postedAt));
-        break;
-      case "price-low":
-        listings.sort((a, b) => a.price - b.price);
-        break;
-      case "price-high":
-        listings.sort((a, b) => b.price - a.price);
-        break;
-      case "popular":
-        listings.sort((a, b) => b.views - a.views);
-        break;
-      default:
-        break;
-    }
-
-    return listings;
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(true);
+      apiMethods
+        .searchListings({
+          q: localSearch || searchQuery || undefined,
+          city: cityParam || undefined,
+          minPrice: priceMin || undefined,
+          maxPrice: priceMax || undefined,
+          condition: quality || undefined,
+          negotiable:
+            negotiable === "negotiable"
+              ? true
+              : negotiable === "fixed"
+                ? false
+                : undefined,
+          radius: distance || undefined,
+          featured: featuredOnly || undefined,
+          verified: verifiedSellers || undefined,
+          sortBy: sort === "relevance" ? "newest" : sort,
+          limit: 60,
+        })
+        .then((res) => {
+          setListings(res.data);
+          setTotal(res.total ?? res.data.length);
+          setLoading(false);
+        })
+        .catch(() => setLoading(false));
+    }, 300);
+    return () => clearTimeout(timer);
   }, [
     searchQuery,
     localSearch,
@@ -203,13 +180,15 @@ function SearchResults() {
     verifiedSellers,
   ]);
 
+  const filteredAndSorted = listings;
+
   const stats = useMemo(
     () => ({
-      total: filteredAndSorted.length,
-      featured: filteredAndSorted.filter((l) => l.featured).length,
-      categories: [...new Set(filteredAndSorted.map((l) => l.category))].length,
+      total,
+      featured: listings.filter((l) => l.featured).length,
+      categories: [...new Set(listings.map((l) => l.category))].length,
     }),
-    [filteredAndSorted],
+    [listings, total],
   );
 
   const breadcrumbs = [
@@ -936,7 +915,13 @@ function SearchResults() {
 
         {/* ── scrollable listings ──────────────────────────────── */}
         <div className="flex-1 overflow-y-auto min-h-0 pt-3 pb-1 sidebar-scrollbar flex flex-col cat-listings-border">
-          {filteredAndSorted.length === 0 ? (
+          {loading ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 listings-grid">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <ListingCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : filteredAndSorted.length === 0 ? (
             <div className="cat-empty">
                           
                           <Image

@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+require('./Category');
 
 // Listing schema optimized for millions of listings and high-performance search
 const listingSchema = new mongoose.Schema({
@@ -154,7 +155,7 @@ const listingSchema = new mongoose.Schema({
   // Listing status and workflow
   status: {
     type: String,
-    enum: ['draft', 'pending', 'active', 'sold', 'expired', 'rejected', 'flagged'],
+    enum: ['draft', 'pending', 'active', 'sold', 'expired', 'rejected', 'flagged', 'deleted'],
     default: 'draft'
   },
   featured: {
@@ -474,3 +475,4 @@ listingSchema.statics.searchListings = function(query, filters = {}) {
 };
 
 module.exports = mongoose.model('Listing', listingSchema);
+module.exports.Listing = module.exports;

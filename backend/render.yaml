@@ -1,10 +1,11 @@
 services:
   - type: web
-    name: suwidha-backend
+    name: gharsedeal-backend
     runtime: node
     plan: free
     buildCommand: npm install
     startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
@@ -26,5 +27,8 @@ services:
         generateValue: true
       - key: JWT_REFRESH_EXPIRE
         value: 30d
+      # Comma-separated list of allowed frontend origins, e.g. https://gharsedeal.vercel.app,http://localhost:3000
       - key: FRONTEND_URL
         sync: false
+      - key: UPLOAD_DIR
+        value: uploads

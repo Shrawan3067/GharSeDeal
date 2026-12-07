@@ -1,6 +1,7 @@
 "use client";
-import { useMemo, useState } from "react";
-import { MOCK_LISTINGS, MOCK_REVIEWS } from "../../../lib/mockListings";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { apiMethods } from "../../../lib/api";
 import {
   MapPin,
   Eye,
@@ -72,6 +73,25 @@ const BOOST_PLANS = [
 /* ─── Sub Components ─── */
 
 function SellerCard({ listing, sellerReviews, setPhoneVisible, phoneVisible, setShareOpen }) {
+  const router = useRouter();
+  const [messaging, setMessaging] = useState(false);
+
+  const handleMessage = async () => {
+    const sellerId = listing?.seller?.id;
+    if (!sellerId) return;
+    setMessaging(true);
+    try {
+      await apiMethods.startChat(sellerId);
+      router.push("/chat");
+    } catch (err) {
+      if (err?.response?.status === 401) {
+        router.push(`/login?next=/listing/${listing.id}`);
+      } else {
+        setMessaging(false);
+      }
+    }
+  };
+
   return (
     <div className="seller-card listing-card">
       <div className="card-header">
@@ -172,6 +192,14 @@ function SellerCard({ listing, sellerReviews, setPhoneVisible, phoneVisible, set
             <MessageCircle size={15} />
             Chat on WhatsApp
           </a>
+          <button
+            className="btn btn-outline btn-full"
+            onClick={handleMessage}
+            disabled={messaging || !listing?.seller?.id}
+          >
+            <MessageCircle size={13} />
+            {messaging ? "Opening chat…" : "Message Seller"}
+          </button>
           <a
             href={`/seller/${listing.seller?.id}`}
             className="btn btn-outline btn-full"
@@ -604,19 +632,11 @@ function BoostModal({ onClose }) {
 
 /* ─── Main Page ─── */
 export default function ListingDetailContent({ id }) {
-  const listing = useMemo(() => MOCK_LISTINGS.find((l) => l.id === id), [id]);
-
-  const related = useMemo(() => {
-    if (!listing) return [];
-    return MOCK_LISTINGS.filter(
-      (l) => l.category === listing.category && l.id !== listing.id
-    ).slice(0, 4);
-  }, [listing]);
-
-  const sellerReviews = useMemo(() => 
-    MOCK_REVIEWS.filter((r) => r.sellerId === listing?.seller?.id), 
-    [listing]
-  );
+  const [listing, setListing] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
+  const sellerReviews = [];
 
   const [saved, setSaved] = useState(false);
   const [phoneVisible, setPhoneVisible] = useState(false);
@@ -624,7 +644,46 @@ export default function ListingDetailContent({ id }) {
   const [boostOpen, setBoostOpen] = useState(false);
   const [showFullDesc, setShowFullDesc] = useState(false);
 
-  if (!listing) {
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setNotFound(false);
+    apiMethods
+      .getListing(id)
+      .then(async (data) => {
+        if (cancelled) return;
+        setListing(data);
+        setLoading(false);
+        try {
+          const res = await apiMethods.getListings({
+            category: data.category,
+            limit: 5,
+          });
+          if (!cancelled) {
+            setRelated(res.data.filter((l) => l.id !== data.id).slice(0, 4));
+          }
+        } catch {}
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setNotFound(true);
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="page" style={{ textAlign: "center", padding: "100px 20px" }}>
+        <p style={{ color: "var(--text-3)" }}>Loading listing…</p>
+      </div>
+    );
+  }
+
+  if (!listing || notFound) {
     return (
       <div className="page" style={{ textAlign: "center", padding: "100px 20px" }}>
         <h1 style={{ fontSize: 24, marginBottom: 12 }}>Listing Not Found</h1>

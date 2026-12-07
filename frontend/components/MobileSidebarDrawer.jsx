@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { X, ChevronRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
-import { CATEGORIES } from '../lib/mockData';
+import { CATEGORIES } from '../lib/categories';
 import { useListingContext } from '../context/ListingContext';
 import { buildCategoryUrl } from '../lib/urlHelpers';
 
