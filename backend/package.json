@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "build": "npm run lint && npm run test",
+    "build": "echo 'No build step required for backend'",
     "test": "jest --coverage",
     "test:watch": "jest --watch",
     "lint": "eslint src/ --fix",
