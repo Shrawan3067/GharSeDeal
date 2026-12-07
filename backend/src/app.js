@@ -20,7 +20,7 @@ const { connectDB } = require('./config/database');
 const { connectRedis } = require('./config/redis');
 const { errorHandler } = require('./middleware/errorHandler');
 const { requestLogger } = require('./middleware/logger');
-const { rateLimiter } = require('./middleware/rateLimiter');
+const { general: rateLimiter } = require('./middleware/rateLimiter');
 
 // Import routes
 const authRoutes = require('./routes/auth');
