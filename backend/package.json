@@ -67,8 +67,8 @@
     "redis",
     "socket.io"
   ],
-  "author": "Suwidha Team",
-  "license": "MIT",
+  "author": "GharSeDeal Team",
+  "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "https://github.com/suwidha/suwidha-backend.git"

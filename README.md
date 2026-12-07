@@ -391,6 +391,10 @@ For support, email support@gharsedeal.com or open an issue on GitHub.
 - Icons by Lucide React
 - UI components inspired by modern design systems
 
+## 📄 License
+
+**Proprietary — All Rights Reserved.** This software and its source code may not be copied, modified, distributed, or used without prior written permission. See [LICENSE](./LICENSE) for details.
+
 ---
 
 **Built with ❤️ for the GharSeDeal Community**
