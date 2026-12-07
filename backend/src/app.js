@@ -185,7 +185,8 @@ const startServer = async () => {
     });
   } catch (error) {
     console.error('❌ Failed to start server:', error);
-    process.exit(1);
+    // Delay exit so piped stdout/stderr (Render log capture) flushes first
+    setTimeout(() => process.exit(1), 500);
   }
 };
 

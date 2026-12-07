@@ -43,7 +43,8 @@ const connectDB = async () => {
   } catch (error) {
     console.error('❌ MongoDB Connection Failed:', error.message);
     console.error('❌ Full error:', error);
-    process.exit(1);
+    // Delay exit so piped stdout/stderr (Render log capture) flushes first
+    setTimeout(() => process.exit(1), 500);
   }
 };
 
