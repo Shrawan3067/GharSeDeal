@@ -1,3 +1,13 @@
+console.log('🚀 BOOT: app.js loaded, NODE_ENV=' + (process.env.NODE_ENV || 'unset') + ', MONGODB_URI=' + (process.env.MONGODB_URI ? 'SET' : 'NOT SET') + ', PORT=' + (process.env.PORT || 'unset'));
+
+process.on('unhandledRejection', (reason) => {
+  console.error('❌ Unhandled Rejection:', reason);
+});
+process.on('uncaughtException', (err) => {
+  console.error('❌ Uncaught Exception:', err);
+  setTimeout(() => process.exit(1), 500);
+});
+
 const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');
